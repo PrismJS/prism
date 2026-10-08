@@ -1,3 +1,4 @@
+import registry from '../registry.js';
 import clike from './clike.js';
 
 // `\b` treats non-ASCII letters as word boundaries, so without this `forêt` would contain the keyword `for`.
@@ -5,7 +6,7 @@ import clike from './clike.js';
 const notInName = /(?![^\x00-\x7F\s])(?<![^\x00-\x7F\s]\w+)/.source;
 
 /** @type {import('../types.d.ts').LanguageProto<'go'>} */
-export default {
+const Self = {
 	id: 'go',
 	base: clike,
 	grammar () {
@@ -64,3 +65,7 @@ export default {
 		};
 	},
 };
+
+export default Self;
+
+registry.add(Self);

@@ -1,3 +1,4 @@
+import registry from '../registry.js';
 import boxlang, {
 	attributeTypeTokens,
 	hashOrInterpolation,
@@ -158,7 +159,7 @@ function evaluatedBlock (name) {
 }
 
 /** @type {import('../types.d.ts').LanguageProto<'boxlang-template'>} */
-export default {
+const Self = {
 	id: 'boxlang-template',
 	alias: 'bxm',
 	require: [boxlang, markup, sql],
@@ -196,3 +197,7 @@ export default {
 		};
 	},
 };
+
+export default Self;
+
+registry.add(Self);

@@ -1,8 +1,9 @@
+import registry from '../registry.js';
 import jsx from './jsx.js';
 import typescript from './typescript.js';
 
 /** @type {import('../types.d.ts').LanguageProto<'tsx'>} */
-export default {
+const Self = {
 	id: 'tsx',
 	base: jsx,
 	require: typescript,
@@ -37,3 +38,7 @@ export default {
 		};
 	},
 };
+
+export default Self;
+
+registry.add(Self);

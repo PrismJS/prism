@@ -16,8 +16,10 @@
 // https://docs.ravendb.net/7.2/documents/patching-documents/overview) - those are highlighted
 // as plain RQL text here rather than switching into a JavaScript sub-grammar.
 
+import registry from '../registry.js';
+
 /** @type {import('../types.d.ts').LanguageProto<'rql'>} */
-export default {
+const Self = {
 	id: 'rql',
 	grammar: {
 		'comment': {
@@ -66,3 +68,7 @@ export default {
 		'punctuation': /[{}[\];(),.:]/,
 	},
 };
+
+export default Self;
+
+registry.add(Self);
