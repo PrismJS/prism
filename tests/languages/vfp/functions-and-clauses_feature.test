@@ -1,0 +1,72 @@
+? BINDEVENT(loObjeto, "Click", loReceptor, "Manejador")
+? SQLSTRINGCONNECT(cCadena)
+? SYS(2015)
+? ICAS(.T., 1, 0)
+? MiFuncion()
+FOR EACH loObjeto IN laObjetos
+  IF (loObjeto.When)
+    THROW loObjeto.Error
+  ENDIF
+ENDFOR
+TEXT
+("texto")
+ENDTEXT
+
+----------------------------------------------------
+
+[
+	"? ",
+	["builtin", "BINDEVENT"],
+	["punctuation", "("],
+	"loObjeto",
+	["punctuation", ","],
+	["string", ["\"Click\""]],
+	["punctuation", ","],
+	" loReceptor",
+	["punctuation", ","],
+	["string", ["\"Manejador\""]],
+	["punctuation", ")"],
+	"\r\n? ",
+	["builtin", "SQLSTRINGCONNECT"],
+	["punctuation", "("],
+	"cCadena",
+	["punctuation", ")"],
+	"\r\n? ",
+	["builtin", "SYS"],
+	["punctuation", "("],
+	["number", "2015"],
+	["punctuation", ")"],
+	"\r\n? ",
+	["function", "ICAS"],
+	["punctuation", "("],
+	["boolean", ".T."],
+	["punctuation", ","],
+	["number", "1"],
+	["punctuation", ","],
+	["number", "0"],
+	["punctuation", ")"],
+	"\r\n? ",
+	["function", "MiFuncion"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["keyword", "FOR"],
+	["keyword", "EACH"],
+	" loObjeto ",
+	["keyword", "IN"],
+	" laObjetos\r\n  ",
+	["keyword", "IF"],
+	["punctuation", "("],
+	"loObjeto",
+	["member", ".When"],
+	["punctuation", ")"],
+	["keyword", "THROW"],
+	" loObjeto",
+	["member", ".Error"],
+	["keyword", "ENDIF"],
+	["keyword", "ENDFOR"],
+	["command", "TEXT"],
+	["punctuation", "("],
+	["string", ["\"texto\""]],
+	["punctuation", ")"],
+	["keyword", "ENDTEXT"]
+]
