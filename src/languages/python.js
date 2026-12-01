@@ -9,7 +9,8 @@ export default {
 			greedy: true,
 		},
 		'string-interpolation': {
-			pattern: /(?:f|fr|rf)(?:("""|''')[\s\S]*?\1|("|')(?:\\.|(?!\2)[^\\\r\n])*\2)/i,
+			pattern:
+				/\b(?:[ft]|[ft]r|r[ft])(?:("""|''')[\s\S]*?\1|("|')(?:\\.|(?!\2)[^\\\r\n])*\2)/i,
 			greedy: true,
 			inside: {
 				'interpolation': {
