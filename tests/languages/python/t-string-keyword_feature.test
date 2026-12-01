@@ -1,0 +1,12 @@
+assert'baz-repo' in dist_file.repositories
+
+----------------------------------------------------
+
+[
+	["keyword", "assert"],
+	["string", "'baz-repo'"],
+	["keyword", "in"],
+	" dist_file",
+	["punctuation", "."],
+	"repositories"
+]
