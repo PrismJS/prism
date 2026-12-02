@@ -46,6 +46,7 @@ export default {
 						{
 							pattern: /"""(?:[^$]|\$(?:(?!\{)|\{[^{}]*\}))*?"""/,
 							alias: 'multiline',
+							greedy: true,
 							inside: {
 								'interpolation': {
 									pattern: /\$(?:[a-z_]\w*|\{[^{}]*\})/i,
@@ -57,6 +58,7 @@ export default {
 						{
 							pattern: /"(?:[^"\\\r\n$]|\\.|\$(?:(?!\{)|\{[^{}]*\}))*"/,
 							alias: 'singleline',
+							greedy: true,
 							inside: {
 								'interpolation': {
 									pattern: /((?:^|[^\\])(?:\\{2})*)\$(?:[a-z_]\w*|\{[^{}]*\})/i,
