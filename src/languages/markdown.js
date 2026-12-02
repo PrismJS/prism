@@ -200,8 +200,9 @@ export default {
 				// [id]: http://example.com 'Optional title'
 				// [id]: http://example.com (Optional title)
 				// [id]: <http://example.com> "Optional title"
+				// [^id]: text is a footnote definition, not a URL reference
 				pattern:
-					/!?\[[^\]]+\]:[\t ]+(?:\S+|<(?:\\.|[^>\\])+>)(?:[\t ]+(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\)))?/,
+					/!?\[(?!\^)[^\]]+\]:[\t ]+(?:\S+|<(?:\\.|[^>\\])+>)(?:[\t ]+(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\)))?/,
 				inside: {
 					'variable': {
 						pattern: /^(!?\[)[^\]]+/,
