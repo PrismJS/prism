@@ -36,6 +36,14 @@ double
 char
 float
 short
+const
+static
+unsigned
+volatile
+class
+enum
+sizeof
+struct
 
 ----------------------------------------------------
 
@@ -77,5 +85,13 @@ short
 	["keyword", "double"],
 	["keyword", "char"],
 	["keyword", "float"],
-	["keyword", "short"]
+	["keyword", "short"],
+	["keyword", "const"],
+	["keyword", "static"],
+	["keyword", "unsigned"],
+	["keyword", "volatile"],
+	["keyword", "class"],
+	["keyword", "enum"],
+	["keyword", "sizeof"],
+	["keyword", "struct"]
 ]
