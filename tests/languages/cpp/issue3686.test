@@ -66,7 +66,6 @@ bool operator> (const Foo& f1, const Foo& f2)
 
 ----------------------------------------------------
 
-A less-than operator must not be paired with a later `>` (here the one of `operator>`) as the
-template arguments of a generic function call across statements.
+A less-than operator must not be paired with a later `>` (here the one of `operator>`) as the template arguments of a generic function call across statements.
 
 See https://github.com/PrismJS/prism/issues/3686

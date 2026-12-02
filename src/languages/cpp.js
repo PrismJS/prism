@@ -82,9 +82,7 @@ export default {
 
 		insertBefore(cpp, 'keyword', {
 			'generic-function': {
-				// Template arguments don't contain statements, so a less-than operator must not pair up
-				// with a later `>` (e.g. `operator>`) across `;`.
-				// Braces stay allowed for braced initializers, e.g. `make<S{1, 2}>()`.
+				// `;` ends a statement, so `<` in `operator<` can't pair with a `>` after it.
 				pattern: /\b(?!operator\b)[a-z_]\w*\s*<(?:[^<>;]|<[^<>;]*>)*>(?=\s*\()/i,
 				inside: {
 					'function': /^\w+/,
