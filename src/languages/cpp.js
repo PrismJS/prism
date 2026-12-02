@@ -82,7 +82,8 @@ export default {
 
 		insertBefore(cpp, 'keyword', {
 			'generic-function': {
-				pattern: /\b(?!operator\b)[a-z_]\w*\s*<(?:[^<>]|<[^<>]*>)*>(?=\s*\()/i,
+				// `;` ends a statement, so `<` in `operator<` can't pair with a `>` after it.
+				pattern: /\b(?!operator\b)[a-z_]\w*\s*<(?:[^<>;]|<[^<>;]*>)*>(?=\s*\()/i,
 				inside: {
 					'function': /^\w+/,
 					'generic': {
