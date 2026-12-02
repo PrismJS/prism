@@ -101,10 +101,7 @@ export default {
 			},
 			'tag': tag,
 			'important': anchorOrAlias,
-			// `-` and `:` are indicators only when followed by a space (or the end of the line), `-` only when it also
-			// follows a space or starts the line (not in `npm test -- --watch`), and `:` also when directly following
-			// a quoted key or a flow collection (e.g. `{"a":1}`).
-			// Everywhere else they are part of a plain scalar (e.g. `a-b`, `hello:world`).
+			// `-` and `:` inside a plain scalar stay text, e.g. `a-b`, `npm test -- --watch`, `hello:world`.
 			'punctuation': /---|(?<!\S)-(?=\s|$)|:(?=\s|$)|(?<=["'\]}]):|[[\]{},|>?]|\.\.\./,
 		};
 	},

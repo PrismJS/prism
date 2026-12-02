@@ -57,7 +57,6 @@ run: npm test -- --watch
 
 ----------------------------------------------------
 
-Checks that `-` and `:` inside plain scalars are not highlighted as punctuation, while `-` and `:`
-followed by a space or directly following a quoted key still are.
+Checks that `-` and `:` inside plain scalars are not highlighted as punctuation, while `-` and `:` followed by a space or directly following a quoted key still are.
 
 See https://github.com/PrismJS/prism/issues/2563 and https://github.com/PrismJS/prism/issues/3586
