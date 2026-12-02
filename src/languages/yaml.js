@@ -40,7 +40,7 @@ export default {
 		function createValuePattern (value, flags) {
 			flags = (flags || '').replace(/m/g, '') + 'm'; // add m flag
 			const pattern =
-				/((?:[:\-](?=\s)\s*|["'\]}]:\s*|[,[{]\s*)(?:\s<<prop>>[ \t]+)?)(?:<<value>>)(?=[ \t]*(?:$|,|\]|\}|(?:[\r\n]\s*)?#))/.source
+				/(?<=(?:[:\-](?=\s)\s*|["'\]}]:\s*|[,[{]\s*)(?:\s<<prop>>[ \t]+)?)(?:<<value>>)(?=[ \t]*(?:$|,|\]|\}|(?:[\r\n]\s*)?#))/.source
 					.replace(/<<prop>>/g, () => properties)
 					.replace(/<<value>>/g, () => value);
 			return RegExp(pattern, flags);
@@ -78,22 +78,18 @@ export default {
 					/\d{4}-\d\d?-\d\d?(?:[tT]|[ \t]+)\d\d?:\d{2}:\d{2}(?:\.\d*)?(?:[ \t]*(?:Z|[-+]\d\d?(?::\d{2})?))?|\d{4}-\d{2}-\d{2}|\d\d?:\d{2}(?::\d{2}(?:\.\d*)?)?/
 						.source
 				),
-				lookbehind: true,
 				alias: 'number',
 			},
 			'boolean': {
 				pattern: createValuePattern(/false|true/.source, 'i'),
-				lookbehind: true,
 				alias: 'important',
 			},
 			'null': {
 				pattern: createValuePattern(/null|~/.source, 'i'),
-				lookbehind: true,
 				alias: 'important',
 			},
 			'string': {
 				pattern: createValuePattern(string),
-				lookbehind: true,
 				greedy: true,
 			},
 			'number': {
@@ -102,7 +98,6 @@ export default {
 						.source,
 					'i'
 				),
-				lookbehind: true,
 			},
 			'tag': tag,
 			'important': anchorOrAlias,
