@@ -14,8 +14,7 @@ export default {
 		return {
 			'comment': {
 				// An escaped percent sign (`\%`) is a literal, but `\\%` is a line break followed by a comment.
-				pattern: /((?:^|[^\\])(?:\\\\)*)%.*/m,
-				lookbehind: true,
+				pattern: /(?<=(?<!\\)(?:\\\\)*)%.*/,
 			},
 			// the verbatim environment prints whitespace to the document
 			'cdata': {
