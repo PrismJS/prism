@@ -22,6 +22,52 @@ export default {
 			'variable': /^\$\(|^`|\)$|`$/,
 		};
 
+		/**
+		 * Builds the pattern of a double-quoted string.
+		 *
+		 * In Bash, `$(…)` and `${…}` start a new quoting context, so double quotes inside of them do not end the
+		 * string: `"$(cd "$(dirname "$0")" && pwd)"` is a single word. Regular expressions cannot nest without
+		 * limit, so we support a few levels of nesting, which covers real scripts.
+		 *
+		 * Every alternative inside of a loop starts with a character that the others cannot start with, which
+		 * keeps the pattern from backtracking exponentially on strings with a missing closing quote.
+		 *
+		 * @param {number} depth The number of nested quoting contexts to support.
+		 * @returns {string}
+		 */
+		function doubleQuotedString (depth) {
+			// Strings that cannot contain any substitutions.
+			let string = '"(?:\\\\[\\s\\S]|[^"\\\\])*"';
+
+			for (let i = 0; i < depth; i++) {
+				// Parentheses inside of a command substitution, e.g. in `$(( (1 + 2) * 3 ))`.
+				let parens = '\\((?:\\\\[\\s\\S]|[^()"\'\\\\])*\\)';
+				for (let j = 0; j < 3; j++) {
+					parens = '\\((?:\\\\[\\s\\S]|[^()"\'\\\\]|' + parens + ')*\\)';
+				}
+
+				const commandSubstitution =
+					'\\$\\((?:\\\\[\\s\\S]|' + string + "|'[^']*'|" + parens + '|[^()"\'\\\\])*\\)';
+
+				let parameterExpansion = '\\$\\{(?:\\\\[\\s\\S]|' + string + '|[^{}"\\\\$]|\\$(?!\\{))*\\}';
+				parameterExpansion =
+					'\\$\\{(?:\\\\[\\s\\S]|' +
+					string +
+					'|' +
+					parameterExpansion +
+					'|[^{}"\\\\$]|\\$(?!\\{))*\\}';
+
+				string =
+					'"(?:\\\\[\\s\\S]|' +
+					commandSubstitution +
+					'|' +
+					parameterExpansion +
+					'|\\$(?![({])|`[^`]+`|[^"\\\\`$])*"';
+			}
+
+			return string;
+		}
+
 		const insideString = {
 			'bash': commandAfterHeredoc,
 			'environment': {
@@ -149,8 +195,7 @@ export default {
 				// “Normal” string
 				{
 					// https://www.gnu.org/software/bash/manual/html_node/Double-Quotes.html
-					pattern:
-						/(^|[^\\](?:\\\\)*)"(?:\\[\s\S]|\$\([^)]+\)|\$(?!\()|`[^`]+`|[^"\\`$])*"/,
+					pattern: RegExp('(^|[^\\\\](?:\\\\\\\\)*)' + doubleQuotedString(3)),
 					lookbehind: true,
 					greedy: true,
 					inside: insideString,
