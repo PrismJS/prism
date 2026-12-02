@@ -1,5 +1,7 @@
+import registry from '../registry.js';
+
 /** @type {import('../types.d.ts').LanguageProto<'python'>} */
-export default {
+const Self = {
 	id: 'python',
 	alias: 'py',
 	grammar: {
@@ -69,3 +71,7 @@ export default {
 		'punctuation': /[{}[\];(),.:]/,
 	},
 };
+
+export default Self;
+
+registry.add(Self);
