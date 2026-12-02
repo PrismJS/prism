@@ -34,7 +34,7 @@ export default {
 			greedy: true,
 		},
 		'symbol': {
-			pattern: /'[^()\[\]#'\s]+/,
+			pattern: /'(\|(?:[^\\|]|\\.)*\||[^()\[\]#'\s]+)/,
 			greedy: true,
 		},
 		'char': {
