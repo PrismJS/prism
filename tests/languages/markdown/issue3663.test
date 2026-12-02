@@ -1,0 +1,19 @@
+[^1]: My reference.
+[a^b]: http://prismjs.com
+
+----------------------------------------------------
+
+[
+	"[^1]: My reference.\r\n",
+	["url-reference", [
+		["punctuation", "["],
+		["variable", "a^b"],
+		["punctuation", "]"],
+		["punctuation", ":"],
+		" http://prismjs.com"
+	]]
+]
+
+----------------------------------------------------
+
+Checks that a footnote definition is not a URL reference, while a caret later in the label still is. See #3663

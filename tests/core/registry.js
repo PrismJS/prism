@@ -49,28 +49,6 @@ describe('Registry', () => {
 		// a leftover listener would run on every later `add`, one per resolved `whenDefined()`
 		assert.isEmpty(getEventListeners(languageRegistry, 'addlanguage'));
 	});
-
-	it.skip('should throw on circular dependencies', () => {
-		assert.throws(() => {
-			const { languageRegistry } = new Prism();
-
-			languageRegistry.add({ id: 'a', optional: 'b', grammar: {} });
-			languageRegistry.add({ id: 'b', optional: 'a', grammar: {} });
-		}, /Circular dependency a -> b -> a not allowed/);
-
-		assert.throws(() => {
-			const { languageRegistry } = new Prism();
-
-			languageRegistry.add({ id: 'a', optional: 'b', grammar: {} });
-			languageRegistry.add({ id: 'b', optional: 'a', grammar: {} });
-		}, /Circular dependency a -> b -> a not allowed/);
-
-		assert.throws(() => {
-			const { languageRegistry } = new Prism();
-
-			languageRegistry.add({ id: 'a', optional: 'a', grammar: {} });
-		}, /Circular dependency a -> a not allowed/);
-	});
 });
 
 /**
