@@ -6,6 +6,7 @@ volumes:
   - ./html:/var/www/html
   - a-b
 json: {"a":1, "b":[2]}
+run: npm test -- --watch
 
 ----------------------------------------------------
 
@@ -47,7 +48,11 @@ json: {"a":1, "b":[2]}
 	["punctuation", "["],
 	["number", "2"],
 	["punctuation", "]"],
-	["punctuation", "}"]
+	["punctuation", "}"],
+
+	["key", "run"],
+	["punctuation", ":"],
+	" npm test -- --watch"
 ]
 
 ----------------------------------------------------
