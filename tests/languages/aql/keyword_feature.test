@@ -3,9 +3,14 @@ COUNT
 
 AGGREGATE
 ALL
+ALL_SHORTEST_PATHS
 AND
 ANY
 ASC
+AT LEAST
+AT  LEAST
+AT
+LEAST
 COLLECT
 DESC
 DISTINCT
@@ -58,9 +63,13 @@ OPTIONS
 
 	["keyword", "AGGREGATE"],
 	["keyword", "ALL"],
+	["keyword", "ALL_SHORTEST_PATHS"],
 	["keyword", "AND"],
 	["keyword", "ANY"],
 	["keyword", "ASC"],
+	["keyword", "AT LEAST"],
+	["keyword", "AT  LEAST"],
+	["keyword", "AT\r\nLEAST"],
 	["keyword", "COLLECT"],
 	["keyword", "DESC"],
 	["keyword", "DISTINCT"],
