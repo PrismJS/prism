@@ -1,0 +1,42 @@
+val s = "a /* b"
+val t = 1 */ 2
+val m = """x /* y"""
+val u = 3 */ 4
+
+----------------------------------------------------
+
+[
+	["keyword", "val"],
+	" s ",
+	["operator", "="],
+	["string-literal", [
+		["string", "\"a /* b\""]
+	]],
+
+	["keyword", "val"],
+	" t ",
+	["operator", "="],
+	["number", "1"],
+	["operator", "*"],
+	["operator", "/"],
+	["number", "2"],
+
+	["keyword", "val"],
+	" m ",
+	["operator", "="],
+	["string-literal", [
+		["string", "\"\"\"x /* y\"\"\""]
+	]],
+
+	["keyword", "val"],
+	" u ",
+	["operator", "="],
+	["number", "3"],
+	["operator", "*"],
+	["operator", "/"],
+	["number", "4"]
+]
+
+----------------------------------------------------
+
+Checks that "/*" inside a string does not start a comment. See #3722
