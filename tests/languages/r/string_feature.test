@@ -2,6 +2,10 @@
 "fo\"obar"
 ''
 'fo\'obar'
+'multi
+line'
+"multi
+line"
 
 ----------------------------------------------------
 
@@ -9,9 +13,11 @@
 	["string", "\"\""],
 	["string", "\"fo\\\"obar\""],
 	["string", "''"],
-	["string", "'fo\\'obar'"]
+	["string", "'fo\\'obar'"],
+	["string", "'multi\r\nline'"],
+	["string", "\"multi\r\nline\""]
 ]
 
 ----------------------------------------------------
 
-Checks for single-quoted and double-quoted strings.
+Checks for single-quoted and double-quoted strings, including multi-line ones.
