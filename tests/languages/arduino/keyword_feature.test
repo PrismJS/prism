@@ -33,6 +33,9 @@ int
 long
 integer
 double
+char
+float
+short
 
 ----------------------------------------------------
 
@@ -71,5 +74,8 @@ double
 	["keyword", "int"],
 	["keyword", "long"],
 	["keyword", "integer"],
-	["keyword", "double"]
+	["keyword", "double"],
+	["keyword", "char"],
+	["keyword", "float"],
+	["keyword", "short"]
 ]
