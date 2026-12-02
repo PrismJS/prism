@@ -11,8 +11,14 @@ export default {
 		return {
 			'directive': {
 				pattern:
-					/^[ \t]*#(?:DEFINE|ELIF|ELSE|ENDIF|IF|IFDEF|IFNDEF|INCLUDE|UNDEFINE)\b.*/im,
+					/^[ \t]*#(?:DEFINE|ELIF|ELSE|ENDIF|IF|IFDEF|IFNDEF|INCLUDE|INSERT|NAME|READCLAUSES|REGION|SECTION|UNDEF)\b.*/i,
 				alias: 'property',
+			},
+			'text-content': {
+				pattern:
+					/(^[ \t]*TEXT\b[^\r\n]*(?:\r\n|\r(?!\n)|\n))(?![ \t]*ENDTEXT\b)[\s\S]+?(?=^[ \t]*ENDTEXT\b|(?![\s\S]))/im,
+				lookbehind: true,
+				greedy: true,
 			},
 			'comment': [
 				{
@@ -39,7 +45,7 @@ export default {
 			],
 			'textmerge': interpolation,
 			'boolean': /\.(?:F|T)\./i,
-			'constant': {
+			'null': {
 				pattern: /\.NULL\./i,
 				alias: 'keyword',
 			},
@@ -85,7 +91,7 @@ export default {
 			},
 			'function': /\b[a-z_]\w*(?=[ \t]*\()/i,
 			'number': /(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:e[+-]?\d+)?/i,
-			'operator': /\.(?:AND|NOT|OR)\.|\b(?:AND|NOT|OR)\b|<>|<=|>=|==|[=<>$+\-*\/^%]/i,
+			'operator': /\.(?:AND|NOT|OR)\.|\b(?:AND|NOT|OR)\b|<>|<=|>=|==|!=|[=<>$+\-*\/^%!#]/i,
 			'punctuation': /[()[\]{},;:.]/,
 		};
 	},

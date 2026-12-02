@@ -65,8 +65,6 @@ ENDTEXT
 	["keyword", "ENDIF"],
 	["keyword", "ENDFOR"],
 	["command", "TEXT"],
-	["punctuation", "("],
-	["string", ["\"texto\""]],
-	["punctuation", ")"],
+	["text-content", "(\"texto\")\r\n"],
 	["keyword", "ENDTEXT"]
 ]

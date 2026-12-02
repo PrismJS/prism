@@ -39,7 +39,7 @@ ENDDEFINE
 	["operator", "NOT"],
 	["boolean", ".F."],
 	["operator", "OR"],
-	["constant", ".NULL."],
+	["null", ".NULL."],
 
 	"\r\n    ? ",
 	["builtin", "ALLTRIM"],

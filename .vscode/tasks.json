@@ -1,0 +1,20 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Pruebas Visual FoxPro",
+			"type": "shell",
+			"command": "npm",
+			"args": ["run", "test:languages", "--", "--language=vfp"],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Patrones e identificadores VFP",
+			"type": "shell",
+			"command": "npm run test:patterns -- --grep vfp; result=$?; npm run test:identifiers -- --grep vfp || result=$?; exit $result",
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
