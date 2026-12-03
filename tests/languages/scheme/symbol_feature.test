@@ -1,13 +1,15 @@
 'turkey
 (define a 'foo)
 (define b '|foo bar|)
+(define b '|foo\| bar|)
 
 ----------------------------------------------------
 
 [
 	["symbol", "'turkey"],
 	["punctuation", "("], ["keyword", "define"], " a ", ["symbol", "'foo"], ["punctuation", ")"],
-	["punctuation", "("], ["keyword", "define"], " b ", ["symbol", "'|foo bar|"], ["punctuation", ")"]
+	["punctuation", "("], ["keyword", "define"], " b ", ["symbol", "'|foo bar|"], ["punctuation", ")"],
+	["punctuation", "("], ["keyword", "define"], " b ", ["symbol", "'|foo\\| bar|"], ["punctuation", ")"]
 ]
 
 ----------------------------------------------------
