@@ -1,0 +1,93 @@
+a = "#a##b#"
+b = "x ## y #c#"
+c = "##"
+d = "#variables.port##arguments.path#"
+e = 'it''s ##1 #name#'
+
+----------------------------------------------------
+
+[
+	"a ",
+	["operator", "="],
+	["string", [
+		"\"",
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["a"]],
+			["interpolation-punctuation", "#"]
+		]],
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["b"]],
+			["interpolation-punctuation", "#"]
+		]],
+		"\""
+	]],
+
+	"\r\nb ",
+	["operator", "="],
+	["string", [
+		"\"x ",
+		["escape", "##"],
+		" y ",
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["c"]],
+			["interpolation-punctuation", "#"]
+		]],
+		"\""
+	]],
+
+	"\r\nc ",
+	["operator", "="],
+	["string", [
+		"\"",
+		["escape", "##"],
+		"\""
+	]],
+
+	"\r\nd ",
+	["operator", "="],
+	["string", [
+		"\"",
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", [
+				["scope", "variables"],
+				["punctuation", "."],
+				"port"
+			]],
+			["interpolation-punctuation", "#"]
+		]],
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", [
+				["scope", "arguments"],
+				["punctuation", "."],
+				"path"
+			]],
+			["interpolation-punctuation", "#"]
+		]],
+		"\""
+	]],
+
+	"\r\ne ",
+	["operator", "="],
+	["string", [
+		"'it",
+		["escape", "''"],
+		"s ",
+		["escape", "##"],
+		"1 ",
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["name"]],
+			["interpolation-punctuation", "#"]
+		]],
+		"'"
+	]]
+]
+
+----------------------------------------------------
+
+In strings `##` is an escaped hash, except where it closes one interpolation and opens the next one: `#a##b#` is two interpolations.

@@ -1,0 +1,71 @@
+<bx:query name="q">
+	SELECT `#col#`, #x# FROM t WHERE a = '#v#' ##1
+</bx:query>
+
+----------------------------------------------------
+
+[
+	["query", [
+		["bx-tag", [
+			["tag", [
+				["punctuation", "<"],
+				["namespace", "bx:"],
+				"query"
+			]],
+			["attr-name", "name"],
+			["punctuation", "="],
+			["attr-value", [
+				["punctuation", "\""],
+				"q",
+				["punctuation", "\""]
+			]],
+			["punctuation", ">"]
+		]],
+
+		["keyword", "SELECT"],
+		["identifier", [
+			["punctuation", "`"],
+			["interpolation", [
+				["interpolation-punctuation", "#"],
+				["expression", ["col"]],
+				["interpolation-punctuation", "#"]
+			]],
+			["punctuation", "`"]
+		]],
+		["punctuation", ","],
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["x"]],
+			["interpolation-punctuation", "#"]
+		]],
+		["keyword", "FROM"],
+		" t ",
+		["keyword", "WHERE"],
+		" a ",
+		["operator", "="],
+		["sql-string-literal", [
+			"'",
+			["interpolation", [
+				["interpolation-punctuation", "#"],
+				["expression", ["v"]],
+				["interpolation-punctuation", "#"]
+			]],
+			"'"
+		]],
+		["escape", "##"],
+		["number", "1"],
+
+		["bx-tag", [
+			["tag", [
+				["punctuation", "</"],
+				["namespace", "bx:"],
+				"query"
+			]],
+			["punctuation", ">"]
+		]]
+	]]
+]
+
+----------------------------------------------------
+
+The SQL body of `<bx:query>` is interpolated, including quoted identifiers.
