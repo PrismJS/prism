@@ -396,12 +396,12 @@ export default {
 					'attribute': {
 						// Attributes
 						// [Foo], [Foo(1), Bar(2, Prop = "foo")], [return: Foo(1), Bar(2)], [assembly: Foo(Bar)]
+						// A line with only a `// comment` or `#if` can come right before the attribute
 						pattern: re(
-							/((?:^|[^\s\w>)?])\s*\[\s*)(?:<<0>>\s*:\s*)?<<1>>(?:\s*,\s*<<1>>)*(?=\s*\])/
+							/(?<=(?:^|[^\s\w>)?]|(?:^|[\r\n])[\t ]*(?:\/\/|#).*[\r\n])\s*\[\s*)(?:<<0>>\s*:\s*)?<<1>>(?:\s*,\s*<<1>>)*(?=\s*\](?!\s*=))/
 								.source,
 							[attrTarget, attr]
 						),
-						lookbehind: true,
 						greedy: true,
 						inside: {
 							'target': {
