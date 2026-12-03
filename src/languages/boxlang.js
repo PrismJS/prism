@@ -33,6 +33,9 @@ const returnFormats = 'array|json|plain|query|struct|wddx|xml';
 // An interpolation `#expr#` inside of a string. Quoted strings inside of the expression are skipped over.
 const interpolation = /#(?:[^#"'\r\n]|"[^"\r\n]*"|'[^'\r\n]*')+#/.source;
 
+// Either an interpolation or an escaped hash (`##`). This is a single alternative so that `##` has exactly one way to be matched.
+const hashOrInterpolation = /#(?:[^#"'\r\n]|"[^"\r\n]*"|'[^'\r\n]*')*#/.source;
+
 // Balanced parentheses (up to 3 levels), which skip over strings
 const parens = /\((?:[^()"']|"[^"]*"|'[^']*'|\((?:[^()"']|"[^"]*"|'[^']*'|\([^()]*\))*\))*\)/
 	.source;
@@ -77,20 +80,14 @@ function stringContent (quote) {
 const stringTokens = [
 	{
 		pattern: RegExp(
-			/"(?:[^"#]|""|##|<interpolation>)*"/.source.replace(
-				/<interpolation>/g,
-				() => interpolation
-			)
+			/"(?:[^"#]|""|<hash>)*"/.source.replace(/<hash>/g, () => hashOrInterpolation)
 		),
 		greedy: true,
 		inside: stringContent('"'),
 	},
 	{
 		pattern: RegExp(
-			/'(?:[^'#]|''|##|<interpolation>)*'/.source.replace(
-				/<interpolation>/g,
-				() => interpolation
-			)
+			/'(?:[^'#]|''|<hash>)*'/.source.replace(/<hash>/g, () => hashOrInterpolation)
 		),
 		greedy: true,
 		inside: stringContent("'"),
