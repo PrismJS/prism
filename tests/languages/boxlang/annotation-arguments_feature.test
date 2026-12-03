@@ -1,0 +1,59 @@
+@singleton
+@cache( timeout = 30, "x" )
+@foo-bar.baz( [ 1, 2 ], ( 1 + 2 ) )
+class {}
+
+----------------------------------------------------
+
+[
+	["annotation", [
+		["annotation-name", [
+			["punctuation", "@"],
+			"singleton"
+		]]
+	]],
+
+	["annotation", [
+		["annotation-name", [
+			["punctuation", "@"],
+			"cache"
+		]],
+		["punctuation", "("],
+		" timeout ",
+		["operator", "="],
+		["number", "30"],
+		["punctuation", ","],
+		["string", ["\"x\""]],
+		["punctuation", ")"]
+	]],
+
+	["annotation", [
+		["annotation-name", [
+			["punctuation", "@"],
+			"foo-bar.baz"
+		]],
+		["punctuation", "("],
+		["punctuation", "["],
+		["number", "1"],
+		["punctuation", ","],
+		["number", "2"],
+		["punctuation", "]"],
+		["punctuation", ","],
+		["punctuation", "("],
+		["number", "1"],
+		["operator", "+"],
+		["number", "2"],
+		["punctuation", ")"],
+		["punctuation", ")"]
+	]],
+
+	["keyword", "class"],
+	["class-header", [
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks for annotations with arguments, which are similar to Java annotations.

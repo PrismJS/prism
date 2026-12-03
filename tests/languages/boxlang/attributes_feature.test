@@ -1,0 +1,131 @@
+@singleton
+class extends="models.Base" implements="IFoo, IBar" accessors=true {
+	property name="id" type="numeric" default=0;
+	property
+		name="owner"
+		type="models.User";
+	function init() output=false hint="Creates it" {}
+	function foo() { x = 1 }
+	bx:http url="x" method="get" {}
+}
+class Foo extends="Bar" {}
+interface extends="IFoo" {}
+
+----------------------------------------------------
+
+[
+	["annotation", [
+		["annotation-name", [
+			["punctuation", "@"],
+			"singleton"
+		]]
+	]],
+
+	["keyword", "class"],
+	["class-header", [
+		["attr-name", "extends"],
+		["operator", "="],
+		["quoted-string", ["\"models.Base\""]],
+		["attr-name", "implements"],
+		["operator", "="],
+		["quoted-string", ["\"IFoo, IBar\""]],
+		["attr-name", "accessors"],
+		["operator", "="],
+		["boolean", "true"]
+	]],
+	["punctuation", "{"],
+
+	["keyword", "property"],
+	["property-attributes", [
+		["attr-name", "name"],
+		["operator", "="],
+		["quoted-string", ["\"id\""]],
+		["attr-name", "type"],
+		["operator", "="],
+		["builtin-type", "\"numeric\""],
+		["attr-name", "default"],
+		["operator", "="],
+		["number", "0"]
+	]],
+	["punctuation", ";"],
+
+	["keyword", "property"],
+	["property-attributes", [
+		["attr-name", "name"],
+		["operator", "="],
+		["quoted-string", ["\"owner\""]],
+
+		["attr-name", "type"],
+		["operator", "="],
+		["quoted-string", ["\"models.User\""]]
+	]],
+	["punctuation", ";"],
+
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "init"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["function-attributes", [
+		["attr-name", "output"],
+		["operator", "="],
+		["boolean", "false"],
+		["attr-name", "hint"],
+		["operator", "="],
+		["quoted-string", ["\"Creates it\""]]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "foo"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	" x ",
+	["operator", "="],
+	["number", "1"],
+	["punctuation", "}"],
+
+	["namespace", "bx"],
+	["punctuation", ":"],
+	"http",
+	["component-attributes", [
+		["attr-name", "url"],
+		["operator", "="],
+		["quoted-string", ["\"x\""]],
+		["attr-name", "method"],
+		["operator", "="],
+		["quoted-string", ["\"get\""]]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["punctuation", "}"],
+
+	["keyword", "class"],
+	["class-header", [
+		["header-class-name", "Foo"],
+		["attr-name", "extends"],
+		["operator", "="],
+		["quoted-string", ["\"Bar\""]]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "interface"],
+	["class-header", [
+		["attr-name", "extends"],
+		["operator", "="],
+		["quoted-string", ["\"IFoo\""]]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks for attributes of classes, interfaces, properties, functions and components. A class following an annotation with arguments is not swallowed by the function attributes.
