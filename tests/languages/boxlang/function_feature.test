@@ -32,7 +32,7 @@ public function world() {}
 	["punctuation", "{"],
 	["punctuation", "}"],
 
-	["keyword", "public"],
+	["modifier", "public"],
 	["keyword", "function"],
 	["function-parameters", [
 		["function-name", "world"],

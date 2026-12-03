@@ -14,6 +14,11 @@ import sql from './sql.js';
 // An interpolation `#expr#`. Quoted strings inside of the expression are skipped over.
 const interpolation = /#(?:[^#"'\r\n]|"[^"\r\n]*"|'[^'\r\n]*')+#/.source;
 
+// The types the runtime knows about and the formats a query or remote function can return
+const internalTypes =
+	'any|array|bigdecimal|biginteger|binary|bit|boolean|byte|char|class|closure|collection|component|date|datetime|decimal|double|email|file|float|function|guid|int|integer|key|lambda|list|long|null|number|numeric|object|query|set|short|stream|string|stringbuilder|struct|throwable|time|timestamp|udf|uuid|variablename|void|xml';
+const returnFormats = 'array|json|plain|query|struct|wddx|xml';
+
 // The value of a component attribute. Attribute values can contain interpolations.
 const attrValue =
 	/"(?:[^"#]|""|##|<interpolation>)*"|'(?:[^'#]|''|##|<interpolation>)*'|(?:[^\s"'=<>`/]|\/(?!>))+/.source.replace(
@@ -56,6 +61,23 @@ const tagInside = {
 			'punctuation': /^<\/?/,
 			'namespace': /^[^\s>/:]+:/,
 		},
+	},
+	// returntype="array", returnformat="json" and type="numeric"
+	'return-format': {
+		pattern: RegExp(
+			`(\\breturn(?:format|type)\\s*=\\s*)(?:"(?:${returnFormats})"|'(?:${returnFormats})')`,
+			'i'
+		),
+		lookbehind: true,
+		alias: 'builtin',
+	},
+	'builtin-type': {
+		pattern: RegExp(
+			`(\\b(?:return)?type\\s*=\\s*)(?:"(?:${internalTypes})(?:\\[\\])?"|'(?:${internalTypes})(?:\\[\\])?')`,
+			'i'
+		),
+		lookbehind: true,
+		alias: 'builtin',
 	},
 	'attr-value': {
 		pattern: RegExp(/(=\s*)/.source + '(?:' + attrValue + ')'),

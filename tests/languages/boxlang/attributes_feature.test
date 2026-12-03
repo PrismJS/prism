@@ -42,7 +42,7 @@ interface extends="IFoo" {}
 		["quoted-string", ["\"id\""]],
 		["attr-name", "type"],
 		["operator", "="],
-		["quoted-string", ["\"numeric\""]],
+		["builtin-type", "\"numeric\""],
 		["attr-name", "default"],
 		["operator", "="],
 		["number", "0"]

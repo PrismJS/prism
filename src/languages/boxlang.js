@@ -19,6 +19,17 @@ const attrName = RegExp(attrNameSource + /(?=\s*[=:](?![=>:]))/.source, 'i');
 // The value of an attribute: `"x"`, `'x'` or `x`
 const attrValue = /"[^"]*"|'[^']*'|[^\s{};"']+/.source;
 
+// The scopes of BoxLang. See https://boxlang.ortusbooks.com/boxlang-language/variable-scopes
+const scopes =
+	'application|arguments|attributes|bxfile|bxhttp|bxthread|caller|cgi|client|cluster|cookie|form|local|request|server|session|thread|url|variables';
+
+// The types the runtime knows about, which can be used in type hints, casts and `type=` attributes
+const internalTypes =
+	'any|array|bigdecimal|biginteger|binary|bit|boolean|byte|char|class|closure|collection|component|date|datetime|decimal|double|email|file|float|function|guid|int|integer|key|lambda|list|long|null|number|numeric|object|query|set|short|stream|string|stringbuilder|struct|throwable|time|timestamp|udf|uuid|variablename|void|xml';
+
+// The formats a query or a remote function can return: `returnType: "array"` and `returnFormat="json"`
+const returnFormats = 'array|json|plain|query|struct|wddx|xml';
+
 // An interpolation `#expr#` inside of a string. Quoted strings inside of the expression are skipped over.
 const interpolation = /#(?:[^#"'\r\n]|"[^"\r\n]*"|'[^'\r\n]*')+#/.source;
 
@@ -53,7 +64,7 @@ const interpolationToken = {
  */
 function stringContent (quote) {
 	return {
-		'escape': RegExp('##|' + quote + quote),
+		'escape': quote === '"' ? /""|##/ : /##|''/,
 		'interpolation': interpolationToken,
 	};
 }
@@ -93,6 +104,33 @@ const stringTokens = [
  */
 const regionStrings = stringTokens.map(token => ({ ...token, alias: 'string' }));
 
+/**
+ * The tokens for the values of `returnType`, `returnFormat` and `type` attributes: `returnFormat="json"`, `type="numeric"`.
+ * They are used in attribute regions, so they are not matched in other strings.
+ *
+ * @type {import('../types.d.ts').Grammar}
+ */
+const attributeTypeTokens = {
+	'return-format': {
+		pattern: RegExp(
+			`(\\breturn(?:format|type)["']?\\s*[=:]\\s*)(?:'(?:${returnFormats})'|"(?:${returnFormats})")`,
+			'i'
+		),
+		lookbehind: true,
+		greedy: true,
+		alias: 'builtin',
+	},
+	'builtin-type': {
+		pattern: RegExp(
+			`(\\b(?:return)?type["']?\\s*[=:]\\s*)(?:"(?:${internalTypes})(?:\\[\\])?"|'(?:${internalTypes})(?:\\[\\])?')`,
+			'i'
+		),
+		lookbehind: true,
+		greedy: true,
+		alias: 'builtin',
+	},
+};
+
 /** @type {import('../types.d.ts').LanguageProto<'boxlang'>} */
 export default {
 	id: 'boxlang',
@@ -123,7 +161,8 @@ export default {
 			$rest: sqlWithInterpolation,
 		};
 
-		return {
+		/** @type {Record<string, any>} */
+		const grammar = {
 			'doc-comment': {
 				pattern: /\/\*\*(?!\/)[\s\S]*?\*\//,
 				greedy: true,
@@ -172,6 +211,7 @@ export default {
 				},
 			},
 
+			...attributeTypeTokens,
 			'string': stringTokens,
 
 			// `set{ 1, 2, 3 }` is a set literal. `set` is only a keyword here.
@@ -235,6 +275,7 @@ export default {
 				lookbehind: true,
 				greedy: true,
 				inside: {
+					...attributeTypeTokens,
 					'quoted-string': regionStrings,
 					'attr-name': attrName,
 					$rest: 'boxlang',
@@ -252,6 +293,7 @@ export default {
 				lookbehind: true,
 				greedy: true,
 				inside: {
+					...attributeTypeTokens,
 					'quoted-string': regionStrings,
 					'attr-name': attrName,
 					$rest: 'boxlang',
@@ -268,6 +310,7 @@ export default {
 				lookbehind: true,
 				greedy: true,
 				inside: {
+					...attributeTypeTokens,
 					'quoted-string': regionStrings,
 					'attr-name': attrName,
 					$rest: 'boxlang',
@@ -369,6 +412,28 @@ export default {
 				alias: 'function',
 			},
 
+			// scope.variable: url.id, session.user, local.x, variables.foo, this.bar, super.init(), static.count
+			'scope': [
+				{
+					pattern: RegExp(`(^|[^\\w$.@:])(?:${scopes})(?=[.[]|\\?\\.)`, 'i'),
+					lookbehind: true,
+					alias: 'variable',
+				},
+				{
+					pattern: /(^|[^\w$.@:])(?:static(?=[.[]|::)|super(?![\w$])|this(?![\w$]))/i,
+					lookbehind: true,
+					alias: 'variable',
+				},
+			],
+
+			// Modifiers of functions, properties and variables: public, private, remote, package, static, final, abstract, default, var
+			'modifier': {
+				pattern:
+					/(^|[^\w$.@:])(?:abstract|default(?=\s+(?![:{]))|final|package|private|public|remote|required|static(?=\s+(?!\{))|var)(?![\w$])/i,
+				lookbehind: true,
+				alias: 'keyword',
+			},
+
 			// Keywords are not highlighted when they are accessed as a member (`foo.default`)
 			'keyword': {
 				pattern:
@@ -410,5 +475,19 @@ export default {
 
 			'punctuation': /\.{3}|[{}[\]();,.:@#]/,
 		};
+
+		// Internal types are highlighted inside of the types of parameters, variables, return types, catches and casts
+		const typeInside = {
+			'builtin-type': {
+				pattern: RegExp(`^(?:${internalTypes})(?:\\[\\])?$`, 'i'),
+				alias: 'builtin',
+			},
+		};
+		for (const token of grammar['class-name'].slice(2)) {
+			token.inside = typeInside;
+		}
+		grammar['function-parameters'].inside['parameter-type'].inside = typeInside;
+
+		return grammar;
 	},
 };

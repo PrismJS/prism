@@ -18,25 +18,29 @@ models.User function c() {}
 	["function-parameters", [
 		["function-name", "a"],
 		["punctuation", "("],
-		["keyword", "required"],
-		["parameter-type", "models.User"],
+		["modifier", "required"],
+		["parameter-type", ["models.User"]],
 		" user",
 		["punctuation", ","],
-		["parameter-type", "numeric"],
+		["parameter-type", [
+			["builtin-type", "numeric"]
+		]],
 		" age ",
 		["operator", "="],
 		["number", "3"],
 		["punctuation", ","],
-		["parameter-type", "any"],
+		["parameter-type", [
+			["builtin-type", "any"]
+		]],
 		" x ",
 		["keyword", "default"],
 		["operator", "="],
 		["quoted-string", ["\"1\""]],
 		["punctuation", ","],
-		["parameter-type", "java:java.util.List"],
+		["parameter-type", ["java:java.util.List"]],
 		" l",
 		["punctuation", ","],
-		["parameter-type", "Foo[]"],
+		["parameter-type", ["Foo[]"]],
 		" f ",
 		["punctuation", ")"]
 	]],
@@ -46,7 +50,9 @@ models.User function c() {}
 	["keyword", "function"],
 	["function-parameters", [
 		["punctuation", "("],
-		["parameter-type", "string"],
+		["parameter-type", [
+			["builtin-type", "string"]
+		]],
 		" x ",
 		["punctuation", ")"]
 	]],
@@ -65,8 +71,8 @@ models.User function c() {}
 	["punctuation", "{"],
 	["punctuation", "}"],
 
-	["keyword", "var"],
-	["class-name", "models.User"],
+	["modifier", "var"],
+	["class-name", ["models.User"]],
 	" u ",
 	["operator", "="],
 	["keyword", "new"],
@@ -78,14 +84,14 @@ models.User function c() {}
 	["punctuation", "("],
 	["punctuation", ")"],
 
-	["keyword", "final"],
-	["class-name", "java:java.util.List"],
+	["modifier", "final"],
+	["class-name", ["java:java.util.List"]],
 	" list ",
 	["operator", "="],
 	["punctuation", "["],
 	["punctuation", "]"],
 
-	["keyword", "var"],
+	["modifier", "var"],
 	" x ",
 	["operator", "="],
 	["number", "1"],
@@ -95,7 +101,7 @@ models.User function c() {}
 	["punctuation", "}"],
 	["keyword", "catch"],
 	["punctuation", "("],
-	["class-name", "models.MyException"],
+	["class-name", ["models.MyException"]],
 	" e ",
 	["punctuation", ")"],
 	["punctuation", "{"],
@@ -103,11 +109,11 @@ models.User function c() {}
 
 	"\r\nx ",
 	["keyword", "castas"],
-	["class-name", "models.Foo"],
+	["class-name", ["models.Foo"]],
 
 	"\r\nx ",
 	["keyword", "instanceof"],
-	["class-name", "models.Foo"],
+	["class-name", ["models.Foo"]],
 
 	["keyword", "if"],
 	["punctuation", "("],
@@ -126,7 +132,7 @@ models.User function c() {}
 	["punctuation", "{"],
 	["punctuation", "}"],
 
-	["class-name", "models.User"],
+	["class-name", ["models.User"]],
 	["keyword", "function"],
 	["function-parameters", [
 		["function-name", "c"],

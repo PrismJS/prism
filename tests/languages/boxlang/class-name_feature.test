@@ -87,7 +87,9 @@ var string s = ""
 	["punctuation", "{"],
 	["punctuation", "}"],
 
-	["class-name", "String"],
+	["class-name", [
+		["builtin-type", "String"]
+	]],
 	["keyword", "function"],
 	["function-parameters", [
 		["function-name", "a"],
@@ -97,7 +99,7 @@ var string s = ""
 	["punctuation", "{"],
 	["punctuation", "}"],
 
-	["class-name", "models.User[]"],
+	["class-name", ["models.User[]"]],
 	["keyword", "function"],
 	["function-parameters", [
 		["function-name", "b"],
@@ -111,19 +113,25 @@ var string s = ""
 	["function-parameters", [
 		["function-name", "c"],
 		["punctuation", "("],
-		["keyword", "required"],
-		["parameter-type", "string"],
+		["modifier", "required"],
+		["parameter-type", [
+			["builtin-type", "string"]
+		]],
 		" name",
 		["punctuation", ","],
-		["parameter-type", "numeric"],
+		["parameter-type", [
+			["builtin-type", "numeric"]
+		]],
 		" age ",
 		["punctuation", ")"]
 	]],
 	["punctuation", "{"],
 	["punctuation", "}"],
 
-	["keyword", "var"],
-	["class-name", "string"],
+	["modifier", "var"],
+	["class-name", [
+		["builtin-type", "string"]
+	]],
 	" s ",
 	["operator", "="],
 	["string", [

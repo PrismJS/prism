@@ -22,7 +22,7 @@ x.if
 
 	["keyword", "for"],
 	["punctuation", "("],
-	["keyword", "var"],
+	["modifier", "var"],
 	" i ",
 	["keyword", "in"],
 	" x ",
@@ -36,7 +36,9 @@ x.if
 	["punctuation", "}"],
 	["keyword", "catch"],
 	["punctuation", "("],
-	["class-name", "any"],
+	["class-name", [
+		["builtin-type", "any"]
+	]],
 	" e ",
 	["punctuation", ")"],
 	["punctuation", "{"],
