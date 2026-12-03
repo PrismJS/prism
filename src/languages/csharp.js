@@ -109,7 +109,7 @@ export default {
 		// https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/lexical-structure#string-literals
 		const character = /'(?:[^\r\n'\\]|\\.|\\[Uux][\da-fA-F]{1,8})'/.source; // simplified pattern
 		const regularString = /"(?:\\.|[^\\"\r\n])*"/.source;
-		const verbatimString = /@"(?:""|\\[\s\S]|[^\\"])*"(?!")/.source;
+		const verbatimString = /@"(?:""|[^"])*"(?!")/.source;
 
 		// attributes
 		const regularStringOrCharacter = regularString + '|' + character;
@@ -181,8 +181,12 @@ export default {
 		return {
 			'string': [
 				{
-					pattern: re(/(^|[^$\\])<<0>>/.source, [verbatimString]),
-					lookbehind: true,
+					// Raw string: """…""" or $"""…""" ends with as many quotes as it starts with
+					pattern: /(?<!["@$\\])\$*("{3,})(?!")[\s\S]*?\1(?!")/,
+					greedy: true,
+				},
+				{
+					pattern: re(/(?<![$\\])<<0>>/.source, [verbatimString]),
 					greedy: true,
 				},
 				{
@@ -421,19 +425,16 @@ export default {
 				'string': {
 					'interpolation-string': [
 						{
-							pattern: re(
-								/(^|[^\\])(?:\$@|@\$)"(?:""|\\[\s\S]|\{\{|<<0>>|[^\\{"])*"/.source,
-								[mInterpolation]
-							),
-							lookbehind: true,
+							pattern: re(/(?<!\\)(?:\$@|@\$)"(?:""|\{\{|<<0>>|[^{"])*"/.source, [
+								mInterpolation,
+							]),
 							greedy: true,
 							inside: createInterpolationInside(mInterpolation, mInterpolationRound),
 						},
 						{
-							pattern: re(/(^|[^@\\])\$"(?:\\.|\{\{|<<0>>|[^\\"{])*"/.source, [
+							pattern: re(/(?<![@\\])\$"(?!"")(?:\\.|\{\{|<<0>>|[^\\"{])*"/.source, [
 								sInterpolation,
 							]),
-							lookbehind: true,
 							greedy: true,
 							inside: createInterpolationInside(sInterpolation, sInterpolationRound),
 						},
