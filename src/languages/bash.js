@@ -37,13 +37,16 @@ export default {
 		 */
 		function doubleQuotedString (depth) {
 			// Strings that cannot contain any substitutions.
-			let string = '"(?:\\\\[\\s\\S]|[^"\\\\])*"';
+			const plainString = '"(?:\\\\[\\s\\S]|[^"\\\\])*"';
+			let string = plainString;
 
 			for (let i = 0; i < depth; i++) {
-				// Parentheses inside of a command substitution, e.g. in `$(( (1 + 2) * 3 ))`.
-				let parens = '\\((?:\\\\[\\s\\S]|[^()"\'\\\\])*\\)';
+				// Parentheses inside of a command substitution, e.g. in `$(( (1 + 2) * 3 ))` or `$( (cmd "arg") )`.
+				// Quoted strings in there are matched without substitutions, which keeps the pattern small.
+				const quoted = plainString + "|'[^']*'";
+				let parens = '\\((?:\\\\[\\s\\S]|' + quoted + '|[^()"\'\\\\])*\\)';
 				for (let j = 0; j < 3; j++) {
-					parens = '\\((?:\\\\[\\s\\S]|[^()"\'\\\\]|' + parens + ')*\\)';
+					parens = '\\((?:\\\\[\\s\\S]|' + quoted + '|[^()"\'\\\\]|' + parens + ')*\\)';
 				}
 
 				const commandSubstitution =

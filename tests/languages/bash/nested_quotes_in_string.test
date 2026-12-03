@@ -3,6 +3,7 @@ cd "${HERE}"
 echo "done"
 echo "${name:-"default"}"
 echo "$(echo "a $(echo "b")") c"
+echo "$( (printf '%s' "inner") )"
 
 ----------------------------------------------------
 
@@ -82,6 +83,21 @@ echo "$(echo "a $(echo "b")") c"
 			["variable", ")"]
 		]],
 		" c\""
+	]],
+
+	["builtin", "echo"],
+	["string", [
+		"\"",
+		["variable", [
+			["variable", "$("],
+			["punctuation", "("],
+			"printf ",
+			["string", "'%s'"],
+			["string", ["\"inner\""]],
+			["punctuation", ")"],
+			["variable", ")"]
+		]],
+		"\""
 	]]
 ]
 
