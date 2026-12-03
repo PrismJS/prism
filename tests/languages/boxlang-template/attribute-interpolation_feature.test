@@ -111,11 +111,7 @@
 		["attr-value", [
 			["punctuation", "="],
 			["punctuation", "\""],
-			["interpolation", [
-				["interpolation-punctuation", "#"],
-				["expression", ["url"]],
-				["interpolation-punctuation", "#"]
-			]],
+			"#url#",
 			["punctuation", "\""]
 		]],
 		["punctuation", ">"]
@@ -130,4 +126,4 @@
 
 ----------------------------------------------------
 
-Checks for interpolations in the attributes of HTML tags.
+Interpolations are only evaluated inside of `<bx:output>`: HTML attribute values inside of it are interpolated, outside they are plain text.

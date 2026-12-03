@@ -24,17 +24,26 @@ const scopes =
 	'application|arguments|attributes|bxfile|bxhttp|bxthread|caller|cgi|client|cluster|cookie|form|local|request|server|session|thread|url|variables';
 
 // The types the runtime knows about, which can be used in type hints, casts and `type=` attributes
-const internalTypes =
+export const internalTypes =
 	'any|array|bigdecimal|biginteger|binary|bit|boolean|byte|char|class|closure|collection|component|date|datetime|decimal|double|email|file|float|function|guid|int|integer|key|lambda|list|long|null|number|numeric|object|query|set|short|stream|string|stringbuilder|struct|throwable|time|timestamp|udf|uuid|variablename|void|xml';
 
 // The formats a query or a remote function can return: `returnType: "array"` and `returnFormat="json"`
-const returnFormats = 'array|json|plain|query|struct|wddx|xml';
+export const returnFormats = 'array|json|plain|query|struct|wddx|xml';
+
+// Inside of a type: the internal types are highlighted differently than the names of classes
+/** @type {import('../types.d.ts').Grammar} */
+const typeInside = {
+	'builtin-type': {
+		pattern: RegExp(`^(?:${internalTypes})(?:\\[\\])?$`, 'i'),
+		alias: 'builtin',
+	},
+};
 
 // An interpolation `#expr#` inside of a string. Quoted strings inside of the expression are skipped over.
-const interpolation = /#(?:[^#"'\r\n]|"[^"\r\n]*"|'[^'\r\n]*')+#/.source;
+export const interpolation = /(?<!#)#(?:[^#"'\r\n]|"[^"\r\n]*"|'[^'\r\n]*')+#/.source;
 
 // Either an interpolation or an escaped hash (`##`). This is a single alternative so that `##` has exactly one way to be matched.
-const hashOrInterpolation = /#(?:[^#"'\r\n]|"[^"\r\n]*"|'[^'\r\n]*')*#/.source;
+export const hashOrInterpolation = /#(?:[^#"'\r\n]|"[^"\r\n]*"|'[^'\r\n]*')*#/.source;
 
 // Balanced parentheses (up to 3 levels), which skip over strings
 const parens = /\((?:[^()"']|"[^"]*"|'[^']*'|\((?:[^()"']|"[^"]*"|'[^']*'|\([^()]*\))*\))*\)/
@@ -45,7 +54,7 @@ const parens = /\((?:[^()"']|"[^"]*"|'[^']*'|\((?:[^()"']|"[^"]*"|'[^']*'|\([^()
  *
  * @type {import('../types.d.ts').GrammarToken}
  */
-const interpolationToken = {
+export const interpolationToken = {
 	pattern: RegExp(interpolation),
 	inside: {
 		'interpolation-punctuation': {
@@ -67,8 +76,9 @@ const interpolationToken = {
  */
 function stringContent (quote) {
 	return {
-		'escape': quote === '"' ? /""|##/ : /##|''/,
+		// The interpolation comes first: in `#a##b#` the `##` closes one interpolation and opens the next one.
 		'interpolation': interpolationToken,
+		'escape': quote === '"' ? /""|##/ : /##|''/,
 	};
 }
 
@@ -110,23 +120,48 @@ const regionStrings = stringTokens.map(token => ({ ...token, alias: 'string' }))
 const attributeTypeTokens = {
 	'return-format': {
 		pattern: RegExp(
-			`(\\breturn(?:format|type)["']?\\s*[=:]\\s*)(?:'(?:${returnFormats})'|"(?:${returnFormats})")`,
+			`(?<=\\breturn(?:format|type)["']?\\s*[=:]\\s*)(?:'(?:${returnFormats})'|"(?:${returnFormats})")`,
 			'i'
 		),
-		lookbehind: true,
 		greedy: true,
 		alias: 'builtin',
 	},
 	'builtin-type': {
 		pattern: RegExp(
-			`(\\b(?:return)?type["']?\\s*[=:]\\s*)(?:"(?:${internalTypes})(?:\\[\\])?"|'(?:${internalTypes})(?:\\[\\])?')`,
+			`(?<=\\b(?:return)?type["']?\\s*[=:]\\s*)(?:"(?:${internalTypes})(?:\\[\\])?"|'(?:${internalTypes})(?:\\[\\])?')`,
 			'i'
 		),
-		lookbehind: true,
 		greedy: true,
 		alias: 'builtin',
 	},
 };
+
+/**
+ * The SQL grammar for the SQL of queries. In BoxLang `#expr#` is an interpolation, `#` does not start a comment.
+ *
+ * @param {(id: string, ref: any) => import('../types.d.ts').Grammar} extend
+ * @returns {import('../types.d.ts').Grammar}
+ */
+export function getSqlWithInterpolation (extend) {
+	/** @type {Record<string, any>} */
+	const sql = extend('sql', {
+		comment: {
+			pattern: /(?<!\\)(?:\/\*[\s\S]*?\*\/|(?:--|\/\/).*)/,
+		},
+	});
+	// The greedy SQL tokens would swallow interpolations inside of them: `#col#`
+	for (const name of ['identifier', 'string']) {
+		const token = sql[name];
+		sql[name] = {
+			...token,
+			inside: {
+				'interpolation': interpolationToken,
+				...token.inside,
+			},
+		};
+	}
+	return sql;
+}
 
 /** @type {import('../types.d.ts').LanguageProto<'boxlang'>} */
 export default {
@@ -134,13 +169,7 @@ export default {
 	alias: ['bx', 'bxs'],
 	require: sql,
 	grammar ({ extend }) {
-		// In SQL `#` starts a comment in some dialects, but in BoxLang it starts an interpolation.
-		const sqlWithInterpolation = extend('sql', {
-			comment: {
-				pattern: /(^|[^\\])(?:\/\*[\s\S]*?\*\/|(?:--|\/\/).*)/,
-				lookbehind: true,
-			},
-		});
+		const sqlWithInterpolation = getSqlWithInterpolation(extend);
 
 		// The SQL of `queryExecute( "SELECT ..." )`: SQL strings can contain interpolations as well
 		/** @type {import('../types.d.ts').Grammar} */
@@ -153,12 +182,12 @@ export default {
 					'interpolation': interpolationToken,
 				},
 			},
-			'escape': /##/,
 			'interpolation': interpolationToken,
+			'escape': /##/,
 			$rest: sqlWithInterpolation,
 		};
 
-		/** @type {Record<string, any>} */
+		/** @type {import('../types.d.ts').Grammar} */
 		const grammar = {
 			'doc-comment': {
 				pattern: /\/\*\*(?!\/)[\s\S]*?\*\//,
@@ -180,8 +209,7 @@ export default {
 				greedy: true,
 				inside: {
 					'language-boxlang-template': {
-						pattern: /(^```)[\s\S]+(?=```$)/,
-						lookbehind: true,
+						pattern: /(?<=^```)[\s\S]+(?=```$)/,
 						inside: 'boxlang-template',
 					},
 					'punctuation': /^```|```$/,
@@ -191,17 +219,15 @@ export default {
 			// The first argument of queryExecute( "SELECT ..." ) or queryExecute( sql = "SELECT ..." ) is SQL
 			'sql-string': {
 				pattern: RegExp(
-					/(\bqueryExecute\s*\(\s*(?:sql\s*=\s*)?)(?:<dq>|<sq>)/.source
+					/(?<=\bqueryExecute\s*\(\s*(?:sql\s*=\s*)?)(?:<dq>|<sq>)/.source
 						.replace(/<dq>/g, () => stringTokens[0].pattern.source)
 						.replace(/<sq>/g, () => stringTokens[1].pattern.source),
 					'i'
 				),
-				lookbehind: true,
 				greedy: true,
 				inside: {
 					'language-sql': {
-						pattern: /(^["'])[\s\S]+(?=["']$)/,
-						lookbehind: true,
+						pattern: /(?<=^["'])[\s\S]+(?=["']$)/,
 						inside: sqlBody,
 					},
 					'string': /^["']|["']$/,
@@ -221,10 +247,9 @@ export default {
 			// An `@` after an identifier is a module qualifier like `foo.Bar@module` and is not matched.
 			'annotation': {
 				pattern: RegExp(
-					/(^|[^\w$.@])@/.source + attrNameSource + '(?:' + parens + ')?',
+					/(?<![\w$.@])@/.source + attrNameSource + '(?:' + parens + ')?',
 					'i'
 				),
-				lookbehind: true,
 				greedy: true,
 				inside: {
 					'annotation-name': {
@@ -241,21 +266,19 @@ export default {
 			// class extends="Base" implements="IFoo" {  and  class Foo {  and  interface {
 			'class-header': {
 				pattern: RegExp(
-					/((?:^|[^\w$.])(?:class|interface)(?![\w$]))/.source +
-						/(?:[^{};"']|"[^"]*"|'[^']*')*(?=\{)/.source,
+					/(?<=(?:^|[^\w$.])(?:class|interface)(?![\w$]))/.source +
+						/(?:[^{};"']|"[^"]*"|'[^']*')+(?=\{)/.source,
 					'i'
 				),
-				lookbehind: true,
 				greedy: true,
 				inside: {
 					'quoted-string': regionStrings,
 					'header-class-name': {
 						alias: 'class-name',
 						pattern: RegExp(
-							/(^\s*)/.source + `${id}(?:\\.${id})*` + /(?![\w$.]|\s*[=:])/.source,
+							/(?<=^\s*)/.source + `${id}(?:\\.${id})*` + /(?![\w$.]|\s*[=:])/.source,
 							'i'
 						),
-						lookbehind: true,
 					},
 					'attr-name': attrName,
 					$rest: 'boxlang',
@@ -265,11 +288,10 @@ export default {
 			// property name="foo" type="string" default="bar";
 			'property-attributes': {
 				pattern: RegExp(
-					/((?:^|[^\w$.])property(?![\w$]))/.source +
+					/(?<=(?:^|[^\w$.])property(?![\w$]))/.source +
 						/(?:[^;{}"']|"[^"]*"|'[^']*')+/.source,
 					'i'
 				),
-				lookbehind: true,
 				greedy: true,
 				inside: {
 					...attributeTypeTokens,
@@ -282,12 +304,11 @@ export default {
 			// function foo() output=false hint="..." {
 			'function-attributes': {
 				pattern: RegExp(
-					`((?:^|[^\\w$.])function(?:\\s+${id})?\\s*${parens})` +
+					`(?<=(?:^|[^\\w$.])function(?:\\s+${id})?\\s*${parens})` +
 						`(?:\\s+${attrNameSource}(?:\\s*[=:](?!:)\\s*(?:${attrValue}))?)+` +
 						/(?=\s*\{)/.source,
 					'i'
 				),
-				lookbehind: true,
 				greedy: true,
 				inside: {
 					...attributeTypeTokens,
@@ -300,11 +321,10 @@ export default {
 			// bx:http url="..." method="get" {
 			'component-attributes': {
 				pattern: RegExp(
-					/(\bbx:[a-z_][\w-]*)/.source +
+					/(?<=\bbx:[a-z_][\w-]*)/.source +
 						`(?:\\s+${attrNameSource}(?:\\s*=\\s*(?:${attrValue}))?)+`,
 					'i'
 				),
-				lookbehind: true,
 				greedy: true,
 				inside: {
 					...attributeTypeTokens,
@@ -318,28 +338,26 @@ export default {
 			// The type can be any class name or path.
 			'function-parameters': {
 				pattern: RegExp(
-					/((?:^|[^\w$.])function(?![\w$]))/.source + `(?:\\s+${id})?\\s*` + parens,
+					/(?<=(?:^|[^\w$.])function(?![\w$]))/.source + `(?:\\s+${id})?\\s*` + parens,
 					'i'
 				),
-				lookbehind: true,
 				greedy: true,
 				inside: {
 					'function-name': {
 						alias: ['function-definition', 'function'],
-						pattern: RegExp(/(^\s+)/.source + id + /(?=\s*\()/.source, 'i'),
-						lookbehind: true,
+						pattern: RegExp(/(?<=^\s+)/.source + id + /(?=\s*\()/.source, 'i'),
 					},
 					'quoted-string': regionStrings,
 					'parameter-type': {
 						alias: 'class-name',
 						pattern: RegExp(
-							/((?:\(|,)\s*(?:required\s+)?)(?!(?:default|required)(?![\w$]))/
+							/(?<=(?:\(|,)\s*(?:required\s+)?)(?!(?:default|required)(?![\w$]))/
 								.source +
 								type +
 								`(?=\\s+(?!(?:default|required)(?![\\w$]))[a-z_$])`,
 							'i'
 						),
-						lookbehind: true,
+						inside: typeInside,
 					},
 					$rest: 'boxlang',
 				},
@@ -349,13 +367,12 @@ export default {
 				// import java:foo.bar.Baz as alias; and new java:foo.Bar()
 				{
 					pattern: RegExp(
-						/(\b(?:import|new)\s+)(?:<id>:(?!:))?<id>(?:\.<id>)*(?:\.\*)?(?:@<id>(?:[.-]<id>)*)?/.source.replace(
+						/(?<=\b(?:import|new)\s+)(?:<id>:(?!:))?<id>(?:\.<id>)*(?:\.\*)?(?:@<id>(?:[.-]<id>)*)?/.source.replace(
 							/<id>/g,
 							() => id
 						),
 						'i'
 					),
-					lookbehind: true,
 					inside: {
 						'namespace': RegExp(id + '(?=[.:](?!:))', 'i'),
 						'punctuation': /[.:@*]/,
@@ -363,40 +380,39 @@ export default {
 				},
 				// class Foo {} (named local classes)
 				{
-					pattern: RegExp(/(\bclass\s+)/.source + id + /(?![\w$]|\s*=)/.source, 'i'),
-					lookbehind: true,
+					pattern: RegExp(/(?<=\bclass\s+)/.source + id + /(?![\w$]|\s*=)/.source, 'i'),
 				},
 				// String function foo() and MyClass[] function foo()
 				{
 					pattern: RegExp(
-						/(^|[^\w$.])(?!(?:abstract|default|final|package|private|public|remote|static)(?![\w$]))/
+						/(?<![\w$.])(?!(?:abstract|default|final|package|private|public|remote|static)(?![\w$]))/
 							.source +
 							id +
 							/(?:\.[a-z_$][\w$]*)*(?:\[\])?(?=\s+function\b)/.source,
 						'i'
 					),
-					lookbehind: true,
+					inside: typeInside,
 				},
 				// var models.User user = new models.User()
 				{
 					pattern: RegExp(
-						/((?:^|[^\w$.])(?:(?:final|static|var)\s+)+)(?!(?:final|static|var)(?![\w$]))/
+						/(?<=(?:^|[^\w$.])(?:(?:final|static|var)\s+)+)(?!(?:final|static|var)(?![\w$]))/
 							.source +
 							type +
 							`(?=\\s+${id}\\s*(?:=(?![=>])|;|,|\\)|$))`,
 						'im'
 					),
-					lookbehind: true,
+					inside: typeInside,
 				},
 				// catch ( models.MyException e ) {
 				{
-					pattern: RegExp(/(\bcatch\s*\(\s*)/.source + type + `(?=\\s+[a-z_$])`, 'i'),
-					lookbehind: true,
+					pattern: RegExp(/(?<=\bcatch\s*\(\s*)/.source + type + `(?=\\s+[a-z_$])`, 'i'),
+					inside: typeInside,
 				},
 				// x castas models.User and x instanceof models.User
 				{
-					pattern: RegExp(/(\b(?:castas|instanceof)\s+)/.source + type, 'i'),
-					lookbehind: true,
+					pattern: RegExp(/(?<=\b(?:castas|instanceof)\s+)/.source + type, 'i'),
+					inside: typeInside,
 				},
 			],
 
@@ -404,21 +420,18 @@ export default {
 			'namespace': /\b(?:bx|java)(?=:[a-z_$])/i,
 
 			'function-definition': {
-				pattern: RegExp(/(\bfunction\s+)/.source + id + /(?=\s*\()/.source, 'i'),
-				lookbehind: true,
+				pattern: RegExp(/(?<=\bfunction\s+)/.source + id + /(?=\s*\()/.source, 'i'),
 				alias: 'function',
 			},
 
 			// scope.variable: url.id, session.user, local.x, variables.foo, this.bar, super.init(), static.count
 			'scope': [
 				{
-					pattern: RegExp(`(^|[^\\w$.@:])(?:${scopes})(?=[.[]|\\?\\.)`, 'i'),
-					lookbehind: true,
+					pattern: RegExp(`(?<![\\w$.@:])(?:${scopes})(?=[.[]|\\?\\.)`, 'i'),
 					alias: 'variable',
 				},
 				{
-					pattern: /(^|[^\w$.@:])(?:static(?=[.[]|::)|super(?![\w$])|this(?![\w$]))/i,
-					lookbehind: true,
+					pattern: /(?<![\w$.@:])(?:static(?=[.[]|::)|super(?![\w$])|this(?![\w$]))/i,
 					alias: 'variable',
 				},
 			],
@@ -426,33 +439,28 @@ export default {
 			// Modifiers of functions, properties and variables: public, private, remote, package, static, final, abstract, default, var
 			'modifier': {
 				pattern:
-					/(^|[^\w$.@:])(?:abstract|default(?=\s+(?![:{]))|final|package|private|public|remote|required|static(?=\s+(?!\{))|var)(?![\w$])/i,
-				lookbehind: true,
+					/(?<![\w$.@:])(?:abstract|default(?=\s+(?![:{]))|final|package|private|public|remote|required|static(?=\s+(?!\{))|var)(?![\w$])/i,
 				alias: 'keyword',
 			},
 
 			// Keywords are not highlighted when they are accessed as a member (`foo.default`)
 			'keyword': {
 				pattern:
-					/(^|[^\w$.])(?:abort|abstract|as|assert|break|case|castas|catch|class|continue|default|do|else|exit|final|finally|for|function|if|import|in|include|instanceof|interface|lock|new|package|param|private|property|public|remote|required|rethrow|return|static|switch|thread|throw|transaction|try|var|when|while)(?![\w$])/i,
-				lookbehind: true,
+					/(?<![\w$.])(?:abort|abstract|as|assert|break|case|castas|catch|class|continue|default|do|else|exit|final|finally|for|function|if|import|in|include|instanceof|interface|lock|new|package|param|private|property|public|remote|required|rethrow|return|static|switch|thread|throw|transaction|try|var|when|while)(?![\w$])/i,
 			},
 			'boolean': /\b(?:false|true)\b/i,
 			'constant': {
-				pattern: /(^|[^\w$.])null(?![\w$])/i,
-				lookbehind: true,
+				pattern: /(?<![\w$.])null(?![\w$])/i,
 			},
 
 			'function': {
-				pattern: RegExp(/(^|[^\w$])/.source + id + /(?=\s*\()/.source, 'i'),
-				lookbehind: true,
+				pattern: RegExp(/(?<![\w$])/.source + id + /(?=\s*\()/.source, 'i'),
 			},
 
 			'number': [
 				// .5, but not the end of a range like 1..5
 				{
-					pattern: /(^|[^.\w$])\.\d+(?:e[+-]?\d+)?\b/i,
-					lookbehind: true,
+					pattern: /(?<![.\w$])\.\d+(?:e[+-]?\d+)?\b/i,
 				},
 				/\b\d+(?:_\d+)*(?:\.\d+(?:_\d+)*)?(?:e[+-]?\d+)?\b/i,
 			],
@@ -463,8 +471,7 @@ export default {
 				// word operators
 				{
 					pattern:
-						/(^|[^\w$.])(?:and|contain|contains|does|eq|equal|eqv|ge|greater|gt|gte|imp|is|le|less|lt|lte|mod|neq|not|or|than|to|xor)(?![\w$])/i,
-					lookbehind: true,
+						/(?<![\w$.])(?:and|contain|contains|does|eq|equal|eqv|ge|greater|gt|gte|imp|is|le|less|lt|lte|mod|neq|not|or|than|to|xor)(?![\w$])/i,
 				},
 				// symbol operators
 				/>\.\.<|>\.\.|\.\.<|\.\.|\?:|[!=]==?|<>|[-+*/%&|^]=|[+-]{2}|&&|\|\||=>|->|::|[<>]=?|[-+*/%&^|!~=?]/,
@@ -474,17 +481,6 @@ export default {
 		};
 
 		// Internal types are highlighted inside of the types of parameters, variables, return types, catches and casts
-		const typeInside = {
-			'builtin-type': {
-				pattern: RegExp(`^(?:${internalTypes})(?:\\[\\])?$`, 'i'),
-				alias: 'builtin',
-			},
-		};
-		for (const token of grammar['class-name'].slice(2)) {
-			token.inside = typeInside;
-		}
-		grammar['function-parameters'].inside['parameter-type'].inside = typeInside;
-
 		return grammar;
 	},
 };

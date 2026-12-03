@@ -1,5 +1,10 @@
-import { insertBefore } from '../util/language-util.js';
-import boxlang from './boxlang.js';
+import boxlang, {
+	getSqlWithInterpolation,
+	hashOrInterpolation,
+	internalTypes,
+	interpolationToken,
+	returnFormats,
+} from './boxlang.js';
 import markup from './markup.js';
 import sql from './sql.js';
 
@@ -11,17 +16,6 @@ import sql from './sql.js';
 // Based on the official grammar:
 // https://github.com/ortus-boxlang/BoxLang/tree/development/src/main/antlr
 
-// An interpolation `#expr#`. Quoted strings inside of the expression are skipped over.
-const interpolation = /#(?:[^#"'\r\n]|"[^"\r\n]*"|'[^'\r\n]*')+#/.source;
-
-// Either an interpolation or an escaped hash (`##`). This is a single alternative so that `##` has exactly one way to be matched.
-const hashOrInterpolation = /#(?:[^#"'\r\n]|"[^"\r\n]*"|'[^'\r\n]*')*#/.source;
-
-// The types the runtime knows about and the formats a query or remote function can return
-const internalTypes =
-	'any|array|bigdecimal|biginteger|binary|bit|boolean|byte|char|class|closure|collection|component|date|datetime|decimal|double|email|file|float|function|guid|int|integer|key|lambda|list|long|null|number|numeric|object|query|set|short|stream|string|stringbuilder|struct|throwable|time|timestamp|udf|uuid|variablename|void|xml';
-const returnFormats = 'array|json|plain|query|struct|wddx|xml';
-
 // The value of a component attribute. Attribute values can contain interpolations.
 const attrValue =
 	/"(?:[^"#]|""|<hash>)*"|'(?:[^'#]|''|<hash>)*'|(?:[^\s"'=<>`/]|\/(?!>))+/.source.replace(
@@ -32,25 +26,6 @@ const attrValue =
 // The body of a component which holds an expression instead of attributes, like `<bx:set x = 1>`.
 // `>` ends the component, except in `->` and `=>`, in quoted strings and in parentheses.
 const expression = /(?:[=-]>|[^>"'(]|"[^"]*"|'[^']*'|\((?:[^()"']|"[^"]*"|'[^']*')*\))*/.source;
-
-/**
- * The token for an interpolation `#expr#`.
- *
- * @type {import('../types.d.ts').GrammarToken}
- */
-const interpolationToken = {
-	pattern: RegExp(interpolation),
-	inside: {
-		'interpolation-punctuation': {
-			pattern: /^#|#$/,
-			alias: 'punctuation',
-		},
-		'expression': {
-			pattern: /[\s\S]+/,
-			inside: 'boxlang',
-		},
-	},
-};
 
 /**
  * Creates the grammar of the string `<bx:name ...>`, `</bx:name>` and `<bx:name ... />`.
@@ -68,23 +43,20 @@ const tagInside = {
 	// returntype="array", returnformat="json" and type="numeric"
 	'return-format': {
 		pattern: RegExp(
-			`(\\breturn(?:format|type)\\s*=\\s*)(?:"(?:${returnFormats})"|'(?:${returnFormats})')`,
+			`(?<=\\breturn(?:format|type)\\s*=\\s*)(?:"(?:${returnFormats})"|'(?:${returnFormats})')`,
 			'i'
 		),
-		lookbehind: true,
 		alias: 'builtin',
 	},
 	'builtin-type': {
 		pattern: RegExp(
-			`(\\b(?:return)?type\\s*=\\s*)(?:"(?:${internalTypes})(?:\\[\\])?"|'(?:${internalTypes})(?:\\[\\])?')`,
+			`(?<=\\b(?:return)?type\\s*=\\s*)(?:"(?:${internalTypes})(?:\\[\\])?"|'(?:${internalTypes})(?:\\[\\])?')`,
 			'i'
 		),
-		lookbehind: true,
 		alias: 'builtin',
 	},
 	'attr-value': {
-		pattern: RegExp(/(=\s*)/.source + '(?:' + attrValue + ')'),
-		lookbehind: true,
+		pattern: RegExp(/(?<==\s*)/.source + '(?:' + attrValue + ')'),
 		inside: {
 			'interpolation': interpolationToken,
 			'punctuation': {
@@ -154,8 +126,7 @@ const templateTokens = {
 		greedy: true,
 		inside: {
 			'language-boxlang': {
-				pattern: /(^<bx:script\b[^>]*>)[\s\S]+?(?=<\/bx:script\s*>$)/i,
-				lookbehind: true,
+				pattern: /(?<=^<bx:script\b[^>]*>)[\s\S]+?(?=<\/bx:script\s*>$)/i,
 				inside: 'boxlang',
 			},
 			'tag': {
@@ -208,35 +179,10 @@ export default {
 	require: [boxlang, markup, sql],
 	inner: markup,
 	grammar ({ extend }) {
-		// Markup, but the attribute values of HTML tags can contain interpolations: <a href="#url#">
-		const html = extend('markup', {});
-		const tag =
-			/** @type {import('../types.d.ts').GrammarToken & { inside: import('../types.d.ts').Grammar }} */ (
-				html.tag
-			);
-		const attrValue =
-			/** @type {import('../types.d.ts').GrammarToken & { inside: import('../types.d.ts').Grammar }} */ (
-				tag.inside['attr-value']
-			);
-		insertBefore(attrValue.inside, 'punctuation', {
-			'interpolation': interpolationToken,
-		});
-
-		// In SQL `#` starts a comment in some dialects, but in BoxLang it starts an interpolation.
-		const sqlWithInterpolation = extend('sql', {
-			comment: {
-				pattern: /(^|[^\\])(?:\/\*[\s\S]*?\*\/|(?:--|\/\/).*)/,
-				lookbehind: true,
-			},
-		});
-
-		/** @type {import('../types.d.ts').Grammar} */
-		const htmlTokens = {};
-		for (const key in html) {
-			if (!key.startsWith('$')) {
-				htmlTokens[key] = html[key];
-			}
-		}
+		// `#` is only evaluated in some places (`<bx:output>`, `<bx:query>` and `bx:` tag attributes), so plain HTML is plain markup.
+		// The interpolations in the body of `<bx:output>` are cut out of the text before it is highlighted as markup (`$inner`), so
+		// they cannot break tags and attributes: `<a title="#encode( "x" )#">`.
+		const sqlWithInterpolation = getSqlWithInterpolation(extend);
 
 		return {
 			// The body of `<bx:output>` is evaluated: `#expr#` is interpolated. Everywhere else (CSS colors, anchors, ...)
@@ -246,9 +192,9 @@ export default {
 				greedy: true,
 				inside: {
 					...templateTokens,
-					...htmlTokens,
-					'escape': /##/,
 					'interpolation': interpolationToken,
+					'escape': /##/,
+					$inner: 'markup',
 				},
 			},
 
@@ -264,16 +210,17 @@ export default {
 						greedy: true,
 						inside: {
 							'interpolation': interpolationToken,
+							'escape': /##/,
 						},
 					},
-					'escape': /##/,
 					'interpolation': interpolationToken,
+					'escape': /##/,
 					$rest: sqlWithInterpolation,
 				},
 			},
 
 			...templateTokens,
-			$inner: html,
+			$inner: 'markup',
 		};
 	},
 };
