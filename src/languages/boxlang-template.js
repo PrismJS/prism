@@ -1,0 +1,192 @@
+import boxlang from './boxlang.js';
+import markup from './markup.js';
+
+// BoxLang templates (`.bxm`).
+//
+// Like PHP or CFML, a template is a host document (usually HTML, with embedded CSS and JavaScript) which contains
+// BoxLang. Everything that is not BoxLang is highlighted as markup (the `inner` language).
+//
+// Based on the official grammar:
+// https://github.com/ortus-boxlang/BoxLang/tree/development/src/main/antlr
+
+// An interpolation `#expr#`. Quoted strings inside of the expression are skipped over.
+const interpolation = /#(?:[^#"'\r\n]|"[^"\r\n]*"|'[^'\r\n]*')+#/.source;
+
+// The value of a component attribute. Attribute values can contain interpolations.
+const attrValue =
+	/"(?:[^"#]|""|##|<interpolation>)*"|'(?:[^'#]|''|##|<interpolation>)*'|(?:[^\s"'=<>`/]|\/(?!>))+/.source.replace(
+		/<interpolation>/g,
+		() => interpolation
+	);
+
+// The body of a component which holds an expression instead of attributes, like `<bx:set x = 1>`.
+// `>` ends the component, except in `->` and `=>`, in quoted strings and in parentheses.
+const expression = /(?:[=-]>|[^>"'(]|"[^"]*"|'[^']*'|\((?:[^()"']|"[^"]*"|'[^']*')*\))*/.source;
+
+/**
+ * Creates the grammar of the string `<bx:name ...>`, `</bx:name>` and `<bx:name ... />`.
+ *
+ * @type {import('../types.d.ts').Grammar}
+ */
+const tagInside = {
+	'tag': {
+		pattern: /^<\/?bx:[^\s>/]*/i,
+		inside: {
+			'punctuation': /^<\/?/,
+			'namespace': /^[^\s>/:]+:/,
+		},
+	},
+	'attr-value': {
+		pattern: RegExp(/(=\s*)/.source + '(?:' + attrValue + ')'),
+		lookbehind: true,
+		inside: {
+			'interpolation': {
+				pattern: RegExp(interpolation),
+				inside: {
+					'interpolation-punctuation': {
+						pattern: /^#|#$/,
+						alias: 'punctuation',
+					},
+					'expression': {
+						pattern: /[\s\S]+/,
+						inside: 'boxlang',
+					},
+				},
+			},
+			'punctuation': {
+				pattern: /^["']|["']$/,
+				greedy: true,
+			},
+		},
+	},
+	'punctuation': /\/?>$|=/,
+	'attr-name': /[^\s>/=]+/,
+};
+
+/**
+ * Creates the grammar for expression components like `<bx:set x = 1>` and `<bx:if x GT 1>`.
+ *
+ * @type {import('../types.d.ts').Grammar}
+ */
+const expressionTagInside = {
+	'tag': {
+		pattern: /^<bx:[a-z]+/i,
+		inside: {
+			'punctuation': /^</,
+			'namespace': /^[^\s>/:]+:/,
+		},
+	},
+	'punctuation': /\/?>$/,
+	'language-boxlang': {
+		pattern: /[\s\S]+/,
+		inside: 'boxlang',
+	},
+};
+
+/**
+ * Creates a pattern for nested comments. BoxLang template comments (`<!--- --->`) can be nested.
+ *
+ * @param {number} depth
+ * @returns {RegExp}
+ */
+function comment (depth) {
+	// Every alternative starts with a different character, so that the pattern cannot backtrack exponentially.
+	let body = /[^<-]|-(?!-->)|<(?!!---)/.source;
+	for (let i = 0; i < depth; i++) {
+		body = /[^<-]|-(?!-->)|<(?:!---(?:<self>)*--->|(?!!---))/.source.replace(
+			/<self>/g,
+			() => body
+		);
+	}
+	return RegExp('<!---(?:' + body + ')*--->');
+}
+
+/**
+ * The tokens which can appear anywhere in a template.
+ *
+ * @type {import('../types.d.ts').Grammar}
+ */
+const templateTokens = {
+	// The names of these tokens must not clash with the ones of markup, because markup is merged into the grammar of `output`.
+	'bx-comment': {
+		pattern: comment(2),
+		greedy: true,
+		alias: 'comment',
+	},
+
+	// <bx:script> ... </bx:script>
+	'script-island': {
+		pattern: /<bx:script\b[^>]*>[\s\S]*?<\/bx:script\s*>/i,
+		greedy: true,
+		inside: {
+			'language-boxlang': {
+				pattern: /(^<bx:script\b[^>]*>)[\s\S]+?(?=<\/bx:script\s*>$)/i,
+				lookbehind: true,
+				inside: 'boxlang',
+			},
+			'tag': {
+				pattern: /^<bx:script\b[^>]*>|<\/bx:script\s*>$/i,
+				inside: tagInside,
+			},
+		},
+	},
+
+	// <bx:set x = 1 />, <bx:if x gt 1>, <bx:elseif ...>, <bx:return ...>
+	'expression-tag': {
+		pattern: RegExp(
+			/<bx:(?:elseif|if|return|set)(?![\w:-])/.source + expression + /\/?>/.source,
+			'i'
+		),
+		greedy: true,
+		alias: 'tag',
+		inside: expressionTagInside,
+	},
+
+	// <bx:http url="..." /> and </bx:http>
+	'bx-tag': {
+		alias: 'tag',
+		pattern: RegExp(
+			/<\/?bx:[a-z_][\w:-]*(?:\s+[^\s"'=<>/#]+(?:\s*=\s*(?:<value>))?)*\s*\/?>/.source.replace(
+				/<value>/g,
+				() => attrValue
+			),
+			'i'
+		),
+		greedy: true,
+		inside: tagInside,
+	},
+};
+
+/** @type {import('../types.d.ts').LanguageProto<'boxlang-template'>} */
+export default {
+	id: 'boxlang-template',
+	alias: 'bxm',
+	require: boxlang,
+	inner: markup,
+	grammar: {
+		// `#expr#` is only interpolated inside of `<bx:output>`. Everywhere else (CSS colors, anchors, ...) it is plain text.
+		'output': {
+			pattern: /<bx:output\b(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/bx:output\s*>/i,
+			greedy: true,
+			inside: {
+				'interpolation': {
+					pattern: RegExp(interpolation),
+					inside: {
+						'interpolation-punctuation': {
+							pattern: /^#|#$/,
+							alias: 'punctuation',
+						},
+						'expression': {
+							pattern: /[\s\S]+/,
+							inside: 'boxlang',
+						},
+					},
+				},
+				'escape': /##/,
+				...templateTokens,
+				$rest: 'markup',
+			},
+		},
+		...templateTokens,
+	},
+};

@@ -1,0 +1,51 @@
+<bx:script>
+	x = "#y#"
+	function foo() {}
+</bx:script>
+
+----------------------------------------------------
+
+[
+	["script-island", [
+		["tag", [
+			["tag", [
+				["punctuation", "<"],
+				["namespace", "bx:"],
+				"script"
+			]],
+			["punctuation", ">"]
+		]],
+		["language-boxlang", [
+			"\r\n\tx ",
+			["operator", "="],
+			["string", [
+				"\"",
+				["interpolation", [
+					["interpolation-punctuation", "#"],
+					["expression", ["y"]],
+					["interpolation-punctuation", "#"]
+				]],
+				"\""
+			]],
+
+			["keyword", "function"],
+			["function-definition", "foo"],
+			["punctuation", "("],
+			["punctuation", ")"],
+			["punctuation", "{"],
+			["punctuation", "}"]
+		]],
+		["tag", [
+			["tag", [
+				["punctuation", "</"],
+				["namespace", "bx:"],
+				"script"
+			]],
+			["punctuation", ">"]
+		]]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for BoxLang code inside of `<bx:script>`.

@@ -1,0 +1,126 @@
+import java:java.util.List as L;
+import models.User;
+import foo.bar.*;
+new java:java.util.ArrayList();
+new models.User@mod();
+class Foo {}
+class extends="Base" {}
+String function a() {}
+models.User[] function b() {}
+function c( required string name, numeric age ) {}
+var string s = ""
+
+----------------------------------------------------
+
+[
+	["keyword", "import"],
+	["class-name", [
+		["namespace", "java"],
+		["punctuation", ":"],
+		["namespace", "java"],
+		["punctuation", "."],
+		["namespace", "util"],
+		["punctuation", "."],
+		"List"
+	]],
+	["keyword", "as"],
+	" L",
+	["punctuation", ";"],
+
+	["keyword", "import"],
+	["class-name", [
+		["namespace", "models"],
+		["punctuation", "."],
+		"User"
+	]],
+	["punctuation", ";"],
+
+	["keyword", "import"],
+	["class-name", [
+		["namespace", "foo"],
+		["punctuation", "."],
+		["namespace", "bar"],
+		["punctuation", "."],
+		["punctuation", "*"]
+	]],
+	["punctuation", ";"],
+
+	["keyword", "new"],
+	["class-name", [
+		["namespace", "java"],
+		["punctuation", ":"],
+		["namespace", "java"],
+		["punctuation", "."],
+		["namespace", "util"],
+		["punctuation", "."],
+		"ArrayList"
+	]],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["keyword", "new"],
+	["class-name", [
+		["namespace", "models"],
+		["punctuation", "."],
+		"User",
+		["punctuation", "@"],
+		"mod"
+	]],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["keyword", "class"],
+	["class-name", "Foo"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "class"],
+	" extends",
+	["operator", "="],
+	["string", ["\"Base\""]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["class-name", "String"],
+	["keyword", "function"],
+	["function-definition", "a"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["class-name", "models.User[]"],
+	["keyword", "function"],
+	["function-definition", "b"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "function"],
+	["function-definition", "c"],
+	["punctuation", "("],
+	["keyword", "required"],
+	["class-name", "string"],
+	" name",
+	["punctuation", ","],
+	["class-name", "numeric"],
+	" age ",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "var"],
+	["class-name", "string"],
+	" s ",
+	["operator", "="],
+	["string", [
+		["escape", "\"\""]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for class names, imports and type hints.

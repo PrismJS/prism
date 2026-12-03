@@ -1,0 +1,64 @@
+if ( a ) { return } else { break }
+for ( var i in x ) { continue }
+try {} catch ( any e ) {} finally {}
+IMPORT foo; Class {}
+x.default
+x.if
+
+----------------------------------------------------
+
+[
+	["keyword", "if"],
+	["punctuation", "("],
+	" a ",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["keyword", "return"],
+	["punctuation", "}"],
+	["keyword", "else"],
+	["punctuation", "{"],
+	["keyword", "break"],
+	["punctuation", "}"],
+
+	["keyword", "for"],
+	["punctuation", "("],
+	["keyword", "var"],
+	" i ",
+	["keyword", "in"],
+	" x ",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["keyword", "continue"],
+	["punctuation", "}"],
+
+	["keyword", "try"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+	["keyword", "catch"],
+	["punctuation", "("],
+	["class-name", "any"],
+	" e ",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+	["keyword", "finally"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "IMPORT"],
+	["class-name", ["foo"]],
+	["punctuation", ";"],
+	["keyword", "Class"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	"\r\nx",
+	["punctuation", "."],
+	"default\r\nx",
+	["punctuation", "."],
+	"if"
+]
+
+----------------------------------------------------
+
+Checks for keywords. They are case-insensitive and not highlighted as members.

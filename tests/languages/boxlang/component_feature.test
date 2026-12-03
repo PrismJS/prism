@@ -1,0 +1,26 @@
+bx:http url="x" {}
+java:java.lang.String
+
+----------------------------------------------------
+
+[
+	["namespace", "bx"],
+	["punctuation", ":"],
+	"http url",
+	["operator", "="],
+	["string", ["\"x\""]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["namespace", "java"],
+	["punctuation", ":"],
+	"java",
+	["punctuation", "."],
+	"lang",
+	["punctuation", "."],
+	"String"
+]
+
+----------------------------------------------------
+
+Checks for component and java prefixes.
