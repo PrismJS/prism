@@ -1,5 +1,7 @@
 // single line comment
 from Orders /* block comment */ where Total > 100
+/* see https://ravendb.net */ from Orders
+where Url = "https://ravendb.net"
 
 ----------------------------------------------------
 
@@ -12,5 +14,14 @@ from Orders /* block comment */ where Total > 100
 	["keyword", "where"],
 	" Total ",
 	["operator", ">"],
-	["number", "100"]
+	["number", "100"],
+
+	["comment", "/* see https://ravendb.net */"],
+	["keyword", "from"],
+	" Orders\r\n",
+
+	["keyword", "where"],
+	" Url ",
+	["operator", "="],
+	["string", "\"https://ravendb.net\""]
 ]
