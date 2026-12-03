@@ -52,7 +52,8 @@ export default {
 
 		// keywords
 		function keywordsToPattern (words) {
-			return '\\b(?:' + words.trim().replace(/ /g, '|') + ')\\b';
+			// `@` turns a keyword into an identifier: `@default`
+			return '(?<!@)\\b(?:' + words.trim().replace(/ /g, '|') + ')\\b';
 		}
 		const typeDeclarationKeywords = keywordsToPattern(keywordKinds.typeDeclaration);
 		const keywords = RegExp(
