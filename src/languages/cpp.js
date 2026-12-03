@@ -4,6 +4,7 @@ import c from './c.js';
 /** @type {import('../types.d.ts').LanguageProto<'cpp'>} */
 export default {
 	id: 'cpp',
+	alias: ['c++', 'cc', 'h++', 'hpp', 'hxx', 'cxx'],
 	require: c,
 	optional: 'opencl-extensions',
 	grammar ({ extend, getOptionalLanguage }) {
@@ -81,7 +82,8 @@ export default {
 
 		insertBefore(cpp, 'keyword', {
 			'generic-function': {
-				pattern: /\b(?!operator\b)[a-z_]\w*\s*<(?:[^<>]|<[^<>]*>)*>(?=\s*\()/i,
+				// `;` ends a statement, so `<` in `operator<` can't pair with a `>` after it.
+				pattern: /\b(?!operator\b)[a-z_]\w*\s*<(?:[^<>;]|<[^<>;]*>)*>(?=\s*\()/i,
 				inside: {
 					'function': /^\w+/,
 					'generic': {

@@ -4,6 +4,7 @@ boost::trim(key);
 bpo::value<std::string>()
 bpo::value<std::vector<std::string>>()->multitoken()
 std::make_unique<service::UniqueMap>(std::move(entries));
+make<S{1, 2}>();
 
 ----------------------------------------------------
 
@@ -88,6 +89,23 @@ std::make_unique<service::UniqueMap>(std::move(entries));
 	["punctuation", "("],
 	"entries",
 	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["generic-function", [
+		["function", "make"],
+		["generic", [
+			["operator", "<"],
+			"S",
+			["punctuation", "{"],
+			["number", "1"],
+			["punctuation", ","],
+			["number", "2"],
+			["punctuation", "}"],
+			["operator", ">"]
+		]]
+	]],
+	["punctuation", "("],
 	["punctuation", ")"],
 	["punctuation", ";"]
 ]

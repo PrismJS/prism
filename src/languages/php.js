@@ -14,7 +14,7 @@ export default {
 		 *
 		 * Supports PHP 5.3 - 8.0
 		 */
-		const comment = /\/\*[\s\S]*?\*\/|\/\/.*|#(?!\[).*/;
+		const comment = /\/\*[\s\S]*?\*\/|(?:\/\/|#(?!\[))(?:[^?\r\n]|\?(?!>$))*/;
 		const constant = [
 			{
 				pattern: /\b(?:false|true)\b/i,
@@ -36,7 +36,7 @@ export default {
 		const number =
 			/\b0b[01]+(?:_[01]+)*\b|\b0o[0-7]+(?:_[0-7]+)*\b|\b0x[\da-f]+(?:_[\da-f]+)*\b|(?:\b\d+(?:_\d+)*\.?(?:\d+(?:_\d+)*)?|\B\.\d+)(?:e[+-]?\d+)?/i;
 		const operator =
-			/<?=>|\?\?=?|\.{3}|\??->|[!=]=?=?|::|\*\*=?|--|\+\+|&&|\|\||<<|>>|[?~]|[/^|%*&<>.+-]=?/;
+			/<?=>|\?\?=?|\.{3}|\??->|[!=]=?=?|::|\*\*=?|--|\+\+|&&|\|\||<<|>>|\|>|[?~]|[/^|%*&<>.+-]=?/;
 		const punctuation = /[{}\[\](),:;]/;
 
 		const php = {
@@ -50,7 +50,10 @@ export default {
 				alias: 'comment',
 				inside: 'phpdoc',
 			},
-			'comment': comment,
+			'comment': {
+				pattern: comment,
+				greedy: true,
+			},
 			'variable': /\$+(?:\w+\b|(?=\{))/,
 			'package': {
 				pattern: /(namespace\s+|use\s+(?:function\s+)?)(?:\\?\b[a-z_]\w*)+\b(?!\\)/i,

@@ -96,21 +96,22 @@ export default {
 					alias: 'keyword',
 				},
 				{
+					// https://spec.commonmark.org/0.31.2/#fenced-code-blocks
 					// ```optional language
 					// code block
 					// ```
-					pattern:
-						/^```\s*(?:\{[^{}]*\}|[a-z+#:-]+)(?:[ \t][^\n\r]*)?(?:\n|\r\n?)[\s\S]*?(?:\n|\r\n?)```$/im,
+					pattern: /^ {0,3}(`{3,})[^\n\r`]*(?:\n|\r\n?)[\s\S]*?^ {0,3}\1`*[ \t]*$/m,
+					greedy: true,
 					inside: {
 						'code-block': {
-							pattern: /^(```.*(?:\n|\r\n?))[\s\S]+?(?=(?:\n|\r\n?)```$)/,
+							pattern: /^(.*(?:\n|\r\n?))[\s\S]+?(?=(?:\n|\r\n?).*$)/,
 							lookbehind: true,
 						},
 						'code-language': {
-							pattern: /^(```\s*)(?:\{[^{}]*\}|[a-z+#:-]+)/i,
+							pattern: /^( *`+[ \t]*)(?:\{[^{}]*\}|[\w+#:-]+)/,
 							lookbehind: true,
 						},
-						'punctuation': /```/,
+						'punctuation': /`+/,
 						/** @type {Grammar['$tokenize']} */
 						$tokenize (code, grammar, Prism) {
 							const tokens = Prism.tokenize(code, withoutTokenize(grammar));
@@ -199,8 +200,9 @@ export default {
 				// [id]: http://example.com 'Optional title'
 				// [id]: http://example.com (Optional title)
 				// [id]: <http://example.com> "Optional title"
+				// [^id]: text is a footnote definition, not a URL reference
 				pattern:
-					/!?\[[^\]]+\]:[\t ]+(?:\S+|<(?:\\.|[^>\\])+>)(?:[\t ]+(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\)))?/,
+					/!?\[(?!\^)[^\]]+\]:[\t ]+(?:\S+|<(?:\\.|[^>\\])+>)(?:[\t ]+(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\)))?/,
 				inside: {
 					'variable': {
 						pattern: /^(!?\[)[^\]]+/,
@@ -268,9 +270,14 @@ export default {
 				},
 			},
 			'code-snippet': {
+				// https://spec.commonmark.org/0.31.2/#code-spans
 				// `code`
-				// ``code``
-				pattern: /(^|[^\\`])(?:``[^`\r\n]+(?:`[^`\r\n]+)*``(?!`)|`[^`\r\n]+`(?!`))/,
+				// ``code with ` inside``
+				// A span may run over line breaks, but not past a blank line or into a new block.
+				// Runs of 9+ backticks are left out.
+				// Trying every run length is slow on long lines full of unmatched runs.
+				pattern:
+					/(^|[^\\`])(`{1,8})(?!`)(?:[^\r\n]|(?:\n|\r\n?)(?![ \t]*(?:[\r\n]|```|[#>|<]|(?:[*+-]|\d+\.)[ \t]|(?:=+|\*{3,}|_{3,})[ \t]*[\r\n]|:?-[-:| \t]*[\r\n])))*?(?<!`)\2(?!`)/,
 				lookbehind: true,
 				greedy: true,
 				alias: ['code', 'keyword'],

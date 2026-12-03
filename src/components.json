@@ -844,6 +844,26 @@
 			"title": "Nix",
 			"owner": "Golmote"
 		},
+		"nlpplus": {
+			"title": "NLP++",
+			"owner": "ddehilster"
+		},
+		"nlpplus-seq": {
+			"title": "NLP++ Analyzer Sequence",
+			"owner": "ddehilster"
+		},
+		"nlpplus-dict": {
+			"title": "NLP++ Dictionary",
+			"owner": "ddehilster"
+		},
+		"nlpplus-kbb": {
+			"title": "NLP++ Knowledge Base",
+			"owner": "ddehilster"
+		},
+		"nlpplus-tree": {
+			"title": "NLP++ Parse Tree",
+			"owner": "ddehilster"
+		},
 		"nsis": {
 			"title": "NSIS",
 			"owner": "idleberg"
@@ -887,7 +907,8 @@
 		"pascal": {
 			"title": "Pascal",
 			"aliasTitles": {
-				"objectpascal": "Object Pascal"
+				"objectpascal": "Object Pascal",
+				"delphi": "Delphi"
 			},
 			"owner": "Golmote"
 		},
@@ -958,6 +979,10 @@
 		"protobuf": {
 			"title": "Protocol Buffers",
 			"owner": "just-boris"
+		},
+		"prql": {
+			"title": "PRQL",
+			"owner": "vanillajonathan"
 		},
 		"pug": {
 			"title": "Pug",
@@ -1115,6 +1140,10 @@
 		"solution-file": {
 			"title": "Solution file",
 			"owner": "RunDevelopment"
+		},
+		"soml": {
+			"title": "SOML",
+			"owner": "sindresorhus"
 		},
 		"soy": {
 			"title": "Soy (Closure Template)",

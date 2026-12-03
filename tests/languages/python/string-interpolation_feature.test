@@ -15,6 +15,10 @@ f'mapping is { {a:b for (a, b) in ((1, 2), (3, 4))} }'
 
 f'{(lambda x: x*2)(3)}'
 
+t'Hello {name}!'
+
+rt'{x}\n'
+
 ----------------------------------------------------
 
 [
@@ -139,6 +143,26 @@ f'{(lambda x: x*2)(3)}'
 			["punctuation", "}"]
 		]],
 		["string", "'"]
+	]],
+
+	["string-interpolation", [
+		["string", "t'Hello "],
+		["interpolation", [
+			["punctuation", "{"],
+			"name",
+			["punctuation", "}"]
+		]],
+		["string", "!'"]
+	]],
+
+	["string-interpolation", [
+		["string", "rt'"],
+		["interpolation", [
+			["punctuation", "{"],
+			"x",
+			["punctuation", "}"]
+		]],
+		["string", "\\n'"]
 	]]
 ]
 

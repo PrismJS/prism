@@ -18,7 +18,7 @@ mixin
 new;
 null
 on operator part rethrow return
-set show static super switch sync this
+sealed set show static super switch sync this
 throw try typedef var
 void while with yield
 
@@ -44,7 +44,7 @@ void while with yield
 	["keyword", "new"], ["punctuation", ";"],
 	["keyword", "null"],
 	["keyword", "on"], ["keyword", "operator"], ["keyword", "part"], ["keyword", "rethrow"], ["keyword", "return"],
-	["keyword", "set"], ["keyword", "show"], ["keyword", "static"], ["keyword", "super"], ["keyword", "switch"],  ["keyword", "sync"], ["keyword", "this"],
+	["keyword", "sealed"], ["keyword", "set"], ["keyword", "show"], ["keyword", "static"], ["keyword", "super"], ["keyword", "switch"],  ["keyword", "sync"], ["keyword", "this"],
 	["keyword", "throw"], ["keyword", "try"], ["keyword", "typedef"], ["keyword", "var"],
 	["keyword", "void"], ["keyword", "while"], ["keyword", "with"], ["keyword", "yield"]
 ]

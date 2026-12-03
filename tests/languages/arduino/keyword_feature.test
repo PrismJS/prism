@@ -33,6 +33,17 @@ int
 long
 integer
 double
+char
+float
+short
+const
+static
+unsigned
+volatile
+class
+enum
+sizeof
+struct
 
 ----------------------------------------------------
 
@@ -71,5 +82,16 @@ double
 	["keyword", "int"],
 	["keyword", "long"],
 	["keyword", "integer"],
-	["keyword", "double"]
+	["keyword", "double"],
+	["keyword", "char"],
+	["keyword", "float"],
+	["keyword", "short"],
+	["keyword", "const"],
+	["keyword", "static"],
+	["keyword", "unsigned"],
+	["keyword", "volatile"],
+	["keyword", "class"],
+	["keyword", "enum"],
+	["keyword", "sizeof"],
+	["keyword", "struct"]
 ]
