@@ -1,0 +1,142 @@
+function a( required models.User user, numeric age = 3, any x default="1", java:java.util.List l, Foo[] f ) {}
+function( string x ) {}
+function b( name, age ) {}
+var models.User u = new models.User()
+final java:java.util.List list = []
+var x = 1
+try {} catch ( models.MyException e ) {}
+x castas models.Foo
+x instanceof models.Foo
+if ( not x ) {}
+if ( a is b ) {}
+models.User function c() {}
+
+----------------------------------------------------
+
+[
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "a"],
+		["punctuation", "("],
+		["keyword", "required"],
+		["parameter-type", "models.User"],
+		" user",
+		["punctuation", ","],
+		["parameter-type", "numeric"],
+		" age ",
+		["operator", "="],
+		["number", "3"],
+		["punctuation", ","],
+		["parameter-type", "any"],
+		" x ",
+		["keyword", "default"],
+		["operator", "="],
+		["quoted-string", ["\"1\""]],
+		["punctuation", ","],
+		["parameter-type", "java:java.util.List"],
+		" l",
+		["punctuation", ","],
+		["parameter-type", "Foo[]"],
+		" f ",
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "function"],
+	["function-parameters", [
+		["punctuation", "("],
+		["parameter-type", "string"],
+		" x ",
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "b"],
+		["punctuation", "("],
+		" name",
+		["punctuation", ","],
+		" age ",
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "var"],
+	["class-name", "models.User"],
+	" u ",
+	["operator", "="],
+	["keyword", "new"],
+	["class-name", [
+		["namespace", "models"],
+		["punctuation", "."],
+		"User"
+	]],
+	["punctuation", "("],
+	["punctuation", ")"],
+
+	["keyword", "final"],
+	["class-name", "java:java.util.List"],
+	" list ",
+	["operator", "="],
+	["punctuation", "["],
+	["punctuation", "]"],
+
+	["keyword", "var"],
+	" x ",
+	["operator", "="],
+	["number", "1"],
+
+	["keyword", "try"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+	["keyword", "catch"],
+	["punctuation", "("],
+	["class-name", "models.MyException"],
+	" e ",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	"\r\nx ",
+	["keyword", "castas"],
+	["class-name", "models.Foo"],
+
+	"\r\nx ",
+	["keyword", "instanceof"],
+	["class-name", "models.Foo"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	["operator", "not"],
+	" x ",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	" a ",
+	["operator", "is"],
+	" b ",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["class-name", "models.User"],
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "c"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks that any class name or path is highlighted in type positions.

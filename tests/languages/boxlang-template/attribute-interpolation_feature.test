@@ -1,0 +1,133 @@
+<bx:output query="q">
+	<a href="#url#" class="x" data-id="a#id#b">#q.name#</a>
+	<a href="#top">no interpolation</a>
+</bx:output>
+<a href="#url#">outside</a>
+
+----------------------------------------------------
+
+[
+	["output", [
+		["bx-tag", [
+			["tag", [
+				["punctuation", "<"],
+				["namespace", "bx:"],
+				"output"
+			]],
+			["attr-name", "query"],
+			["punctuation", "="],
+			["attr-value", [
+				["punctuation", "\""],
+				"q",
+				["punctuation", "\""]
+			]],
+			["punctuation", ">"]
+		]],
+
+		["tag", [
+			["punctuation", "<"],
+			["tag", ["a"]],
+			["attr-name", ["href"]],
+			["attr-value", [
+				["punctuation", "="],
+				["punctuation", "\""],
+				["interpolation", [
+					["interpolation-punctuation", "#"],
+					["expression", ["url"]],
+					["interpolation-punctuation", "#"]
+				]],
+				["punctuation", "\""]
+			]],
+			["attr-name", ["class"]],
+			["attr-value", [
+				["punctuation", "="],
+				["punctuation", "\""],
+				"x",
+				["punctuation", "\""]
+			]],
+			["attr-name", ["data-id"]],
+			["attr-value", [
+				["punctuation", "="],
+				["punctuation", "\""],
+				"a",
+				["interpolation", [
+					["interpolation-punctuation", "#"],
+					["expression", ["id"]],
+					["interpolation-punctuation", "#"]
+				]],
+				"b",
+				["punctuation", "\""]
+			]],
+			["punctuation", ">"]
+		]],
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", [
+				"q",
+				["punctuation", "."],
+				"name"
+			]],
+			["interpolation-punctuation", "#"]
+		]],
+		["tag", [
+			["punctuation", "</"],
+			["tag", ["a"]],
+			["punctuation", ">"]
+		]],
+
+		["tag", [
+			["punctuation", "<"],
+			["tag", ["a"]],
+			["attr-name", ["href"]],
+			["attr-value", [
+				["punctuation", "="],
+				["punctuation", "\""],
+				"#top",
+				["punctuation", "\""]
+			]],
+			["punctuation", ">"]
+		]],
+		"no interpolation",
+		["tag", [
+			["punctuation", "</"],
+			["tag", ["a"]],
+			["punctuation", ">"]
+		]],
+
+		["bx-tag", [
+			["tag", [
+				["punctuation", "</"],
+				["namespace", "bx:"],
+				"output"
+			]],
+			["punctuation", ">"]
+		]]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["a"]],
+		["attr-name", ["href"]],
+		["attr-value", [
+			["punctuation", "="],
+			["punctuation", "\""],
+			["interpolation", [
+				["interpolation-punctuation", "#"],
+				["expression", ["url"]],
+				["interpolation-punctuation", "#"]
+			]],
+			["punctuation", "\""]
+		]],
+		["punctuation", ">"]
+	]],
+	"outside",
+	["tag", [
+		["punctuation", "</"],
+		["tag", ["a"]],
+		["punctuation", ">"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for interpolations in the attributes of HTML tags.

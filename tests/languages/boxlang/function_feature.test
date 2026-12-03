@@ -24,17 +24,21 @@ public function world() {}
 	["punctuation", ")"],
 
 	["keyword", "function"],
-	["function-definition", "hello"],
-	["punctuation", "("],
-	["punctuation", ")"],
+	["function-parameters", [
+		["function-name", "hello"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
 	["punctuation", "{"],
 	["punctuation", "}"],
 
 	["keyword", "public"],
 	["keyword", "function"],
-	["function-definition", "world"],
-	["punctuation", "("],
-	["punctuation", ")"],
+	["function-parameters", [
+		["function-name", "world"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
 	["punctuation", "{"],
 	["punctuation", "}"]
 ]

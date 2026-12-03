@@ -29,9 +29,11 @@
 			]],
 
 			["keyword", "function"],
-			["function-definition", "foo"],
-			["punctuation", "("],
-			["punctuation", ")"],
+			["function-parameters", [
+				["function-name", "foo"],
+				["punctuation", "("],
+				["punctuation", ")"]
+			]],
 			["punctuation", "{"],
 			["punctuation", "}"]
 		]],

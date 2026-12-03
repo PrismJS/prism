@@ -72,43 +72,53 @@ var string s = ""
 	["punctuation", ";"],
 
 	["keyword", "class"],
-	["class-name", "Foo"],
+	["class-header", [
+		["header-class-name", "Foo"]
+	]],
 	["punctuation", "{"],
 	["punctuation", "}"],
 
 	["keyword", "class"],
-	" extends",
-	["operator", "="],
-	["string", ["\"Base\""]],
+	["class-header", [
+		["attr-name", "extends"],
+		["operator", "="],
+		["quoted-string", ["\"Base\""]]
+	]],
 	["punctuation", "{"],
 	["punctuation", "}"],
 
 	["class-name", "String"],
 	["keyword", "function"],
-	["function-definition", "a"],
-	["punctuation", "("],
-	["punctuation", ")"],
+	["function-parameters", [
+		["function-name", "a"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
 	["punctuation", "{"],
 	["punctuation", "}"],
 
 	["class-name", "models.User[]"],
 	["keyword", "function"],
-	["function-definition", "b"],
-	["punctuation", "("],
-	["punctuation", ")"],
+	["function-parameters", [
+		["function-name", "b"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
 	["punctuation", "{"],
 	["punctuation", "}"],
 
 	["keyword", "function"],
-	["function-definition", "c"],
-	["punctuation", "("],
-	["keyword", "required"],
-	["class-name", "string"],
-	" name",
-	["punctuation", ","],
-	["class-name", "numeric"],
-	" age ",
-	["punctuation", ")"],
+	["function-parameters", [
+		["function-name", "c"],
+		["punctuation", "("],
+		["keyword", "required"],
+		["parameter-type", "string"],
+		" name",
+		["punctuation", ","],
+		["parameter-type", "numeric"],
+		" age ",
+		["punctuation", ")"]
+	]],
 	["punctuation", "{"],
 	["punctuation", "}"],
 

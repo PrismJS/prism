@@ -6,9 +6,12 @@ java:java.lang.String
 [
 	["namespace", "bx"],
 	["punctuation", ":"],
-	"http url",
-	["operator", "="],
-	["string", ["\"x\""]],
+	"http",
+	["component-attributes", [
+		["attr-name", "url"],
+		["operator", "="],
+		["quoted-string", ["\"x\""]]
+	]],
 	["punctuation", "{"],
 	["punctuation", "}"],
 

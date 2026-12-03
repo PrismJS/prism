@@ -49,6 +49,8 @@ x.if
 	["class-name", ["foo"]],
 	["punctuation", ";"],
 	["keyword", "Class"],
+	["class-header", [
+	]],
 	["punctuation", "{"],
 	["punctuation", "}"],
 

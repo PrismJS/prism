@@ -1,5 +1,7 @@
+import { insertBefore } from '../util/language-util.js';
 import boxlang from './boxlang.js';
 import markup from './markup.js';
+import sql from './sql.js';
 
 // BoxLang templates (`.bxm`).
 //
@@ -24,6 +26,25 @@ const attrValue =
 const expression = /(?:[=-]>|[^>"'(]|"[^"]*"|'[^']*'|\((?:[^()"']|"[^"]*"|'[^']*')*\))*/.source;
 
 /**
+ * The token for an interpolation `#expr#`.
+ *
+ * @type {import('../types.d.ts').GrammarToken}
+ */
+const interpolationToken = {
+	pattern: RegExp(interpolation),
+	inside: {
+		'interpolation-punctuation': {
+			pattern: /^#|#$/,
+			alias: 'punctuation',
+		},
+		'expression': {
+			pattern: /[\s\S]+/,
+			inside: 'boxlang',
+		},
+	},
+};
+
+/**
  * Creates the grammar of the string `<bx:name ...>`, `</bx:name>` and `<bx:name ... />`.
  *
  * @type {import('../types.d.ts').Grammar}
@@ -40,19 +61,7 @@ const tagInside = {
 		pattern: RegExp(/(=\s*)/.source + '(?:' + attrValue + ')'),
 		lookbehind: true,
 		inside: {
-			'interpolation': {
-				pattern: RegExp(interpolation),
-				inside: {
-					'interpolation-punctuation': {
-						pattern: /^#|#$/,
-						alias: 'punctuation',
-					},
-					'expression': {
-						pattern: /[\s\S]+/,
-						inside: 'boxlang',
-					},
-				},
-			},
+			'interpolation': interpolationToken,
 			'punctuation': {
 				pattern: /^["']|["']$/,
 				greedy: true,
@@ -157,36 +166,89 @@ const templateTokens = {
 	},
 };
 
+/**
+ * Creates the pattern for a component with a body which is evaluated: `<bx:name ...> ... </bx:name>`.
+ *
+ * @param {string} name
+ * @returns {RegExp}
+ */
+function evaluatedBlock (name) {
+	return RegExp(`<bx:${name}\\b(?:[^>"']|"[^"]*"|'[^']*')*>[\\s\\S]*?<\\/bx:${name}\\s*>`, 'i');
+}
+
 /** @type {import('../types.d.ts').LanguageProto<'boxlang-template'>} */
 export default {
 	id: 'boxlang-template',
 	alias: 'bxm',
-	require: boxlang,
+	require: [boxlang, markup, sql],
 	inner: markup,
-	grammar: {
-		// `#expr#` is only interpolated inside of `<bx:output>`. Everywhere else (CSS colors, anchors, ...) it is plain text.
-		'output': {
-			pattern: /<bx:output\b(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/bx:output\s*>/i,
-			greedy: true,
-			inside: {
-				'interpolation': {
-					pattern: RegExp(interpolation),
-					inside: {
-						'interpolation-punctuation': {
-							pattern: /^#|#$/,
-							alias: 'punctuation',
-						},
-						'expression': {
-							pattern: /[\s\S]+/,
-							inside: 'boxlang',
+	grammar ({ extend }) {
+		// Markup, but the attribute values of HTML tags can contain interpolations: <a href="#url#">
+		const html = extend('markup', {});
+		const tag =
+			/** @type {import('../types.d.ts').GrammarToken & { inside: import('../types.d.ts').Grammar }} */ (
+				html.tag
+			);
+		const attrValue =
+			/** @type {import('../types.d.ts').GrammarToken & { inside: import('../types.d.ts').Grammar }} */ (
+				tag.inside['attr-value']
+			);
+		insertBefore(attrValue.inside, 'punctuation', {
+			'interpolation': interpolationToken,
+		});
+
+		// In SQL `#` starts a comment in some dialects, but in BoxLang it starts an interpolation.
+		const sqlWithInterpolation = extend('sql', {
+			comment: {
+				pattern: /(^|[^\\])(?:\/\*[\s\S]*?\*\/|(?:--|\/\/).*)/,
+				lookbehind: true,
+			},
+		});
+
+		/** @type {import('../types.d.ts').Grammar} */
+		const htmlTokens = {};
+		for (const key in html) {
+			if (!key.startsWith('$')) {
+				htmlTokens[key] = html[key];
+			}
+		}
+
+		return {
+			// The body of `<bx:output>` is evaluated: `#expr#` is interpolated. Everywhere else (CSS colors, anchors, ...)
+			// it is plain text.
+			'output': {
+				pattern: evaluatedBlock('output'),
+				greedy: true,
+				inside: {
+					...templateTokens,
+					...htmlTokens,
+					'escape': /##/,
+					'interpolation': interpolationToken,
+				},
+			},
+
+			// The body of `<bx:query>` is SQL and is evaluated as well.
+			'query': {
+				pattern: evaluatedBlock('query'),
+				greedy: true,
+				inside: {
+					...templateTokens,
+					'sql-string-literal': {
+						alias: 'string',
+						pattern: /'(?:[^']|'')*'/,
+						greedy: true,
+						inside: {
+							'interpolation': interpolationToken,
 						},
 					},
+					'escape': /##/,
+					'interpolation': interpolationToken,
+					$rest: sqlWithInterpolation,
 				},
-				'escape': /##/,
-				...templateTokens,
-				$rest: 'markup',
 			},
-		},
-		...templateTokens,
+
+			...templateTokens,
+			$inner: html,
+		};
 	},
 };

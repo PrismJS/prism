@@ -5,12 +5,22 @@ foo@module
 ----------------------------------------------------
 
 [
-	["annotation", "@singleton"],
+	["annotation", [
+		["annotation-name", [
+			["punctuation", "@"],
+			"singleton"
+		]]
+	]],
 
-	["annotation", "@foo-bar.baz"],
-	["punctuation", "("],
-	["string", ["\"x\""]],
-	["punctuation", ")"],
+	["annotation", [
+		["annotation-name", [
+			["punctuation", "@"],
+			"foo-bar.baz"
+		]],
+		["punctuation", "("],
+		["string", ["\"x\""]],
+		["punctuation", ")"]
+	]],
 
 	"\r\nfoo",
 	["punctuation", "@"],
