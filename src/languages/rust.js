@@ -29,7 +29,8 @@ export default {
 			],
 			'string': string,
 			'char': {
-				pattern: /b?'(?:\\(?:x[0-7][\da-fA-F]|u\{(?:[\da-fA-F]_*){1,6}\}|.)|[^\\\r\n\t'])'/,
+				pattern:
+					/b?'(?:\\(?:x[0-7][\da-fA-F]|u\{(?:[\da-fA-F]_*){1,6}\}|.)|[^\\\r\n\t']|[\uD800-\uDBFF][\uDC00-\uDFFF])'/,
 				greedy: true,
 			},
 			'attribute': {
