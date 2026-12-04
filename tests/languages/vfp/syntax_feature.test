@@ -1,0 +1,53 @@
+#DEFINE MAXIMO 10
+DEFINE CLASS MiClase AS Custom
+  LOCAL lnTotal
+  m.nombre = THISFORM.Caption
+  lnTotal = .5 + 2.5e-2
+  IF .T. .AND. NOT .F. OR .NULL.
+    ? ALLTRIM(m.nombre)
+  ENDIF
+ENDDEFINE
+
+----------------------------------------------------
+
+[
+	["directive", "#DEFINE MAXIMO 10"],
+
+	["keyword", "DEFINE"],
+	["keyword", "CLASS"],
+	["class-name", "MiClase"],
+	["keyword", "AS"],
+	" Custom\r\n  ",
+
+	["keyword", "LOCAL"],
+	" lnTotal\r\n  ",
+
+	["variable", "m.nombre"],
+	["operator", "="],
+	["object", "THISFORM"],
+	["member", ".Caption"],
+
+	"\r\n  lnTotal ",
+	["operator", "="],
+	["number", ".5"],
+	["operator", "+"],
+	["number", "2.5e-2"],
+
+	["keyword", "IF"],
+	["boolean", ".T."],
+	["operator", ".AND."],
+	["operator", "NOT"],
+	["boolean", ".F."],
+	["operator", "OR"],
+	["null", ".NULL."],
+
+	"\r\n    ? ",
+	["builtin", "ALLTRIM"],
+	["punctuation", "("],
+	["variable", "m.nombre"],
+	["punctuation", ")"],
+
+	["keyword", "ENDIF"],
+
+	["keyword", "ENDDEFINE"]
+]

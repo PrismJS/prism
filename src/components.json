@@ -1306,6 +1306,14 @@
 			},
 			"owner": "Golmote"
 		},
+		"vfp": {
+			"title": "Visual FoxPro",
+			"aliasTitles": {
+				"foxpro": "FoxPro",
+				"fox": "FoxPro"
+			},
+			"owner": "rcanop"
+		},
 		"warpscript": {
 			"title": "WarpScript",
 			"owner": "RunDevelopment"
