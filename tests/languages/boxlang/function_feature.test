@@ -1,0 +1,48 @@
+foo()
+foo.bar( 1 )
+foo ( 1 )
+function hello() {}
+public function world() {}
+
+----------------------------------------------------
+
+[
+	["function", "foo"],
+	["punctuation", "("],
+	["punctuation", ")"],
+
+	"\r\nfoo",
+	["punctuation", "."],
+	["function", "bar"],
+	["punctuation", "("],
+	["number", "1"],
+	["punctuation", ")"],
+
+	["function", "foo"],
+	["punctuation", "("],
+	["number", "1"],
+	["punctuation", ")"],
+
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "hello"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["modifier", "public"],
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "world"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks for function calls and definitions.

@@ -236,6 +236,17 @@
 			},
 			"owner": "RunDevelopment"
 		},
+		"boxlang": {
+			"title": "BoxLang",
+			"aliasTitles": {
+				"bxs": "BoxLang Script"
+			},
+			"owner": "lmajano"
+		},
+		"boxlang-template": {
+			"title": "BoxLang Template",
+			"owner": "lmajano"
+		},
 		"bqn": {
 			"title": "BQN",
 			"owner": "yewscion"
