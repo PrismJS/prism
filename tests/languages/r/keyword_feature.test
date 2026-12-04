@@ -6,6 +6,7 @@ NA_integer_
 NA_real_
 NA_complex_
 NA_character_
+as.function for.each x.in in.x NA.rm NULL.value α.if
 
 ----------------------------------------------------
 
@@ -17,7 +18,8 @@ NA_character_
 	["keyword", "NA_integer_"],
 	["keyword", "NA_real_"],
 	["keyword", "NA_complex_"],
-	["keyword", "NA_character_"]
+	["keyword", "NA_character_"],
+	"\r\nas.function for.each x.in in.x NA.rm NULL.value α.if"
 ]
 
 ----------------------------------------------------

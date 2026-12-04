@@ -1,11 +1,15 @@
 #
 # foobar
+# don't break strings
+x <- "ok"
 
 ----------------------------------------------------
 
 [
 	["comment", "#"],
-	["comment", "# foobar"]
+	["comment", "# foobar"],
+	["comment", "# don't break strings"],
+	"\r\nx ", ["operator", "<-"], ["string", "\"ok\""]
 ]
 
 ----------------------------------------------------
