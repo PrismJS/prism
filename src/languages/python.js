@@ -47,7 +47,7 @@ export default {
 			lookbehind: true,
 		},
 		'class-name': {
-			pattern: /(\bclass\s+)\w+/i,
+			pattern: /(\bclass\s+)\w+/,
 			lookbehind: true,
 		},
 		'decorator': {
