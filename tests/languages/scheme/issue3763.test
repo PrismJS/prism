@@ -1,0 +1,98 @@
+(let ()
+  `(let ()
+     (display "x")))
+`(lambda (n) ,n)
+`(lambda ,args ,body)
+`(lambda ,@(car x) y)
+#`(lambda #,(gen) body)
+#`(let ())
+`(car x)
+'(let ())
+#(let)
+
+----------------------------------------------------
+
+[
+	["punctuation", "("],
+	["keyword", "let"],
+	["punctuation", "("],
+	["punctuation", ")"],
+
+	"\r\n  `",
+	["punctuation", "("],
+	["keyword", "let"],
+	["punctuation", "("],
+	["punctuation", ")"],
+
+	["punctuation", "("],
+	["function", "display"],
+	["string", "\"x\""],
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", ")"],
+
+	"\r\n`",
+	["punctuation", "("],
+	["keyword", "lambda"],
+	["punctuation", "("],
+	["lambda-parameter", "n"],
+	["punctuation", ")"],
+	" ,n",
+	["punctuation", ")"],
+
+	"\r\n`",
+	["punctuation", "("],
+	["keyword", "lambda"],
+	["lambda-parameter", ",args"],
+	" ,body",
+	["punctuation", ")"],
+
+	"\r\n`",
+	["punctuation", "("],
+	["keyword", "lambda"],
+	" ,@",
+	["punctuation", "("],
+	["builtin", "car"],
+	" x",
+	["punctuation", ")"],
+	" y",
+	["punctuation", ")"],
+
+	"\r\n#`",
+	["punctuation", "("],
+	["keyword", "lambda"],
+	" #,",
+	["punctuation", "("],
+	["function", "gen"],
+	["punctuation", ")"],
+	" body",
+	["punctuation", ")"],
+
+	"\r\n#`",
+	["punctuation", "("],
+	["keyword", "let"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", ")"],
+
+	"\r\n`",
+	["punctuation", "("],
+	"car x",
+	["punctuation", ")"],
+
+	["punctuation", "'"],
+	["punctuation", "("],
+	"let ",
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", ")"],
+
+	"\r\n#",
+	["punctuation", "("],
+	"let",
+	["punctuation", ")"]
+]
+
+----------------------------------------------------
+
+A keyword after a quasiquote starts a code template, so it is a keyword, and the lambda parameters stay parameters. Builtins after a quasiquote stay plain: such lists are often data. A quote or a vector literal is data. See #3763 for more details.
