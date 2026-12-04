@@ -160,7 +160,11 @@ export default {
 
 					// title 2
 					// -------
-					pattern: /\S.*(?:\n|\r\n?)(?:==+|--+)(?=[ \t]*$)/m,
+
+					// `***` above `---` is two thematic breaks, not a title.
+					// `(?=\S)` runs before the lookbehind, so a long run of spaces is not scanned back from every position.
+					pattern:
+						/(?=\S)(?<=^\s*)(?!([*_-])(?:[\t ]*\1){2,}[\t ]*$)\S.*(?:\n|\r\n?)(?:==+|--+)(?=[ \t]*$)/m,
 					alias: 'important',
 					inside: {
 						punctuation: /==+$|--+$/,
@@ -181,9 +185,9 @@ export default {
 				// ***
 				// ---
 				// * * *
+				// ___
 				// -----------
-				pattern: /(^\s*)([*-])(?:[\t ]*\2){2,}(?=\s*$)/m,
-				lookbehind: true,
+				pattern: /(?<=^\s*)([*_-])(?:[\t ]*\1){2,}(?=\s*$)/m,
 				alias: 'punctuation',
 			},
 			'list': {
