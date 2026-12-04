@@ -1,0 +1,66 @@
+:py:mod:`os.path`
+`/users`:http:get:
+Use :kbd: or :c:func:`printf`.
+See `foo`: bar :ref:`baz`.
+:a:b:``literal``
+
+----------------------------------------------------
+
+[
+	["inline", [
+		["role", [
+			["punctuation", ":"],
+			"py:mod",
+			["punctuation", ":"]
+		]],
+		["punctuation", "`"],
+		["interpreted-text", "os.path"],
+		["punctuation", "`"]
+	]],
+
+	["inline", [
+		["punctuation", "`"],
+		["interpreted-text", "/users"],
+		["punctuation", "`"],
+		["role", [
+			["punctuation", ":"],
+			"http:get",
+			["punctuation", ":"]
+		]]
+	]],
+
+	"\r\nUse :kbd: or ",
+	["inline", [
+		["role", [
+			["punctuation", ":"],
+			"c:func",
+			["punctuation", ":"]
+		]],
+		["punctuation", "`"],
+		["interpreted-text", "printf"],
+		["punctuation", "`"]
+	]],
+	".\r\nSee ",
+	["inline", [
+		["punctuation", "`"],
+		["interpreted-text", "foo"],
+		["punctuation", "`"]
+	]],
+	": bar ",
+	["inline", [
+		["role", [
+			["punctuation", ":"],
+			"ref",
+			["punctuation", ":"]
+		]],
+		["punctuation", "`"],
+		["interpreted-text", "baz"],
+		["punctuation", "`"]
+	]],
+	".\r\n:a:b:",
+	["inline", [
+		["punctuation", "``"],
+		["inline-literal", "literal"],
+		["punctuation", "``"]
+	]]
+]

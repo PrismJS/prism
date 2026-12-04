@@ -3,6 +3,10 @@
 
 .. note:: This is a paragraph.
 
+.. py:function:: foo(x)
+
+.. not a:: directive
+
 ----------------------------------------------------
 
 [
@@ -25,7 +29,16 @@
 		"note",
 		["punctuation", "::"]
 	]],
-	" This is a paragraph."
+	" This is a paragraph.\r\n\r\n",
+
+	["punctuation", ".."],
+	["directive", [
+		"py:function",
+		["punctuation", "::"]
+	]],
+	" foo(x)\r\n\r\n",
+
+	["punctuation", ".."], ["comment", " not a:: directive"]
 ]
 
 ----------------------------------------------------
