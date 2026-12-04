@@ -317,10 +317,21 @@ export default {
 					},
 				},
 			},
+			'autolink': {
+				// <https://example.com>
+				// <user@example.com>
+				pattern:
+					/(?<=(?<!\\)(?:\\\\)*)<(?:[a-z][a-z\d+.-]{1,31}:[^\s<>]*|[\w.!#$%&'*+/=?^`{|}~-]+@[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?)*)>/i,
+				greedy: true,
+				inside: {
+					'punctuation': /^<|>$/,
+				},
+				alias: 'url',
+			},
 		};
 
 		['url', 'bold', 'italic', 'strike'].forEach(token => {
-			['url', 'bold', 'italic', 'strike', 'code-snippet'].forEach(inside => {
+			['url', 'bold', 'italic', 'strike', 'code-snippet', 'autolink'].forEach(inside => {
 				if (token === inside) {
 					return;
 				}
