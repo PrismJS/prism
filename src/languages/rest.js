@@ -63,8 +63,7 @@ export default {
 			},
 		],
 		'directive': {
-			pattern: /(^[\t ]*\.\. )[^:]+::/m,
-			lookbehind: true,
+			pattern: /(?<=^[\t ]*\.\. )[^\s:]+(?::[^\s:]+)*::/m,
 			alias: 'function',
 			inside: {
 				'punctuation': /::$/,
