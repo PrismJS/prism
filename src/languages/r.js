@@ -2,25 +2,32 @@
 export default {
 	id: 'r',
 	grammar: {
-		'comment': /#.*/,
+		'comment': {
+			pattern: /#.*/,
+			greedy: true,
+		},
 		'string': {
-			pattern: /(['"])(?:\\.|(?!\1)[^\\])*\1/,
+			pattern: /(['"])(?:\\[\s\S]|(?!\1)[^\\])*\1/,
 			greedy: true,
 		},
 		'percent-operator': {
 			// Includes user-defined operators
 			// and %%, %*%, %/%, %in%, %o%, %x%
-			pattern: /%[^%\s]*%/,
+			pattern: /%[^%\r\n]*%/,
+			greedy: true,
 			alias: 'operator',
 		},
-		'boolean': /\b(?:FALSE|TRUE)\b/,
-		'ellipsis': /\.\.(?:\.|\d+)/,
+		'boolean': /(?<![.\p{L}\p{N}_])(?:FALSE|TRUE)(?![.\p{L}\p{N}_])/u,
+		'ellipsis': /(?<![.\p{L}\p{N}_])\.\.(?:\.|\d+)(?![.\p{L}\p{N}_])/u,
 		'number': [
-			/\b(?:Inf|NaN)\b/,
-			/(?:\b0x[\dA-Fa-f]+(?:\.\d*)?|\b\d+(?:\.\d*)?|\B\.\d+)(?:[EePp][+-]?\d+)?[iL]?/,
+			/(?<![.\p{L}\p{N}_])(?:Inf|NaN)(?![.\p{L}\p{N}_])/u,
+			// Hexadecimal literals (optional hex fraction and binary exponent p/P)
+			/(?<![.\p{L}\p{N}_])0[xX](?:[\da-fA-F]+(?:\.[\da-fA-F]*)?|\.[\da-fA-F]+)(?:[pP][+-]?\d+)?[iL]?(?![.\p{L}\p{N}_])/u,
+			// Decimal literals (optional decimal exponent e/E)
+			/(?<![.\p{L}\p{N}_])(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?[iL]?(?![.\p{L}\p{N}_])/u,
 		],
 		'keyword':
-			/\b(?:NA|NA_character_|NA_complex_|NA_integer_|NA_real_|NULL|break|else|for|function|if|in|next|repeat|while)\b/,
+			/(?<![.\p{L}\p{N}_])(?:NA|NA_character_|NA_complex_|NA_integer_|NA_real_|NULL|break|else|for|function|if|in|next|repeat|while)(?![.\p{L}\p{N}_])/u,
 		'operator': /->?>?|<(?:=|<?-)?|[>=!]=?|::?|&&?|\|\|?|[+*\/^$@~]/,
 		'punctuation': /[(){}\[\],;]/,
 	},

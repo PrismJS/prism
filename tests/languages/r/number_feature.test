@@ -13,6 +13,22 @@ NaN Inf
 2i
 4.1i
 1e-2i
+0X1F
+0x1.fp+2
+0x.ap-1
+0x10L
+0x10i
+0x1.2e+3
+.5
+1.
+1e2L
+.5i
+1p2
+foo.1
+v1.2
+café.1
+is.Inf
+foo.NaN
 
 ----------------------------------------------------
 
@@ -31,7 +47,18 @@ NaN Inf
 	["number", "0.1e-12"],
 	["number", "2i"],
 	["number", "4.1i"],
-	["number", "1e-2i"]
+	["number", "1e-2i"],
+	["number", "0X1F"],
+	["number", "0x1.fp+2"],
+	["number", "0x.ap-1"],
+	["number", "0x10L"],
+	["number", "0x10i"],
+	["number", "0x1.2e"], ["operator", "+"], ["number", "3"],
+	["number", ".5"],
+	["number", "1."],
+	["number", "1e2L"],
+	["number", ".5i"],
+	"\r\n1p2\r\nfoo.1\r\nv1.2\r\ncafé.1\r\nis.Inf\r\nfoo.NaN"
 ]
 
 ----------------------------------------------------

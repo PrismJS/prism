@@ -1,13 +1,40 @@
 %% %*% %/%
 %in% %o% %x%
 %foobar%
+x % % y
+x %foo bar% y
+x %#% y
+x %"% y + "ok"
+"a % b" + "c % d"
 
 ----------------------------------------------------
 
 [
-	["percent-operator", "%%"], ["percent-operator", "%*%"], ["percent-operator", "%/%"],
-	["percent-operator", "%in%"], ["percent-operator", "%o%"], ["percent-operator", "%x%"],
-	["percent-operator", "%foobar%"]
+	["percent-operator", "%%"],
+	["percent-operator", "%*%"],
+	["percent-operator", "%/%"],
+
+	["percent-operator", "%in%"],
+	["percent-operator", "%o%"],
+	["percent-operator", "%x%"],
+
+	["percent-operator", "%foobar%"],
+
+	"\r\nx ",
+	["percent-operator", "% %"],
+	" y\r\nx ",
+	["percent-operator", "%foo bar%"],
+	" y\r\nx ",
+	["percent-operator", "%#%"],
+	" y\r\nx ",
+	["percent-operator", "%\"%"],
+	" y ",
+	["operator", "+"],
+	["string", "\"ok\""],
+
+	["string", "\"a % b\""],
+	["operator", "+"],
+	["string", "\"c % d\""]
 ]
 
 ----------------------------------------------------
