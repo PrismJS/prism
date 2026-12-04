@@ -5,14 +5,16 @@ export default {
 	id: 'go',
 	base: clike,
 	grammar () {
+		const keywords =
+			/\b(?:break|case|chan|const|continue|default|defer|else|fallthrough|for|func|go(?:to)?|if|import|interface|map|package|range|return|select|struct|switch|type|var)\b/;
+
 		return {
 			'string': {
 				pattern: /(^|[^\\])"(?:\\.|[^"\\\r\n])*"|`[^`]*`/,
 				lookbehind: true,
 				greedy: true,
 			},
-			'keyword':
-				/\b(?:break|case|chan|const|continue|default|defer|else|fallthrough|for|func|go(?:to)?|if|import|interface|map|package|range|return|select|struct|switch|type|var)\b/,
+			'keyword': keywords,
 			'boolean': /\b(?:_|false|iota|nil|true)\b/,
 			'number': [
 				// binary and octal integers
@@ -27,6 +29,16 @@ export default {
 			'builtin':
 				/\b(?:any|append|bool|byte|cap|close|comparable|complex|complex(?:64|128)|copy|delete|error|float(?:32|64)|imag|u?int(?:8|16|32|64)?|len|make|new|panic|print(?:ln)?|real|recover|rune|string|uintptr)\b/,
 			$insert: {
+				// before `keyword`, so that `map` does not split `Keys[map[K]V](`
+				'function': {
+					$before: 'keyword',
+					pattern: RegExp(
+						/\b\w+(?=(?:\[(?:[^\[\]]|\[[^\[\]]*\])*\])?\()(?<!<keyword>|\b_)/.source.replace(
+							/<keyword>/g,
+							() => keywords.source
+						)
+					),
+				},
 				'char': {
 					$before: 'string',
 					pattern: /'(?:\\.|[^'\\\r\n]){0,10}'/,
