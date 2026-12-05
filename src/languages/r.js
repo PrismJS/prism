@@ -18,7 +18,10 @@ export default {
 			alias: 'operator',
 		},
 		'boolean': /(?<![.\p{L}\p{N}_])(?:FALSE|TRUE)(?![.\p{L}\p{N}_])/u,
-		'ellipsis': /(?<![.\p{L}\p{N}_])\.\.(?:\.|\d+)(?![.\p{L}\p{N}_])/u,
+		'ellipsis': {
+			pattern: /(?<![.\p{L}\p{N}_])\.\.(?:\.|\d+)(?![.\p{L}\p{N}_])/u,
+			alias: 'keyword',
+		},
 		'number': [
 			/(?<![.\p{L}\p{N}_])(?:Inf|NaN)(?![.\p{L}\p{N}_])/u,
 			// Hexadecimal literals (optional hex fraction and binary exponent p/P)
