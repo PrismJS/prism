@@ -18,7 +18,7 @@ export default {
 				greedy: true,
 			},
 			'raw-string': {
-				// R 4.0+ raw strings: r"(...)", R'---[...]---', r"{...}", r"|...|"
+				// R 4.0+ raw strings: r"(...)", R'---[...]---', r"{...}", r"|...|" (see RawStringValue in R src/main/gram.y)
 				pattern: RegExp(
 					identBoundaryBefore +
 						/[rR](["'])(-*)(?:\([\s\S]*?\)|\[[\s\S]*?\]|\{[\s\S]*?\}|\|[\s\S]*?\|)\2\1/
@@ -71,7 +71,7 @@ export default {
 				pattern: word('_'),
 				alias: 'keyword',
 			},
-			'operator': /->?>?|<(?:=|<?-)?|=[=>]?|[>!]=?|:=|:{1,3}|\|[>|]?|&&?|\*\*?|[+\/^$@~?]/,
+			'operator': /->{0,2}|<(?:=|<?-)?|=[=>]?|[>!]=?|:=|:{1,3}|\|[>|]?|&&?|\*\*?|[+\/^$@~?]/,
 			'punctuation': /[(){}\[\],;]/,
 		};
 	},

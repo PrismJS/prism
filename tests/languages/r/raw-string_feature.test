@@ -8,6 +8,12 @@ r"--(contains )" and )-" inside)--"
 R'---[multi
 line raw string]---'
 foo.r"(not a raw string)"
+r"(a)" + r"(b)"
+r"(a # b)"
+r"--(contains )---" extra)--"
+r"(\)"
+"str r'(not raw)'"
+# comment r"(not raw)"
 
 ----------------------------------------------------
 
@@ -20,7 +26,13 @@ foo.r"(not a raw string)"
 	["raw-string", "r\"|pipes|\""],
 	["raw-string", "r\"--(contains )\" and )-\" inside)--\""],
 	["raw-string", "R'---[multi\r\nline raw string]---'"],
-	"\r\nfoo.r", ["string", "\"(not a raw string)\""]
+	"\r\nfoo.r", ["string", "\"(not a raw string)\""],
+	["raw-string", "r\"(a)\""], ["operator", "+"], ["raw-string", "r\"(b)\""],
+	["raw-string", "r\"(a # b)\""],
+	["raw-string", "r\"--(contains )---\" extra)--\""],
+	["raw-string", "r\"(\\)\""],
+	["string", "\"str r'(not raw)'\""],
+	["comment", "# comment r\"(not raw)\""]
 ]
 
 ----------------------------------------------------
