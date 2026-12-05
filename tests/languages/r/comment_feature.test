@@ -1,7 +1,9 @@
 #
 # foobar
 # don't break strings
-x <- "ok"
+x <- 'ok'
+x %"% y # "a"
+z <- "b"
 
 ----------------------------------------------------
 
@@ -9,7 +11,9 @@ x <- "ok"
 	["comment", "#"],
 	["comment", "# foobar"],
 	["comment", "# don't break strings"],
-	"\r\nx ", ["operator", "<-"], ["string", "\"ok\""]
+	"\r\nx ", ["operator", "<-"], ["string", "'ok'"],
+	"\r\nx ", ["percent-operator", "%\"%"], " y ", ["comment", "# \"a\""],
+	"\r\nz ", ["operator", "<-"], ["string", "\"b\""]
 ]
 
 ----------------------------------------------------
