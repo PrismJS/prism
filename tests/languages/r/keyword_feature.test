@@ -6,7 +6,7 @@ NA_integer_
 NA_real_
 NA_complex_
 NA_character_
-as.function for.each x.in in.x NA.rm NULL.value α.if
+as.function for.each x.in in.x NA.rm NULL.value α.if forêt αif
 
 ----------------------------------------------------
 
@@ -19,7 +19,7 @@ as.function for.each x.in in.x NA.rm NULL.value α.if
 	["keyword", "NA_real_"],
 	["keyword", "NA_complex_"],
 	["keyword", "NA_character_"],
-	"\r\nas.function for.each x.in in.x NA.rm NULL.value α.if"
+	"\r\nas.function for.each x.in in.x NA.rm NULL.value α.if forêt αif"
 ]
 
 ----------------------------------------------------
