@@ -6,6 +6,10 @@
 line'
 "multi
 line"
+"escaped \
+newline"
+'escaped \
+newline'
 
 ----------------------------------------------------
 
@@ -15,7 +19,9 @@ line"
 	["string", "''"],
 	["string", "'fo\\'obar'"],
 	["string", "'multi\r\nline'"],
-	["string", "\"multi\r\nline\""]
+	["string", "\"multi\r\nline\""],
+	["string", "\"escaped \\\r\nnewline\""],
+	["string", "'escaped \\\r\nnewline'"]
 ]
 
 ----------------------------------------------------
