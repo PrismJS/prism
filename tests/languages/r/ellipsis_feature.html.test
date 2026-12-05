@@ -1,0 +1,11 @@
+...
+..1
+
+----------------------------------------------------
+
+<span class="token ellipsis keyword">...</span>
+<span class="token ellipsis keyword">..1</span>
+
+----------------------------------------------------
+
+Checks that ellipsis tokens keep the "keyword" class, which themes color.

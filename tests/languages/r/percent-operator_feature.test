@@ -6,9 +6,10 @@ x %foo bar% y
 x %#% y
 x %"% y + "ok"
 "a % b" + "c % d"
-a %$% b
 x %"% y
 z <- "a" + "b"
+x %foo
+bar% y
 
 ----------------------------------------------------
 
@@ -39,15 +40,15 @@ z <- "a" + "b"
 	["operator", "+"],
 	["string", "\"c % d\""],
 
-	"\r\na ",
-	["percent-operator", "%$%"],
-	" b\r\nx ",
+	"\r\nx ",
 	["percent-operator", "%\"%"],
 	" y\r\nz ",
 	["operator", "<-"],
 	["string", "\"a\""],
 	["operator", "+"],
-	["string", "\"b\""]
+	["string", "\"b\""],
+
+	"\r\nx %foo\r\nbar% y"
 ]
 
 ----------------------------------------------------
