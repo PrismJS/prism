@@ -64,13 +64,14 @@ export default {
 					/(?:NA(?:_(?:character|complex|integer|real)_)?|NULL|break|else|for|function|if|in|next|repeat|while)/
 				),
 				// R 4.1+ shorthand lambda: \(x) x + 1
-				/\\(?=[\t ]*\()/,
+				/\\(?=\s*\()/,
 			],
 			'placeholder': {
 				// R 4.2+ native pipe placeholder: _
 				pattern: word('_'),
 				alias: 'keyword',
 			},
+			// Includes R 4.1+ |> pipe, experimental => pipe-bind (_R_USE_PIPEBIND_), :=, :::, **, and ?
 			'operator': /->{0,2}|<(?:=|<?-)?|=[=>]?|[>!]=?|:=|:{1,3}|\|[>|]?|&&?|\*\*?|[+\/^$@~?]/,
 			'punctuation': /[(){}\[\],;]/,
 		};

@@ -9,6 +9,8 @@ NA_character_
 as.function for.each x.in in.x NA.rm NULL.value α.if forêt αif
 \(x) x + 1
 \ (x, y) x + y
+(\
+  (x) x + 1)
 \not_lambda
 
 ----------------------------------------------------
@@ -55,7 +57,20 @@ as.function for.each x.in in.x NA.rm NULL.value α.if forêt αif
 	["punctuation", ")"],
 	" x ",
 	["operator", "+"],
-	" y\r\n\\not_lambda"
+	" y\r\n",
+
+	["punctuation", "("],
+	["keyword", "\\"],
+
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+	" x ",
+	["operator", "+"],
+	["number", "1"],
+	["punctuation", ")"],
+
+	"\r\n\\not_lambda"
 ]
 
 ----------------------------------------------------
