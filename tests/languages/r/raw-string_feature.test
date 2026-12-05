@@ -1,0 +1,28 @@
+r"()"
+r"(c:\path\to\"file")"
+R'(single 'quoted' raw)'
+r"[brackets]"
+R'{braces}'
+r"|pipes|"
+r"--(contains )" and )-" inside)--"
+R'---[multi
+line raw string]---'
+foo.r"(not a raw string)"
+
+----------------------------------------------------
+
+[
+	["raw-string", "r\"()\""],
+	["raw-string", "r\"(c:\\path\\to\\\"file\")\""],
+	["raw-string", "R'(single 'quoted' raw)'"],
+	["raw-string", "r\"[brackets]\""],
+	["raw-string", "R'{braces}'"],
+	["raw-string", "r\"|pipes|\""],
+	["raw-string", "r\"--(contains )\" and )-\" inside)--\""],
+	["raw-string", "R'---[multi\r\nline raw string]---'"],
+	"\r\nfoo.r", ["string", "\"(not a raw string)\""]
+]
+
+----------------------------------------------------
+
+Checks for R 4.0+ raw string literals.

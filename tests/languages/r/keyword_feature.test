@@ -7,19 +7,55 @@ NA_real_
 NA_complex_
 NA_character_
 as.function for.each x.in in.x NA.rm NULL.value α.if forêt αif
+\(x) x + 1
+\ (x, y) x + y
+\not_lambda
 
 ----------------------------------------------------
 
 [
-	["keyword", "if"], ["keyword", "else"], ["keyword", "repeat"],
-	["keyword", "while"], ["keyword", "function"],
-	["keyword", "for"], ["keyword", "in"], ["keyword", "next"],
-	["keyword", "break"], ["keyword", "NULL"], ["keyword", "NA"],
+	["keyword", "if"],
+	["keyword", "else"],
+	["keyword", "repeat"],
+
+	["keyword", "while"],
+	["keyword", "function"],
+
+	["keyword", "for"],
+	["keyword", "in"],
+	["keyword", "next"],
+
+	["keyword", "break"],
+	["keyword", "NULL"],
+	["keyword", "NA"],
+
 	["keyword", "NA_integer_"],
+
 	["keyword", "NA_real_"],
+
 	["keyword", "NA_complex_"],
+
 	["keyword", "NA_character_"],
-	"\r\nas.function for.each x.in in.x NA.rm NULL.value α.if forêt αif"
+
+	"\r\nas.function for.each x.in in.x NA.rm NULL.value α.if forêt αif\r\n",
+
+	["keyword", "\\"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+	" x ",
+	["operator", "+"],
+	["number", "1"],
+
+	["keyword", "\\"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ","],
+	" y",
+	["punctuation", ")"],
+	" x ",
+	["operator", "+"],
+	" y\r\n\\not_lambda"
 ]
 
 ----------------------------------------------------

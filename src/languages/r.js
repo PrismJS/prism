@@ -17,6 +17,17 @@ export default {
 				pattern: /#.*/,
 				greedy: true,
 			},
+			'raw-string': {
+				// R 4.0+ raw strings: r"(...)", R'---[...]---', r"{...}", r"|...|"
+				pattern: RegExp(
+					identBoundaryBefore +
+						/[rR](["'])(-*)(?:\([\s\S]*?\)|\[[\s\S]*?\]|\{[\s\S]*?\}|\|[\s\S]*?\|)\2\1/
+							.source,
+					'u'
+				),
+				greedy: true,
+				alias: 'string',
+			},
 			'string': {
 				pattern: /(['"])(?:\\[\s\S]|(?!\1)[^\\])*\1/,
 				greedy: true,
@@ -48,10 +59,19 @@ export default {
 				// Decimal literals (optional decimal exponent e/E)
 				word(/(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?[iL]?/),
 			],
-			'keyword': word(
-				/(?:NA(?:_(?:character|complex|integer|real)_)?|NULL|break|else|for|function|if|in|next|repeat|while)/
-			),
-			'operator': /->?>?|<(?:=|<?-)?|[>=!]=?|::?|&&?|\|\|?|[+*\/^$@~]/,
+			'keyword': [
+				word(
+					/(?:NA(?:_(?:character|complex|integer|real)_)?|NULL|break|else|for|function|if|in|next|repeat|while)/
+				),
+				// R 4.1+ shorthand lambda: \(x) x + 1
+				/\\(?=[\t ]*\()/,
+			],
+			'placeholder': {
+				// R 4.2+ native pipe placeholder: _
+				pattern: word('_'),
+				alias: 'keyword',
+			},
+			'operator': /->?>?|<(?:=|<?-)?|=[=>]?|[>!]=?|:=|:{1,3}|\|[>|]?|&&?|\*\*?|[+\/^$@~?]/,
 			'punctuation': /[(){}\[\],;]/,
 		};
 	},

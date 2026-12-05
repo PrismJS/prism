@@ -1,0 +1,50 @@
+x |> lm(y ~ x, data = _) |> _$coefficients
+x |> _[1]
+x |> _[[1]]
+x |> _@slot
+foo_bar _foo foo_ ._ __PHP0__
+
+----------------------------------------------------
+
+[
+	"x ",
+	["operator", "|>"],
+	" lm",
+	["punctuation", "("],
+	"y ",
+	["operator", "~"],
+	" x",
+	["punctuation", ","],
+	" data ",
+	["operator", "="],
+	["placeholder", "_"],
+	["punctuation", ")"],
+	["operator", "|>"],
+	["placeholder", "_"],
+	["operator", "$"],
+	"coefficients\r\nx ",
+	["operator", "|>"],
+	["placeholder", "_"],
+	["punctuation", "["],
+	["number", "1"],
+	["punctuation", "]"],
+
+	"\r\nx ",
+	["operator", "|>"],
+	["placeholder", "_"],
+	["punctuation", "["],
+	["punctuation", "["],
+	["number", "1"],
+	["punctuation", "]"],
+	["punctuation", "]"],
+
+	"\r\nx ",
+	["operator", "|>"],
+	["placeholder", "_"],
+	["operator", "@"],
+	"slot\r\nfoo_bar _foo foo_ ._ __PHP0__"
+]
+
+----------------------------------------------------
+
+Checks for R 4.2+ native pipe placeholder.
