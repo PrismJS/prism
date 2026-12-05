@@ -97,9 +97,7 @@ function c() returnType="string" {}
 	]],
 	" s ",
 	["operator", "="],
-	["string", [
-		["escape", "\"\""]
-	]],
+	["string", ["\"\""]],
 
 	["keyword", "catch"],
 	["punctuation", "("],

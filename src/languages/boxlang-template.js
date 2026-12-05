@@ -1,9 +1,8 @@
 import boxlang, {
-	getSqlWithInterpolation,
+	attributeTypeTokens,
 	hashOrInterpolation,
-	internalTypes,
 	interpolationToken,
-	returnFormats,
+	sqlBody,
 } from './boxlang.js';
 import markup from './markup.js';
 import sql from './sql.js';
@@ -40,21 +39,7 @@ const tagInside = {
 			'namespace': /^[^\s>/:]+:/,
 		},
 	},
-	// returntype="array", returnformat="json" and type="numeric"
-	'return-format': {
-		pattern: RegExp(
-			`(?<=\\breturn(?:format|type)\\s*=\\s*)(?:"(?:${returnFormats})"|'(?:${returnFormats})')`,
-			'i'
-		),
-		alias: 'builtin',
-	},
-	'builtin-type': {
-		pattern: RegExp(
-			`(?<=\\b(?:return)?type\\s*=\\s*)(?:"(?:${internalTypes})(?:\\[\\])?"|'(?:${internalTypes})(?:\\[\\])?')`,
-			'i'
-		),
-		alias: 'builtin',
-	},
+	...attributeTypeTokens,
 	'attr-value': {
 		pattern: RegExp(/(?<==\s*)/.source + '(?:' + attrValue + ')'),
 		inside: {
@@ -113,7 +98,7 @@ function comment (depth) {
  * @type {import('../types.d.ts').Grammar}
  */
 const templateTokens = {
-	// The names of these tokens must not clash with the ones of markup, because markup is merged into the grammar of `output`.
+	// These tokens are used in the body of `<bx:output>` and `<bx:query>` as well as at the top level of the template.
 	'bx-comment': {
 		pattern: comment(2),
 		greedy: true,
@@ -179,11 +164,6 @@ export default {
 	require: [boxlang, markup, sql],
 	inner: markup,
 	grammar ({ extend }) {
-		// `#` is only evaluated in some places (`<bx:output>`, `<bx:query>` and `bx:` tag attributes), so plain HTML is plain markup.
-		// The interpolations in the body of `<bx:output>` are cut out of the text before it is highlighted as markup (`$inner`), so
-		// they cannot break tags and attributes: `<a title="#encode( "x" )#">`.
-		const sqlWithInterpolation = getSqlWithInterpolation(extend);
-
 		return {
 			// The body of `<bx:output>` is evaluated: `#expr#` is interpolated. Everywhere else (CSS colors, anchors, ...)
 			// it is plain text.
@@ -194,7 +174,6 @@ export default {
 					...templateTokens,
 					'interpolation': interpolationToken,
 					'escape': /##/,
-					$inner: 'markup',
 				},
 			},
 
@@ -204,23 +183,16 @@ export default {
 				greedy: true,
 				inside: {
 					...templateTokens,
-					'sql-string-literal': {
-						alias: 'string',
-						pattern: /'(?:[^']|'')*'/,
-						greedy: true,
-						inside: {
-							'interpolation': interpolationToken,
-							'escape': /##/,
-						},
-					},
-					'interpolation': interpolationToken,
-					'escape': /##/,
-					$rest: sqlWithInterpolation,
+					...sqlBody(extend),
 				},
 			},
 
 			...templateTokens,
-			$inner: 'markup',
+
+			// Everything which is not BoxLang is markup: the text of the template and the text of `<bx:output>` blocks. The
+			// interpolations in an output block are cut out of the text before it is highlighted, so they cannot break tags
+			// and attributes: `<a title="#encode( "x" )#">`. The language is the `inner` language, so that embedded languages work.
+			$inner: { select: ':text, output' },
 		};
 	},
 };

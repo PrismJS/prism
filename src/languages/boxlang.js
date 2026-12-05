@@ -40,7 +40,8 @@ const typeInside = {
 };
 
 // An interpolation `#expr#` inside of a string. Quoted strings inside of the expression are skipped over.
-export const interpolation = /(?<!#)#(?:[^#"'\r\n]|"[^"\r\n]*"|'[^'\r\n]*')+#/.source;
+// The `#` starts an interpolation only after an even number of hashes: `###1#` is an escaped hash `##` and then `#1#`.
+const interpolation = /(?<=(?:^|[^#])(?:##)*)#(?:[^#"'\r\n]|"[^"\r\n]*"|'[^'\r\n]*')+#/.source;
 
 // Either an interpolation or an escaped hash (`##`). This is a single alternative so that `##` has exactly one way to be matched.
 export const hashOrInterpolation = /#(?:[^#"'\r\n]|"[^"\r\n]*"|'[^'\r\n]*')*#/.source;
@@ -78,7 +79,12 @@ function stringContent (quote) {
 	return {
 		// The interpolation comes first: in `#a##b#` the `##` closes one interpolation and opens the next one.
 		'interpolation': interpolationToken,
-		'escape': quote === '"' ? /""|##/ : /##|''/,
+		// The first and the last quote belong to the string: `""` is an empty string, not an escape.
+		// It is greedy, so that `^` and `$` are the start and the end of the whole string, not of the text between interpolations.
+		'escape': {
+			pattern: quote === '"' ? /(?<!^)""(?!$)|##/ : /##|(?<!^)''(?!$)/,
+			greedy: true,
+		},
 	};
 }
 
@@ -117,7 +123,7 @@ const regionStrings = stringTokens.map(token => ({ ...token, alias: 'string' }))
  *
  * @type {import('../types.d.ts').Grammar}
  */
-const attributeTypeTokens = {
+export const attributeTypeTokens = {
 	'return-format': {
 		pattern: RegExp(
 			`(?<=\\breturn(?:format|type)["']?\\s*[=:]\\s*)(?:'(?:${returnFormats})'|"(?:${returnFormats})")`,
@@ -137,22 +143,23 @@ const attributeTypeTokens = {
 };
 
 /**
- * The SQL grammar for the SQL of queries. In BoxLang `#expr#` is an interpolation, `#` does not start a comment.
+ * The grammar for the SQL of queries: `queryExecute( "SELECT ..." )` and `<bx:query>`. In BoxLang `#expr#` is an interpolation and
+ * `#` does not start a comment. Strings and quoted identifiers can contain interpolations as well.
  *
  * @param {(id: string, ref: any) => import('../types.d.ts').Grammar} extend
  * @returns {import('../types.d.ts').Grammar}
  */
-export function getSqlWithInterpolation (extend) {
+export function sqlBody (extend) {
 	/** @type {Record<string, any>} */
-	const sql = extend('sql', {
+	const sqlGrammar = extend('sql', {
 		comment: {
 			pattern: /(?<!\\)(?:\/\*[\s\S]*?\*\/|(?:--|\/\/).*)/,
 		},
 	});
 	// The greedy SQL tokens would swallow interpolations inside of them: `#col#`
 	for (const name of ['identifier', 'string']) {
-		const token = sql[name];
-		sql[name] = {
+		const token = sqlGrammar[name];
+		sqlGrammar[name] = {
 			...token,
 			inside: {
 				'interpolation': interpolationToken,
@@ -160,7 +167,21 @@ export function getSqlWithInterpolation (extend) {
 			},
 		};
 	}
-	return sql;
+
+	return {
+		'sql-string-literal': {
+			alias: 'string',
+			pattern: /'(?:[^']|'')*'/,
+			greedy: true,
+			inside: {
+				'interpolation': interpolationToken,
+				'escape': /##/,
+			},
+		},
+		'interpolation': interpolationToken,
+		'escape': /##/,
+		$rest: sqlGrammar,
+	};
 }
 
 /** @type {import('../types.d.ts').LanguageProto<'boxlang'>} */
@@ -169,26 +190,10 @@ export default {
 	alias: ['bx', 'bxs'],
 	require: sql,
 	grammar ({ extend }) {
-		const sqlWithInterpolation = getSqlWithInterpolation(extend);
+		// The SQL of `queryExecute( "SELECT ..." )`
+		const sql = sqlBody(extend);
 
-		// The SQL of `queryExecute( "SELECT ..." )`: SQL strings can contain interpolations as well
-		/** @type {import('../types.d.ts').Grammar} */
-		const sqlBody = {
-			'sql-string-literal': {
-				alias: 'string',
-				pattern: /'(?:[^']|'')*'/,
-				greedy: true,
-				inside: {
-					'interpolation': interpolationToken,
-				},
-			},
-			'interpolation': interpolationToken,
-			'escape': /##/,
-			$rest: sqlWithInterpolation,
-		};
-
-		/** @type {import('../types.d.ts').Grammar} */
-		const grammar = {
+		return {
 			'doc-comment': {
 				pattern: /\/\*\*(?!\/)[\s\S]*?\*\//,
 				greedy: true,
@@ -228,7 +233,7 @@ export default {
 				inside: {
 					'language-sql': {
 						pattern: /(?<=^["'])[\s\S]+(?=["']$)/,
-						inside: sqlBody,
+						inside: sql,
 					},
 					'string': /^["']|["']$/,
 				},
@@ -236,12 +241,6 @@ export default {
 
 			...attributeTypeTokens,
 			'string': stringTokens,
-
-			// `set{ 1, 2, 3 }` is a set literal. `set` is only a keyword here.
-			'set-literal': {
-				pattern: /\bset(?=\s*\{)/i,
-				alias: 'keyword',
-			},
 
 			// @singleton, @foo-bar.baz, @foo( "bar", 1 ). Very similar to annotations in Java.
 			// An `@` after an identifier is a module qualifier like `foo.Bar@module` and is not matched.
@@ -416,6 +415,12 @@ export default {
 				},
 			],
 
+			// `set{ 1, 2, 3 }` is a set literal. `set` is only a keyword here.
+			'set-literal': {
+				pattern: /\bset(?=\s*\{)/i,
+				alias: 'keyword',
+			},
+
 			// Remaining `java:` and `bx:` prefixes as in `import java:java.util.List` or `bx:http url=...`
 			'namespace': /\b(?:bx|java)(?=:[a-z_$])/i,
 
@@ -479,8 +484,5 @@ export default {
 
 			'punctuation': /\.{3}|[{}[\]();,.:@#]/,
 		};
-
-		// Internal types are highlighted inside of the types of parameters, variables, return types, catches and casts
-		return grammar;
 	},
 };

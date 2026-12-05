@@ -1,0 +1,89 @@
+<bx:output>
+	<style>a { color: ##333 }</style>
+	<script>var x = "#name#"</script>
+	<p>#x#</p>
+</bx:output>
+
+----------------------------------------------------
+
+[
+	["output", [
+		["bx-tag", [
+			["tag", [
+				["punctuation", "<"],
+				["namespace", "bx:"],
+				"output"
+			]],
+			["punctuation", ">"]
+		]],
+
+		["tag", [
+			["punctuation", "<"],
+			["tag", ["style"]],
+			["punctuation", ">"]
+		]],
+		["style", [
+			["language-css", [
+				"a { color: ",
+				["escape", "##"],
+				"333 }"
+			]]
+		]],
+		["tag", [
+			["punctuation", "</"],
+			["tag", ["style"]],
+			["punctuation", ">"]
+		]],
+
+		["tag", [
+			["punctuation", "<"],
+			["tag", ["script"]],
+			["punctuation", ">"]
+		]],
+		["script", [
+			["language-javascript", [
+				"var x = \"",
+				["interpolation", [
+					["interpolation-punctuation", "#"],
+					["expression", ["name"]],
+					["interpolation-punctuation", "#"]
+				]],
+				"\""
+			]]
+		]],
+		["tag", [
+			["punctuation", "</"],
+			["tag", ["script"]],
+			["punctuation", ">"]
+		]],
+
+		["tag", [
+			["punctuation", "<"],
+			["tag", ["p"]],
+			["punctuation", ">"]
+		]],
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["x"]],
+			["interpolation-punctuation", "#"]
+		]],
+		["tag", [
+			["punctuation", "</"],
+			["tag", ["p"]],
+			["punctuation", ">"]
+		]],
+
+		["bx-tag", [
+			["tag", [
+				["punctuation", "</"],
+				["namespace", "bx:"],
+				"output"
+			]],
+			["punctuation", ">"]
+		]]
+	]]
+]
+
+----------------------------------------------------
+
+CSS and JavaScript inside of `<bx:output>` are highlighted as such, and the interpolations inside of them are kept.
