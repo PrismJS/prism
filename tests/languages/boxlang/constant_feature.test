@@ -1,0 +1,15 @@
+null
+NULL
+x.null
+
+----------------------------------------------------
+
+[
+	["constant", "null"],
+	["constant", "NULL"],
+	"\r\nx", ["punctuation", "."], "null"
+]
+
+----------------------------------------------------
+
+Checks for null. Members called null are not highlighted.

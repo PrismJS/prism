@@ -1,0 +1,75 @@
+queryExecute( "SELECT `#col#` FROM #table# WHERE a = '#v#' AND b = ##1" )
+queryExecute( 'SELECT "#x#" FROM t' )
+
+----------------------------------------------------
+
+[
+	["function", "queryExecute"],
+	["punctuation", "("],
+	["sql-string", [
+		["string", "\""],
+		["language-sql", [
+			["keyword", "SELECT"],
+			["identifier", [
+				["punctuation", "`"],
+				["interpolation", [
+					["interpolation-punctuation", "#"],
+					["expression", ["col"]],
+					["interpolation-punctuation", "#"]
+				]],
+				["punctuation", "`"]
+			]],
+			["keyword", "FROM"],
+			["interpolation", [
+				["interpolation-punctuation", "#"],
+				["expression", ["table"]],
+				["interpolation-punctuation", "#"]
+			]],
+			["keyword", "WHERE"],
+			" a ",
+			["operator", "="],
+			["sql-string-literal", [
+				"'",
+				["interpolation", [
+					["interpolation-punctuation", "#"],
+					["expression", ["v"]],
+					["interpolation-punctuation", "#"]
+				]],
+				"'"
+			]],
+			["operator", "AND"],
+			" b ",
+			["operator", "="],
+			["escape", "##"],
+			["number", "1"]
+		]],
+		["string", "\""]
+	]],
+	["punctuation", ")"],
+
+	["function", "queryExecute"],
+	["punctuation", "("],
+	["sql-string", [
+		["string", "'"],
+		["language-sql", [
+			["keyword", "SELECT"],
+			["string", [
+				"\"",
+				["interpolation", [
+					["interpolation-punctuation", "#"],
+					["expression", ["x"]],
+					["interpolation-punctuation", "#"]
+				]],
+				"\""
+			]],
+			["keyword", "FROM"],
+			" t"
+		]],
+		["string", "'"]
+	]],
+	["punctuation", ")"]
+]
+
+----------------------------------------------------
+
+Interpolations and escapes inside of the SQL of `queryExecute()`, including inside of quoted identifiers.

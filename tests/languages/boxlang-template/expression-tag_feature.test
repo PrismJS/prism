@@ -1,0 +1,87 @@
+<bx:set x = 1 />
+<bx:set x = ( a, b ) -> a + b>
+<bx:if x gt 1 && y eq "a>b">
+<bx:elseif x lt 1>
+<bx:return x />
+
+----------------------------------------------------
+
+[
+	["expression-tag", [
+		["tag", [
+			["punctuation", "<"],
+			["namespace", "bx:"],
+			"set"
+		]],
+		["language-boxlang", [
+			" x ",
+			["operator", "="],
+			["number", "1"]
+		]],
+		["punctuation", "/>"]
+	]],
+	["expression-tag", [
+		["tag", [
+			["punctuation", "<"],
+			["namespace", "bx:"],
+			"set"
+		]],
+		["language-boxlang", [
+			" x ",
+			["operator", "="],
+			["punctuation", "("],
+			" a",
+			["punctuation", ","],
+			" b ",
+			["punctuation", ")"],
+			["operator", "->"],
+			" a ",
+			["operator", "+"],
+			" b"
+		]],
+		["punctuation", ">"]
+	]],
+	["expression-tag", [
+		["tag", [
+			["punctuation", "<"],
+			["namespace", "bx:"],
+			"if"
+		]],
+		["language-boxlang", [
+			" x ",
+			["operator", "gt"],
+			["number", "1"],
+			["operator", "&&"],
+			" y ",
+			["operator", "eq"],
+			["string", ["\"a>b\""]]
+		]],
+		["punctuation", ">"]
+	]],
+	["expression-tag", [
+		["tag", [
+			["punctuation", "<"],
+			["namespace", "bx:"],
+			"elseif"
+		]],
+		["language-boxlang", [
+			" x ",
+			["operator", "lt"],
+			["number", "1"]
+		]],
+		["punctuation", ">"]
+	]],
+	["expression-tag", [
+		["tag", [
+			["punctuation", "<"],
+			["namespace", "bx:"],
+			"return"
+		]],
+		["language-boxlang", [" x "]],
+		["punctuation", "/>"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for components which hold an expression.

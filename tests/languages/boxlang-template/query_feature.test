@@ -1,0 +1,116 @@
+<bx:query name="q" datasource="#ds#">
+	SELECT id, name -- the name
+	FROM users
+	WHERE id = <bx:queryparam value="#id#" cfsqltype="integer" /> AND name LIKE '%#term#%'
+	ORDER BY #sortCol# #sortDir#
+</bx:query>
+
+----------------------------------------------------
+
+[
+	["query", [
+		["bx-tag", [
+			["tag", [
+				["punctuation", "<"],
+				["namespace", "bx:"],
+				"query"
+			]],
+			["attr-name", "name"],
+			["punctuation", "="],
+			["attr-value", [
+				["punctuation", "\""],
+				"q",
+				["punctuation", "\""]
+			]],
+			["attr-name", "datasource"],
+			["punctuation", "="],
+			["attr-value", [
+				["punctuation", "\""],
+				["interpolation", [
+					["interpolation-punctuation", "#"],
+					["expression", ["ds"]],
+					["interpolation-punctuation", "#"]
+				]],
+				["punctuation", "\""]
+			]],
+			["punctuation", ">"]
+		]],
+
+		["keyword", "SELECT"],
+		" id",
+		["punctuation", ","],
+		" name ",
+		["comment", "-- the name"],
+
+		["keyword", "FROM"],
+		" users\r\n\t",
+
+		["keyword", "WHERE"],
+		" id ",
+		["operator", "="],
+		["bx-tag", [
+			["tag", [
+				["punctuation", "<"],
+				["namespace", "bx:"],
+				"queryparam"
+			]],
+			["attr-name", "value"],
+			["punctuation", "="],
+			["attr-value", [
+				["punctuation", "\""],
+				["interpolation", [
+					["interpolation-punctuation", "#"],
+					["expression", ["id"]],
+					["interpolation-punctuation", "#"]
+				]],
+				["punctuation", "\""]
+			]],
+			["attr-name", "cfsqltype"],
+			["punctuation", "="],
+			["attr-value", [
+				["punctuation", "\""],
+				"integer",
+				["punctuation", "\""]
+			]],
+			["punctuation", "/>"]
+		]],
+		["operator", "AND"],
+		" name ",
+		["operator", "LIKE"],
+		["sql-string-literal", [
+			"'%",
+			["interpolation", [
+				["interpolation-punctuation", "#"],
+				["expression", ["term"]],
+				["interpolation-punctuation", "#"]
+			]],
+			"%'"
+		]],
+
+		["keyword", "ORDER"],
+		["keyword", "BY"],
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["sortCol"]],
+			["interpolation-punctuation", "#"]
+		]],
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["sortDir"]],
+			["interpolation-punctuation", "#"]
+		]],
+
+		["bx-tag", [
+			["tag", [
+				["punctuation", "</"],
+				["namespace", "bx:"],
+				"query"
+			]],
+			["punctuation", ">"]
+		]]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for SQL inside of `<bx:query>`. `#` is an interpolation, not a SQL comment.

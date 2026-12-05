@@ -1,0 +1,105 @@
+<bx:set x = url.id & session.user />
+<bx:output>#form.name# #cgi.remote_addr# #cookie.pref#</bx:output>
+<bx:script>application.x = server.os.name</bx:script>
+
+----------------------------------------------------
+
+[
+	["expression-tag", [
+		["tag", [
+			["punctuation", "<"],
+			["namespace", "bx:"],
+			"set"
+		]],
+		["language-boxlang", [
+			" x ",
+			["operator", "="],
+			["scope", "url"],
+			["punctuation", "."],
+			"id ",
+			["operator", "&"],
+			["scope", "session"],
+			["punctuation", "."],
+			"user "
+		]],
+		["punctuation", "/>"]
+	]],
+	["output", [
+		["bx-tag", [
+			["tag", [
+				["punctuation", "<"],
+				["namespace", "bx:"],
+				"output"
+			]],
+			["punctuation", ">"]
+		]],
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", [
+				["scope", "form"],
+				["punctuation", "."],
+				"name"
+			]],
+			["interpolation-punctuation", "#"]
+		]],
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", [
+				["scope", "cgi"],
+				["punctuation", "."],
+				"remote_addr"
+			]],
+			["interpolation-punctuation", "#"]
+		]],
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", [
+				["scope", "cookie"],
+				["punctuation", "."],
+				"pref"
+			]],
+			["interpolation-punctuation", "#"]
+		]],
+		["bx-tag", [
+			["tag", [
+				["punctuation", "</"],
+				["namespace", "bx:"],
+				"output"
+			]],
+			["punctuation", ">"]
+		]]
+	]],
+	["script-island", [
+		["tag", [
+			["tag", [
+				["punctuation", "<"],
+				["namespace", "bx:"],
+				"script"
+			]],
+			["punctuation", ">"]
+		]],
+		["language-boxlang", [
+			["scope", "application"],
+			["punctuation", "."],
+			"x ",
+			["operator", "="],
+			["scope", "server"],
+			["punctuation", "."],
+			"os",
+			["punctuation", "."],
+			"name"
+		]],
+		["tag", [
+			["tag", [
+				["punctuation", "</"],
+				["namespace", "bx:"],
+				"script"
+			]],
+			["punctuation", ">"]
+		]]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for scopes in templates.

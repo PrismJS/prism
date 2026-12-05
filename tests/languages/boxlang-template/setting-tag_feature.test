@@ -1,0 +1,51 @@
+<bx:setting enableOutputOnly="true"/>
+<bx:set a = 1 />
+<bx:settings x = 1 />
+
+----------------------------------------------------
+
+[
+	["bx-tag", [
+		["tag", [
+			["punctuation", "<"],
+			["namespace", "bx:"],
+			"setting"
+		]],
+		["attr-name", "enableOutputOnly"],
+		["punctuation", "="],
+		["attr-value", [
+			["punctuation", "\""],
+			"true",
+			["punctuation", "\""]
+		]],
+		["punctuation", "/>"]
+	]],
+	["expression-tag", [
+		["tag", [
+			["punctuation", "<"],
+			["namespace", "bx:"],
+			"set"
+		]],
+		["language-boxlang", [
+			" a ",
+			["operator", "="],
+			["number", "1"]
+		]],
+		["punctuation", "/>"]
+	]],
+	["bx-tag", [
+		["tag", [
+			["punctuation", "<"],
+			["namespace", "bx:"],
+			"settings"
+		]],
+		["attr-name", "x"],
+		["punctuation", "="],
+		["attr-value", ["1"]],
+		["punctuation", "/>"]
+	]]
+]
+
+----------------------------------------------------
+
+The name of an expression component ends at the first character that cannot be part of a name: `bx:setting` is not `bx:set`.

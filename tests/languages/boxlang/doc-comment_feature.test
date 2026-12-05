@@ -1,0 +1,20 @@
+/**
+ * Says hello
+ * @param name The name
+ */
+/**/
+
+----------------------------------------------------
+
+[
+	["doc-comment", [
+		["punctuation", "/**"], ["punctuation", "\r\n *"], " Says hello\r",
+		["punctuation", "\n *"], ["keyword", "@param"], " name The name\r\n ",
+		["punctuation", "*/"]
+	]],
+	["comment", "/**/"]
+]
+
+----------------------------------------------------
+
+Checks for doc comments. The empty comment `/**/` is a normal comment.
