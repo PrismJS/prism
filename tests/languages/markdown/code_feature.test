@@ -116,7 +116,11 @@ var a = 0;
 
 	["hr", "***"],
 
-	"\r\nbar`\r\n\r\n`foo\r\n___\r\nbar`\r\n\r\n`foo\r\n",
+	"\r\nbar`\r\n\r\n`foo\r\n",
+
+	["hr", "___"],
+
+	"\r\nbar`\r\n\r\n`foo\r\n",
 
 	["title", [
 		"bar\r\n",

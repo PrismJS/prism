@@ -1,0 +1,122 @@
+foo.Bar(1, true)
+foo.Bar[string](1, true)
+func Map[T any](s []T) {}
+func (l *List[T]) Each[F ~func(T)](f F) {}
+x := Index[map[string][]int, Pair[K, V]](m)
+func Open[
+	_ any,
+](x T) {}
+func _() {}
+
+----------------------------------------------------
+
+[
+	"foo",
+	["punctuation", "."],
+	["function", "Bar"],
+	["punctuation", "("],
+	["number", "1"],
+	["punctuation", ","],
+	["boolean", "true"],
+	["punctuation", ")"],
+
+	"\r\nfoo",
+	["punctuation", "."],
+	["function", "Bar"],
+	["punctuation", "["],
+	["builtin", "string"],
+	["punctuation", "]"],
+	["punctuation", "("],
+	["number", "1"],
+	["punctuation", ","],
+	["boolean", "true"],
+	["punctuation", ")"],
+
+	["keyword", "func"],
+	["function", "Map"],
+	["punctuation", "["],
+	"T ",
+	["builtin", "any"],
+	["punctuation", "]"],
+	["punctuation", "("],
+	"s ",
+	["punctuation", "["],
+	["punctuation", "]"],
+	"T",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "func"],
+	["punctuation", "("],
+	"l ",
+	["operator", "*"],
+	"List",
+	["punctuation", "["],
+	"T",
+	["punctuation", "]"],
+	["punctuation", ")"],
+	["function", "Each"],
+	["punctuation", "["],
+	"F ~",
+	["keyword", "func"],
+	["punctuation", "("],
+	"T",
+	["punctuation", ")"],
+	["punctuation", "]"],
+	["punctuation", "("],
+	"f F",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	"\r\nx ",
+	["operator", ":="],
+	["function", "Index"],
+	["punctuation", "["],
+	["keyword", "map"],
+	["punctuation", "["],
+	["builtin", "string"],
+	["punctuation", "]"],
+	["punctuation", "["],
+	["punctuation", "]"],
+	["builtin", "int"],
+	["punctuation", ","],
+	" Pair",
+	["punctuation", "["],
+	"K",
+	["punctuation", ","],
+	" V",
+	["punctuation", "]"],
+	["punctuation", "]"],
+	["punctuation", "("],
+	"m",
+	["punctuation", ")"],
+
+	["keyword", "func"],
+	["function", "Open"],
+	["punctuation", "["],
+
+	["boolean", "_"],
+	["builtin", "any"],
+	["punctuation", ","],
+
+	["punctuation", "]"],
+	["punctuation", "("],
+	"x T",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "func"],
+	["boolean", "_"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks that generic functions and methods are highlighted at their declaration and at a call with type arguments,
+and that a keyword or `_` before `(` keeps its token.

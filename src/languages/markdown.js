@@ -160,7 +160,11 @@ export default {
 
 					// title 2
 					// -------
-					pattern: /\S.*(?:\n|\r\n?)(?:==+|--+)(?=[ \t]*$)/m,
+
+					// `***` above `---` is two thematic breaks, not a title.
+					// `(?=\S)` runs before the lookbehind, so a long run of spaces is not scanned back from every position.
+					pattern:
+						/(?=\S)(?<=^\s*)(?!([*_-])(?:[\t ]*\1){2,}[\t ]*$)\S.*(?:\n|\r\n?)(?:==+|--+)(?=[ \t]*$)/m,
 					alias: 'important',
 					inside: {
 						punctuation: /==+$|--+$/,
@@ -181,9 +185,9 @@ export default {
 				// ***
 				// ---
 				// * * *
+				// ___
 				// -----------
-				pattern: /(^\s*)([*-])(?:[\t ]*\2){2,}(?=\s*$)/m,
-				lookbehind: true,
+				pattern: /(?<=^\s*)([*_-])(?:[\t ]*\1){2,}(?=\s*$)/m,
 				alias: 'punctuation',
 			},
 			'list': {
@@ -200,8 +204,9 @@ export default {
 				// [id]: http://example.com 'Optional title'
 				// [id]: http://example.com (Optional title)
 				// [id]: <http://example.com> "Optional title"
+				// [^id]: text is a footnote definition, not a URL reference
 				pattern:
-					/!?\[[^\]]+\]:[\t ]+(?:\S+|<(?:\\.|[^>\\])+>)(?:[\t ]+(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\)))?/,
+					/!?\[(?!\^)[^\]]+\]:[\t ]+(?:\S+|<(?:\\.|[^>\\])+>)(?:[\t ]+(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\)))?/,
 				inside: {
 					'variable': {
 						pattern: /^(!?\[)[^\]]+/,
@@ -312,10 +317,21 @@ export default {
 					},
 				},
 			},
+			'autolink': {
+				// <https://example.com>
+				// <user@example.com>
+				pattern:
+					/(?<=(?<!\\)(?:\\\\)*)<(?:[a-z][a-z\d+.-]{1,31}:[^\s<>]*|[\w.!#$%&'*+/=?^`{|}~-]+@[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?)*)>/i,
+				greedy: true,
+				inside: {
+					'punctuation': /^<|>$/,
+				},
+				alias: 'url',
+			},
 		};
 
 		['url', 'bold', 'italic', 'strike'].forEach(token => {
-			['url', 'bold', 'italic', 'strike', 'code-snippet'].forEach(inside => {
+			['url', 'bold', 'italic', 'strike', 'code-snippet', 'autolink'].forEach(inside => {
 				if (token === inside) {
 					return;
 				}

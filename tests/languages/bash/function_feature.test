@@ -142,6 +142,7 @@ nl
 nohup
 notify-send
 npm
+npx
 nslookup
 op
 open
@@ -301,7 +302,7 @@ zypper
 	["function", "mtr"], ["function", "mutt"], ["function", "mv"], ["function", 
 	"nano"], ["function", "nc"], ["function", "netstat"], ["function", "nice"], 
 	["function", "nl"], ["function", "nohup"], ["function", "notify-send"], 
-	["function", "npm"], ["function", "nslookup"], ["function", "op"], 
+	["function", "npm"], ["function", "npx"], ["function", "nslookup"], ["function", "op"], 
 	["function", "open"], ["function", "parted"], ["function", "passwd"], 
 	["function", "paste"], ["function", "pathchk"], ["function", "ping"], 
 	["function", "pkill"], ["function", "pnpm"], ["function", "popd"], ["function", "pr"], 

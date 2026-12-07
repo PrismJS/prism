@@ -1,0 +1,57 @@
+<https://example.com>**bold**
+<https://example.com>
+<foo@bar.example.com>
+<https://example.com/_a_>
+**<https://example.com/_a_>**
+`<https://example.com>`
+\<https://example.com>
+<https://example.com/a b>
+
+----------------------------------------------------
+
+[
+	["autolink", [
+		["punctuation", "<"],
+		"https://example.com",
+		["punctuation", ">"]
+	]],
+	["bold", [
+		["punctuation", "**"],
+		["content", ["bold"]],
+		["punctuation", "**"]
+	]],
+
+	["autolink", [
+		["punctuation", "<"],
+		"https://example.com",
+		["punctuation", ">"]
+	]],
+
+	["autolink", [
+		["punctuation", "<"],
+		"foo@bar.example.com",
+		["punctuation", ">"]
+	]],
+
+	["autolink", [
+		["punctuation", "<"],
+		"https://example.com/_a_",
+		["punctuation", ">"]
+	]],
+
+	["bold", [
+		["punctuation", "**"],
+		["content", [
+			["autolink", [
+				["punctuation", "<"],
+				"https://example.com/_a_",
+				["punctuation", ">"]
+			]]
+		]],
+		["punctuation", "**"]
+	]],
+
+	["code-snippet", "`<https://example.com>`"],
+
+	"\r\n\\<https://example.com>\r\n<https://example.com/a b>"
+]

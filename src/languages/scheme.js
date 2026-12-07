@@ -34,7 +34,7 @@ export default {
 			greedy: true,
 		},
 		'symbol': {
-			pattern: /'[^()\[\]#'\s]+/,
+			pattern: /'(?:\|(?:[^\\|]|\\.)*\||[^()\[\]#'\s]+)/,
 			greedy: true,
 		},
 		'char': {
@@ -44,17 +44,18 @@ export default {
 		'lambda-parameter': [
 			// https://www.cs.cmu.edu/Groups/AI/html/r4rs/r4rs_6.html#SEC30
 			{
-				pattern: /((?:^|[^'`#])[(\[]lambda\s+)(?:[^|()\[\]'\s]+|\|(?:[^\\|]|\\.)*\|)/,
+				pattern:
+					/((?:^|[^'#])[(\[]lambda\s+)(?!#?,@?[(\[])(?:[^|()\[\]'\s]+|\|(?:[^\\|]|\\.)*\|)/,
 				lookbehind: true,
 			},
 			{
-				pattern: /((?:^|[^'`#])[(\[]lambda\s+[(\[])[^()\[\]']+/,
+				pattern: /((?:^|[^'#])[(\[]lambda\s+[(\[])[^()\[\]']+/,
 				lookbehind: true,
 			},
 		],
 		'keyword': {
 			pattern:
-				/((?:^|[^'`#])[(\[])(?:begin|case(?:-lambda)?|cond(?:-expand)?|define(?:-library|-macro|-record-type|-syntax|-values)?|defmacro|delay(?:-force)?|do|else|except|export|guard|if|import|include(?:-ci|-library-declarations)?|lambda|let(?:rec)?(?:-syntax|-values|\*)?|let\*-values|only|parameterize|prefix|(?:quasi-?)?quote|rename|set!|syntax-(?:case|rules)|unless|unquote(?:-splicing)?|when)(?=[()\[\]\s]|$)/,
+				/((?:^|[^'#])[(\[])(?:begin|case(?:-lambda)?|cond(?:-expand)?|define(?:-library|-macro|-record-type|-syntax|-values)?|defmacro|delay(?:-force)?|do|else|except|export|guard|if|import|include(?:-ci|-library-declarations)?|lambda|let(?:rec)?(?:-syntax|-values|\*)?|let\*-values|only|parameterize|prefix|(?:quasi-?)?quote|rename|set!|syntax-(?:case|rules)|unless|unquote(?:-splicing)?|when)(?=[()\[\]\s]|$)/,
 			lookbehind: true,
 		},
 		'builtin': {

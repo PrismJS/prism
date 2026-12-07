@@ -45,14 +45,15 @@ export default {
 			// contextual keywords
 			// ("var" and "dynamic" are missing because they are used like types)
 			contextual:
-				'add alias and ascending async await by descending from(?=\\s*(?:\\w|$)) get global group into init(?=\\s*;) join let nameof not notnull on or orderby partial remove select set unmanaged value when where with(?=\\s*{)',
+				'add alias and ascending async await by descending file(?=\\s+(?:abstract|class|delegate|enum|interface|partial|readonly|record|ref|sealed|static|struct|unsafe)\\b) from(?=\\s*(?:\\w|$)) get global group into init(?=\\s*;) join let nameof not notnull on or orderby partial remove select set unmanaged value when where with(?=\\s*{)',
 			// all other keywords
 			other: 'abstract as base break case catch checked const continue default delegate do else event explicit extern finally fixed for foreach goto if implicit in internal is lock namespace new null operator out override params private protected public readonly ref return sealed sizeof stackalloc static switch this throw try typeof unchecked unsafe using virtual volatile while yield',
 		};
 
 		// keywords
 		function keywordsToPattern (words) {
-			return '\\b(?:' + words.trim().replace(/ /g, '|') + ')\\b';
+			// `@` turns a keyword into an identifier: `@default`
+			return '(?<!@)\\b(?:' + words.trim().replace(/ /g, '|') + ')\\b';
 		}
 		const typeDeclarationKeywords = keywordsToPattern(keywordKinds.typeDeclaration);
 		const keywords = RegExp(
@@ -109,7 +110,7 @@ export default {
 		// https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/lexical-structure#string-literals
 		const character = /'(?:[^\r\n'\\]|\\.|\\[Uux][\da-fA-F]{1,8})'/.source; // simplified pattern
 		const regularString = /"(?:\\.|[^\\"\r\n])*"/.source;
-		const verbatimString = /@"(?:""|\\[\s\S]|[^\\"])*"(?!")/.source;
+		const verbatimString = /@"(?:""|[^"])*"(?!")/.source;
 
 		// attributes
 		const regularStringOrCharacter = regularString + '|' + character;
@@ -181,8 +182,12 @@ export default {
 		return {
 			'string': [
 				{
-					pattern: re(/(^|[^$\\])<<0>>/.source, [verbatimString]),
-					lookbehind: true,
+					// Raw string: """…""" or $"""…""" ends with as many quotes as it starts with
+					pattern: /(?<!["@$\\])\$*("{3,})(?!")[\s\S]*?\1(?!")/,
+					greedy: true,
+				},
+				{
+					pattern: re(/(?<![$\\])<<0>>/.source, [verbatimString]),
 					greedy: true,
 				},
 				{
@@ -392,12 +397,12 @@ export default {
 					'attribute': {
 						// Attributes
 						// [Foo], [Foo(1), Bar(2, Prop = "foo")], [return: Foo(1), Bar(2)], [assembly: Foo(Bar)]
+						// A line with only a `// comment` or `#if` can come right before the attribute
 						pattern: re(
-							/((?:^|[^\s\w>)?])\s*\[\s*)(?:<<0>>\s*:\s*)?<<1>>(?:\s*,\s*<<1>>)*(?=\s*\])/
+							/(?<=(?:^|[^\s\w>)?]|(?:^|[\r\n])[\t ]*(?:\/\/|#).*[\r\n])\s*\[\s*)(?:<<0>>\s*:\s*)?<<1>>(?:\s*,\s*<<1>>)*(?=\s*\](?!\s*=))/
 								.source,
 							[attrTarget, attr]
 						),
-						lookbehind: true,
 						greedy: true,
 						inside: {
 							'target': {
@@ -421,19 +426,16 @@ export default {
 				'string': {
 					'interpolation-string': [
 						{
-							pattern: re(
-								/(^|[^\\])(?:\$@|@\$)"(?:""|\\[\s\S]|\{\{|<<0>>|[^\\{"])*"/.source,
-								[mInterpolation]
-							),
-							lookbehind: true,
+							pattern: re(/(?<!\\)(?:\$@|@\$)"(?:""|\{\{|<<0>>|[^{"])*"/.source, [
+								mInterpolation,
+							]),
 							greedy: true,
 							inside: createInterpolationInside(mInterpolation, mInterpolationRound),
 						},
 						{
-							pattern: re(/(^|[^@\\])\$"(?:\\.|\{\{|<<0>>|[^\\"{])*"/.source, [
+							pattern: re(/(?<![@\\])\$"(?!"")(?:\\.|\{\{|<<0>>|[^\\"{])*"/.source, [
 								sInterpolation,
 							]),
-							lookbehind: true,
 							greedy: true,
 							inside: createInterpolationInside(sInterpolation, sInterpolationRound),
 						},
