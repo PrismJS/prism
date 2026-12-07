@@ -1,0 +1,13 @@
+true false True
+
+----------------------------------------------------
+
+[
+	["boolean", "true"],
+	["boolean", "false"],
+	" True"
+]
+
+----------------------------------------------------
+
+Boolean literals. `True` is a proposition, not a boolean.

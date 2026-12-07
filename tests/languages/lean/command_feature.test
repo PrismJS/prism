@@ -1,0 +1,56 @@
+#check Nat
+#eval 1 + 1
+#eval! x
+#guard_msgs in
+#check_failure f
+#[1, 2] #v[1, 2]
+0#8 0#w 0#(w + 1)
+
+----------------------------------------------------
+
+[
+	["keyword", "#check"],
+	" Nat\r\n",
+
+	["keyword", "#eval"],
+	["number", "1"],
+	["operator", "+"],
+	["number", "1"],
+
+	["keyword", "#eval!"],
+	" x\r\n",
+
+	["keyword", "#guard_msgs"],
+	["keyword", "in"],
+
+	["keyword", "#check_failure"],
+	" f\r\n#",
+	["punctuation", "["],
+	["number", "1"],
+	["punctuation", ","],
+	["number", "2"],
+	["punctuation", "]"],
+	" #v",
+	["punctuation", "["],
+	["number", "1"],
+	["punctuation", ","],
+	["number", "2"],
+	["punctuation", "]"],
+
+	["number", "0"],
+	"#",
+	["number", "8"],
+	["number", "0"],
+	"#w ",
+	["number", "0"],
+	"#",
+	["punctuation", "("],
+	"w ",
+	["operator", "+"],
+	["number", "1"],
+	["punctuation", ")"]
+]
+
+----------------------------------------------------
+
+Commands that start with `#`. Array and vector literals and the width in a bitvector literal such as `0#8` are not commands.

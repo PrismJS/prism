@@ -1,0 +1,217 @@
+Prop Sort Type
+abbrev assert! attribute axiom break by calc catch class coinductive continue
+declare_syntax_cat decreasing_by def deriving do elab elab_rules else end example exists
+export extends finally for forall from fun have hiding if import in include inductive infix
+infixl infixr initialize instance lemma let local macro macro_rules match meta mut mutual
+namespace nofun nomatch noncomputable nonrec notation omit opaque open panic! partial postfix
+prefix prelude private protected public renaming repeat return scoped section set_option
+show structure suffices syntax termination_by then theorem try universe unless unreachable!
+unsafe until variable where while with
+λ ∀ ∃
+Command.instance x.end have' try?
+module
+{ module := m }
+let rec go := 0
+haveI letI alias partial_fixpoint inductive_fixpoint coinductive_fixpoint
+module -- the header may carry a comment
+def rec := 0
+simp only [h] at h'
+simpa using h
+induction n generalizing m
+∃! x, p x
+Σ n, Fin n
+Σ' n, Fin n
+dbg_trace "x"; debug_assert! true
+simpa using! h
+by? simp
+termination_by? n
+
+----------------------------------------------------
+
+[
+	["keyword", "Prop"],
+	["keyword", "Sort"],
+	["keyword", "Type"],
+
+	["keyword", "abbrev"],
+	["keyword", "assert!"],
+	["keyword", "attribute"],
+	["keyword", "axiom"],
+	["keyword", "break"],
+	["keyword", "by"],
+	["keyword", "calc"],
+	["keyword", "catch"],
+	["keyword", "class"],
+	["keyword", "coinductive"],
+	["keyword", "continue"],
+
+	["keyword", "declare_syntax_cat"],
+	["keyword", "decreasing_by"],
+	["keyword", "def"],
+	["keyword", "deriving"],
+	["keyword", "do"],
+	["keyword", "elab"],
+	["keyword", "elab_rules"],
+	["keyword", "else"],
+	["keyword", "end"],
+	["keyword", "example"],
+	["keyword", "exists"],
+
+	["keyword", "export"],
+	["keyword", "extends"],
+	["keyword", "finally"],
+	["keyword", "for"],
+	["keyword", "forall"],
+	["keyword", "from"],
+	["keyword", "fun"],
+	["keyword", "have"],
+	["keyword", "hiding"],
+	["keyword", "if"],
+	["keyword", "import"],
+	["keyword", "in"],
+	["keyword", "include"],
+	["keyword", "inductive"],
+	["keyword", "infix"],
+
+	["keyword", "infixl"],
+	["keyword", "infixr"],
+	["keyword", "initialize"],
+	["keyword", "instance"],
+	["keyword", "lemma"],
+	["keyword", "let"],
+	["keyword", "local"],
+	["keyword", "macro"],
+	["keyword", "macro_rules"],
+	["keyword", "match"],
+	["keyword", "meta"],
+	["keyword", "mut"],
+	["keyword", "mutual"],
+
+	["keyword", "namespace"],
+	["keyword", "nofun"],
+	["keyword", "nomatch"],
+	["keyword", "noncomputable"],
+	["keyword", "nonrec"],
+	["keyword", "notation"],
+	["keyword", "omit"],
+	["keyword", "opaque"],
+	["keyword", "open"],
+	["keyword", "panic!"],
+	["keyword", "partial"],
+	["keyword", "postfix"],
+
+	["keyword", "prefix"],
+	["keyword", "prelude"],
+	["keyword", "private"],
+	["keyword", "protected"],
+	["keyword", "public"],
+	["keyword", "renaming"],
+	["keyword", "repeat"],
+	["keyword", "return"],
+	["keyword", "scoped"],
+	["keyword", "section"],
+	["keyword", "set_option"],
+
+	["keyword", "show"],
+	["keyword", "structure"],
+	["keyword", "suffices"],
+	["keyword", "syntax"],
+	["keyword", "termination_by"],
+	["keyword", "then"],
+	["keyword", "theorem"],
+	["keyword", "try"],
+	["keyword", "universe"],
+	["keyword", "unless"],
+	["keyword", "unreachable!"],
+
+	["keyword", "unsafe"],
+	["keyword", "until"],
+	["keyword", "variable"],
+	["keyword", "where"],
+	["keyword", "while"],
+	["keyword", "with"],
+
+	["keyword", "λ"],
+	["keyword", "∀"],
+	["keyword", "∃"],
+
+	"\r\nCommand.instance ",
+	["function", "x.end"],
+	" have' try?\r\n",
+
+	["keyword", "module"],
+
+	["punctuation", "{"],
+	" module ",
+	["operator", ":="],
+	" m ",
+	["punctuation", "}"],
+
+	["keyword", "let rec"],
+	" go ",
+	["operator", ":="],
+	["number", "0"],
+
+	["keyword", "haveI"],
+	["keyword", "letI"],
+	["keyword", "alias"],
+	["keyword", "partial_fixpoint"],
+	["keyword", "inductive_fixpoint"],
+	["keyword", "coinductive_fixpoint"],
+
+	["keyword", "module"],
+	["comment", "-- the header may carry a comment"],
+
+	["keyword", "def"],
+	["function", "rec"],
+	["operator", ":="],
+	["number", "0"],
+
+	"\r\nsimp only ",
+	["punctuation", "["],
+	"h",
+	["punctuation", "]"],
+	["keyword", "at"],
+	" h'\r\nsimpa ",
+	["keyword", "using"],
+	" h\r\ninduction n ",
+	["keyword", "generalizing"],
+	" m\r\n",
+
+	["keyword", "∃!"],
+	" x",
+	["punctuation", ","],
+	" p x\r\n",
+
+	["keyword", "Σ"],
+	" n",
+	["punctuation", ","],
+	" Fin n\r\n",
+
+	["keyword", "Σ'"],
+	" n",
+	["punctuation", ","],
+	" Fin n\r\n",
+
+	["keyword", "dbg_trace"],
+	["interpolated-string", [
+		["string", "\"x\""]
+	]],
+	["punctuation", ";"],
+	["keyword", "debug_assert!"],
+	["boolean", "true"],
+
+	"\r\nsimpa ",
+	["keyword", "using!"],
+	" h\r\n",
+
+	["keyword", "by?"],
+	" simp\r\n",
+
+	["keyword", "termination_by?"],
+	" n"
+]
+
+----------------------------------------------------
+
+Keywords. A keyword after a dot, or followed by a name character, is part of a name. `module` is a keyword only as the file header, at the start of a line. Tactic names and `only` are not reserved, so they stay names; `at`, `using` and `generalizing` are reserved.

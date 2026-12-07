@@ -1,0 +1,36 @@
+'a' '\n' '\'' '\x41' '\u03B1' 'α'
+have I' : e' '' e'.source = e'.target := e'.image_source_eq_target
+if c == '"' then "q" else ""
+
+----------------------------------------------------
+
+[
+	["char", "'a'"],
+	["char", "'\\n'"],
+	["char", "'\\''"],
+	["char", "'\\x41'"],
+	["char", "'\\u03B1'"],
+	["char", "'α'"],
+
+	["keyword", "have"],
+	" I' ",
+	["punctuation", ":"],
+	" e' '' e'.source ",
+	["operator", "="],
+	" e'.target ",
+	["operator", ":="],
+	" e'.image_source_eq_target\r\n",
+
+	["keyword", "if"],
+	" c ",
+	["operator", "=="],
+	["char", "'\"'"],
+	["keyword", "then"],
+	["string", "\"q\""],
+	["keyword", "else"],
+	["string", "\"\""]
+]
+
+----------------------------------------------------
+
+Character literals. A quote right after a name, as in `e'`, belongs to the name and starts no character.

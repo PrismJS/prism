@@ -1,0 +1,87 @@
+@[simp] theorem foo : True := trivial
+@[simp, norm_cast]
+@[deprecated "Use [bar] instead." (since := "2026-01-01")]
+@[to_additive /-- Addition [doc]. -/]
+@[to_additive /-- The "sum". -/]
+@[ext (iff := false)]
+@[local instance]
+attribute [local simp] Nat.add_comm
+attribute [-simp] foo
+
+----------------------------------------------------
+
+[
+	["attribute", [
+		["punctuation", "@["],
+		"simp",
+		["punctuation", "]"]
+	]],
+	["keyword", "theorem"],
+	["function", "foo"],
+	["punctuation", ":"],
+	" True ",
+	["operator", ":="],
+	" trivial\r\n",
+
+	["attribute", [
+		["punctuation", "@["],
+		"simp, norm_cast",
+		["punctuation", "]"]
+	]],
+
+	["attribute", [
+		["punctuation", "@["],
+		"deprecated ",
+		["string", "\"Use [bar] instead.\""],
+		" (since := ",
+		["string", "\"2026-01-01\""],
+		")",
+		["punctuation", "]"]
+	]],
+
+	["attribute", [
+		["punctuation", "@["],
+		"to_additive ",
+		["comment", "/-- Addition [doc]. -/"],
+		["punctuation", "]"]
+	]],
+
+	["attribute", [
+		["punctuation", "@["],
+		"to_additive ",
+		["comment", "/-- The \"sum\". -/"],
+		["punctuation", "]"]
+	]],
+
+	["attribute", [
+		["punctuation", "@["],
+		"ext (iff := false)",
+		["punctuation", "]"]
+	]],
+
+	["attribute", [
+		["punctuation", "@["],
+		"local instance",
+		["punctuation", "]"]
+	]],
+
+	["keyword", "attribute"],
+	["attribute", [
+		["punctuation", "["],
+		"local simp",
+		["punctuation", "]"]
+	]],
+	" Nat.add_comm\r\n",
+
+	["keyword", "attribute"],
+	["attribute", [
+		["punctuation", "["],
+		"-simp",
+		["punctuation", "]"]
+	]],
+	" foo"
+]
+
+----------------------------------------------------
+
+Attributes, including ones with strings, doc comments and brackets inside.

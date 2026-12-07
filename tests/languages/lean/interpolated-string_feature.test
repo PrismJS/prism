@@ -1,0 +1,175 @@
+s!"x = {x}, y = {y + 1}"
+m!"type mismatch: {e}"
+f!"{n}"
+s!"-- not a comment {x}"
+throwError "unknown constant {n}"
+dbg_trace "x = {x}"; pure ()
+println! "Hello, {name}!"
+throwErrorAt stx "bad {x}"
+throwNamedError lean.unknownIdentifier "unknown {n}"
+s!"\{ re := {repr q.re} }"
+logNamedWarning lean.redundantMatchAlt "unused {n}"
+trace[Meta.debug] "x = {x}"
+s!"\{x} \\{y}"
+
+----------------------------------------------------
+
+[
+	["interpolated-string", [
+		["string", "s!\"x = "],
+		["interpolation", [
+			["interpolation-punctuation", "{"],
+			["expression", ["x"]],
+			["interpolation-punctuation", "}"]
+		]],
+		["string", ", y = "],
+		["interpolation", [
+			["interpolation-punctuation", "{"],
+			["expression", [
+				"y ",
+				["operator", "+"],
+				["number", "1"]
+			]],
+			["interpolation-punctuation", "}"]
+		]],
+		["string", "\""]
+	]],
+
+	["interpolated-string", [
+		["string", "m!\"type mismatch: "],
+		["interpolation", [
+			["interpolation-punctuation", "{"],
+			["expression", ["e"]],
+			["interpolation-punctuation", "}"]
+		]],
+		["string", "\""]
+	]],
+
+	["interpolated-string", [
+		["string", "f!\""],
+		["interpolation", [
+			["interpolation-punctuation", "{"],
+			["expression", ["n"]],
+			["interpolation-punctuation", "}"]
+		]],
+		["string", "\""]
+	]],
+
+	["interpolated-string", [
+		["string", "s!\"-- not a comment "],
+		["interpolation", [
+			["interpolation-punctuation", "{"],
+			["expression", ["x"]],
+			["interpolation-punctuation", "}"]
+		]],
+		["string", "\""]
+	]],
+
+	"\r\nthrowError ",
+	["interpolated-string", [
+		["string", "\"unknown constant "],
+		["interpolation", [
+			["interpolation-punctuation", "{"],
+			["expression", ["n"]],
+			["interpolation-punctuation", "}"]
+		]],
+		["string", "\""]
+	]],
+
+	["keyword", "dbg_trace"],
+	["interpolated-string", [
+		["string", "\"x = "],
+		["interpolation", [
+			["interpolation-punctuation", "{"],
+			["expression", ["x"]],
+			["interpolation-punctuation", "}"]
+		]],
+		["string", "\""]
+	]],
+	["punctuation", ";"],
+	" pure ",
+	["punctuation", "("],
+	["punctuation", ")"],
+
+	"\r\nprintln! ",
+	["interpolated-string", [
+		["string", "\"Hello, "],
+		["interpolation", [
+			["interpolation-punctuation", "{"],
+			["expression", ["name"]],
+			["interpolation-punctuation", "}"]
+		]],
+		["string", "!\""]
+	]],
+
+	"\r\nthrowErrorAt stx ",
+	["interpolated-string", [
+		["string", "\"bad "],
+		["interpolation", [
+			["interpolation-punctuation", "{"],
+			["expression", ["x"]],
+			["interpolation-punctuation", "}"]
+		]],
+		["string", "\""]
+	]],
+
+	"\r\nthrowNamedError lean.unknownIdentifier ",
+	["interpolated-string", [
+		["string", "\"unknown "],
+		["interpolation", [
+			["interpolation-punctuation", "{"],
+			["expression", ["n"]],
+			["interpolation-punctuation", "}"]
+		]],
+		["string", "\""]
+	]],
+
+	["interpolated-string", [
+		["string", "s!\"\\{ re := "],
+		["interpolation", [
+			["interpolation-punctuation", "{"],
+			["expression", ["repr q.re"]],
+			["interpolation-punctuation", "}"]
+		]],
+		["string", " }\""]
+	]],
+
+	"\r\nlogNamedWarning lean.redundantMatchAlt ",
+	["interpolated-string", [
+		["string", "\"unused "],
+		["interpolation", [
+			["interpolation-punctuation", "{"],
+			["expression", ["n"]],
+			["interpolation-punctuation", "}"]
+		]],
+		["string", "\""]
+	]],
+
+	"\r\ntrace",
+	["punctuation", "["],
+	"Meta.debug",
+	["punctuation", "]"],
+	["interpolated-string", [
+		["string", "\"x = "],
+		["interpolation", [
+			["interpolation-punctuation", "{"],
+			["expression", ["x"]],
+			["interpolation-punctuation", "}"]
+		]],
+		["string", "\""]
+	]],
+
+	["interpolated-string", [
+		["string", "s!\"\\{x} \\\\"],
+		["interpolation", [
+			["interpolation-punctuation", "{"],
+			["expression", ["y"]],
+			["interpolation-punctuation", "}"]
+		]],
+		["string", "\""]
+	]]
+]
+
+----------------------------------------------------
+
+Interpolated strings, with `{…}` holding Lean code. An escaped `\{` is a plain brace.
