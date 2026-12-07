@@ -148,7 +148,7 @@ termination_by? n
 	["punctuation", "}"],
 
 	["keyword", "let rec"],
-	" go ",
+	["function", "go"],
 	["operator", ":="],
 	["number", "0"],
 

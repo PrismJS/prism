@@ -105,7 +105,7 @@ export default {
 			// `deriving instance Repr for Foo` names no instance.
 			'function': {
 				pattern: RegExp(
-					`(\\b(?:abbrev|alias|axiom|def|(?<!\\bderiving\\s+)instance(?:\\s*\\([^()]*\\))?|lemma|opaque|theorem)\\s+)(?!${keyword})${name}`
+					`(\\b(?:abbrev|alias|axiom|def|(?<!\\bderiving\\s+)instance(?:\\s*\\([^()]*\\))?|lemma|let\\s+rec|opaque|theorem)\\s+)(?!${keyword})${name}`
 				),
 				lookbehind: true, // native `(?<=…)` is 2.2 times slower
 			},
