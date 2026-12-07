@@ -1,0 +1,120 @@
+run: sed -i "s/.*\/src/app/g" coverage.xml
+cmd: ls **/*.js && echo hi!
+hosts: all:!testing
+--- !shape
+...
+﻿--- &doc
+? &k key
+: - *v
+{ ? *a : b }
+{"a" :*x}
+{'a':*x}
+{"a"
+  :*x}
+[*a, !t b]
+[ [a]:*x ]
+- [ : *a ]
+a{b}c: *x
+- - *a
+[ {a: b}:*x ]
+
+----------------------------------------------------
+
+[
+	["key", "run"],
+	["punctuation", ":"],
+	" sed -i \"s/.*\\/src/app/g\" coverage.xml\r\n",
+
+	["key", "cmd"],
+	["punctuation", ":"],
+	" ls **/*.js && echo hi!\r\n",
+
+	["key", "hosts"],
+	["punctuation", ":"],
+	" all:!testing\r\n",
+
+	["punctuation", "---"],
+	["tag", "!shape"],
+
+	["punctuation", "..."],
+
+	["punctuation", "---"],
+	["important", "&doc"],
+
+	["punctuation", "?"],
+	["important", "&k"],
+	["key", "key"],
+
+	["punctuation", ":"],
+	["punctuation", "-"],
+	["important", "*v"],
+
+	["punctuation", "{"],
+	["punctuation", "?"],
+	["important", "*a"],
+	["punctuation", ":"],
+	" b ",
+	["punctuation", "}"],
+
+	["punctuation", "{"],
+	"\"a\" ",
+	["punctuation", ":"],
+	["important", "*x"],
+	["punctuation", "}"],
+
+	["punctuation", "{"],
+	"'a'",
+	["punctuation", ":"],
+	["important", "*x"],
+	["punctuation", "}"],
+
+	["punctuation", "{"],
+	["string", "\"a\""],
+
+	["punctuation", ":"],
+	["important", "*x"],
+	["punctuation", "}"],
+
+	["punctuation", "["],
+	["important", "*a"],
+	["punctuation", ","],
+	["tag", "!t"],
+	" b",
+	["punctuation", "]"],
+
+	["punctuation", "["],
+	["punctuation", "["],
+	"a",
+	["punctuation", "]"],
+	["punctuation", ":"],
+	["important", "*x"],
+	["punctuation", "]"],
+
+	["punctuation", "-"],
+	["punctuation", "["],
+	["punctuation", ":"],
+	["important", "*a"],
+	["punctuation", "]"],
+
+	"\r\na",
+	["punctuation", "{"],
+	"b",
+	["punctuation", "}"],
+	"c",
+	["punctuation", ":"],
+	["important", "*x"],
+
+	["punctuation", "-"],
+	["punctuation", "-"],
+	["important", "*a"],
+
+	["punctuation", "["],
+	["punctuation", "{"],
+	["key", "a"],
+	["punctuation", ":"],
+	" b",
+	["punctuation", "}"],
+	["punctuation", ":"],
+	["important", "*x"],
+	["punctuation", "]"]
+]

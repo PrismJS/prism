@@ -20,6 +20,11 @@ export default {
 			'(?:[ \t]+' +
 			tag.source +
 			')?)';
+		// https://yaml.org/spec/1.2.2/#69-node-properties
+		// Properties and aliases only start a node, so `ls *.txt && echo hi!` stays text.
+		// `^` is the start of the text left between tokens, e.g. after `!t` in `!t &a` or `"a"` in `{"a"\n:*x}`.
+		const nodeStart =
+			/(?:^|[\r\n\uFEFF[{,]|:[ \t]|(?:^|["'\]}])\s*:)[ \t]*(?:(?:---|[-?])[ \t]+)*/.source;
 		// https://yaml.org/spec/1.2/spec.html#ns-plain(n,c)
 		// This is a simplified version that doesn't support "#" and multiline keys
 		// All these long scarry character classes are simplified versions of YAML's characters
@@ -99,8 +104,8 @@ export default {
 					'i'
 				),
 			},
-			'tag': tag,
-			'important': anchorOrAlias,
+			'tag': RegExp(`(?<=${nodeStart}(?:${anchorOrAlias.source}[ \\t]+)?)${tag.source}`),
+			'important': RegExp(`(?<=${nodeStart})${anchorOrAlias.source}`),
 			// `-` and `:` inside a plain scalar stay text, e.g. `a-b`, `npm test -- --watch`, `hello:world`.
 			'punctuation': /---|(?<!\S)-(?=\s|$)|:(?=\s|$)|(?<=["'\]}]):|[[\]{},|>?]|\.\.\./,
 		};
