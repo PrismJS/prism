@@ -1,0 +1,245 @@
+from Orders as o
+where o.Company = "companies/1-A"
+select o.OrderedAt, o.ShipTo
+order by o.OrderedAt desc
+from @all_docs where FirstName = "Laura"
+from index 'Camera/Costs'
+load Company as c
+include timings()
+group by Lines[].Product
+filter Count > 10
+filter_limit 50
+where Tags all in ("Development", "Research")
+where true and not exists(FieldName)
+where UnitsInStock < 5 or Discontinued == true
+between $from and $to
+from "Products" limit 10 offset 5
+select distinct CompanyID
+select facet(Brand, $p0)
+declare timeseries SP(c)
+update {
+match (Orders as _)
+with interpolation(linear)
+where when($title == null, Title == null)
+order by @metadata.@last-modified desc
+FROM Users ORDER BY Name AS alphaNumeric ASC NULLS FIRST
+FROM Users ORDER BY Name AS string DESC NULLS LAST
+order by sum(Freight) as double
+order by Sum as long
+order by QuantityPerUnit as alphanumeric
+order by FirstName ascending
+order by LastName descending
+
+----------------------------------------------------
+
+[
+	["keyword", "from"],
+	" Orders ",
+	["keyword", "as"],
+	" o\r\n",
+
+	["keyword", "where"],
+	" o",
+	["punctuation", "."],
+	"Company ",
+	["operator", "="],
+	["string", "\"companies/1-A\""],
+
+	["keyword", "select"],
+	" o",
+	["punctuation", "."],
+	"OrderedAt",
+	["punctuation", ","],
+	" o",
+	["punctuation", "."],
+	"ShipTo\r\n",
+
+	["keyword", "order"],
+	["keyword", "by"],
+	" o",
+	["punctuation", "."],
+	"OrderedAt ",
+	["order-by-option", "desc"],
+
+	["keyword", "from"],
+	["special-token", "@all_docs"],
+	["keyword", "where"],
+	" FirstName ",
+	["operator", "="],
+	["string", "\"Laura\""],
+
+	["keyword", "from"],
+	["keyword", "index"],
+	["string", "'Camera/Costs'"],
+
+	["keyword", "load"],
+	" Company ",
+	["keyword", "as"],
+	" c\r\n",
+
+	["keyword", "include"],
+	["function", "timings"],
+	["punctuation", "("],
+	["punctuation", ")"],
+
+	["keyword", "group"],
+	["keyword", "by"],
+	" Lines",
+	["punctuation", "["],
+	["punctuation", "]"],
+	["punctuation", "."],
+	"Product\r\n",
+
+	["keyword", "filter"],
+	" Count ",
+	["operator", ">"],
+	["number", "10"],
+
+	["keyword", "filter_limit"],
+	["number", "50"],
+
+	["keyword", "where"],
+	" Tags ",
+	["keyword", "all"],
+	["keyword", "in"],
+	["punctuation", "("],
+	["string", "\"Development\""],
+	["punctuation", ","],
+	["string", "\"Research\""],
+	["punctuation", ")"],
+
+	["keyword", "where"],
+	["boolean", "true"],
+	["keyword", "and"],
+	["keyword", "not"],
+	["function", "exists"],
+	["punctuation", "("],
+	"FieldName",
+	["punctuation", ")"],
+
+	["keyword", "where"],
+	" UnitsInStock ",
+	["operator", "<"],
+	["number", "5"],
+	["keyword", "or"],
+	" Discontinued ",
+	["operator", "=="],
+	["boolean", "true"],
+
+	["keyword", "between"],
+	["variable", "$from"],
+	["keyword", "and"],
+	["variable", "$to"],
+
+	["keyword", "from"],
+	["string", "\"Products\""],
+	["keyword", "limit"],
+	["number", "10"],
+	["keyword", "offset"],
+	["number", "5"],
+
+	["keyword", "select"],
+	["keyword", "distinct"],
+	" CompanyID\r\n",
+
+	["keyword", "select"],
+	["keyword", "facet"],
+	["punctuation", "("],
+	"Brand",
+	["punctuation", ","],
+	["variable", "$p0"],
+	["punctuation", ")"],
+
+	["keyword", "declare"],
+	["keyword", "timeseries"],
+	["function", "SP"],
+	["punctuation", "("],
+	"c",
+	["punctuation", ")"],
+
+	["keyword", "update"],
+	["punctuation", "{"],
+
+	["keyword", "match"],
+	["punctuation", "("],
+	"Orders ",
+	["keyword", "as"],
+	" _",
+	["punctuation", ")"],
+
+	["keyword", "with"],
+	["function", "interpolation"],
+	["punctuation", "("],
+	"linear",
+	["punctuation", ")"],
+
+	["keyword", "where"],
+	["function", "when"],
+	["punctuation", "("],
+	["variable", "$title"],
+	["operator", "=="],
+	["null", "null"],
+	["punctuation", ","],
+	" Title ",
+	["operator", "=="],
+	["null", "null"],
+	["punctuation", ")"],
+
+	["keyword", "order"],
+	["keyword", "by"],
+	["special-token", "@metadata"],
+	["punctuation", "."],
+	"@last-modified ",
+	["order-by-option", "desc"],
+
+	["keyword", "FROM"],
+	" Users ",
+	["keyword", "ORDER"],
+	["keyword", "BY"],
+	" Name ",
+	["keyword", "AS"],
+	["type-cast", "alphaNumeric"],
+	["order-by-option", "ASC"],
+	["nulls-order", "NULLS FIRST"],
+
+	["keyword", "FROM"],
+	" Users ",
+	["keyword", "ORDER"],
+	["keyword", "BY"],
+	" Name ",
+	["keyword", "AS"],
+	["type-cast", "string"],
+	["order-by-option", "DESC"],
+	["nulls-order", "NULLS LAST"],
+
+	["keyword", "order"],
+	["keyword", "by"],
+	["function", "sum"],
+	["punctuation", "("],
+	"Freight",
+	["punctuation", ")"],
+	["keyword", "as"],
+	["type-cast", "double"],
+
+	["keyword", "order"],
+	["keyword", "by"],
+	" Sum ",
+	["keyword", "as"],
+	["type-cast", "long"],
+
+	["keyword", "order"],
+	["keyword", "by"],
+	" QuantityPerUnit ",
+	["keyword", "as"],
+	["type-cast", "alphanumeric"],
+
+	["keyword", "order"],
+	["keyword", "by"],
+	" FirstName ",
+	["order-by-option", "ascending"],
+
+	["keyword", "order"],
+	["keyword", "by"],
+	" LastName ",
+	["order-by-option", "descending"]
+]
