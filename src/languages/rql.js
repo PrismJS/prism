@@ -32,7 +32,7 @@ export default {
 		// are one token.
 		'variable': /\$\w+/,
 		'keyword':
-			/(?<!\.)\b(?:all|and|as|between|by|declare|distinct|facet|filter|filter_limit|from|function|group|in|include|index|limit|load|match|not|offset|or|order|select|timeseries|update|where|with)\b/i,
+			/(?<!\.)\b(?:all|and|as|between|by|declare|distinct|facet|filter|filter_limit|from|function|group|in|include|index|limit|load|match|not|offset|or|order|select|timeseries|update|where|with)\b(?!\.)/i,
 		'function': {
 			// ai.task / embedding.* / vector.search are vector-search & AI functions added in
 			// recent RQL versions: https://docs.ravendb.net/7.2/ai-integration/vector-search/start

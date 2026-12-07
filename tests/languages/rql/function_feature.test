@@ -123,7 +123,7 @@ WHERE Discontinued == TRUE AND ShipRegion == NULL
 
 	"\r\nif ",
 	["punctuation", "("],
-	["keyword", "order"],
+	"order",
 	["punctuation", "."],
 	"ShipTo",
 	["punctuation", "."],
