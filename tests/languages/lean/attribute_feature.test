@@ -3,6 +3,7 @@
 @[deprecated "Use [bar] instead." (since := "2026-01-01")]
 @[to_additive /-- Addition [doc]. -/]
 @[to_additive /-- The "sum". -/]
+@[simp /- see [foo] and "bar" -/]
 @[ext (iff := false)]
 @[local instance]
 attribute [local simp] Nat.add_comm
@@ -63,6 +64,13 @@ attribute [-simp] foo
 
 	["attribute", [
 		["punctuation", "@["],
+		"simp ",
+		["comment", "/- see [foo] and \"bar\" -/"],
+		["punctuation", "]"]
+	]],
+
+	["attribute", [
+		["punctuation", "@["],
 		"ext (iff := false)",
 		["punctuation", "]"]
 	]],
@@ -92,4 +100,4 @@ attribute [-simp] foo
 
 ----------------------------------------------------
 
-Attributes, including ones with strings, doc comments and brackets inside.
+Attributes, including ones with strings, comments, doc comments and brackets inside.
