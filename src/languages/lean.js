@@ -47,8 +47,9 @@ export default {
 				greedy: true,
 			},
 			'interpolated-string': {
+				// A qualified name, such as `Macro.throwError`, is a function, not the `throwError` syntax
 				pattern:
-					/(?:\b[fms]!|(?<=\b(?:dbg_trace|println!|throwError)\s*|\btrace\[[^\]\s]+\]\s*|\b(?:logNamedError|logNamedWarning|throwErrorAt|throwNamedError)\s+[^\s"]+\s+))"(?:[^"\\{]|\\[\s\S]|\{[^{}]*\})*"/,
+					/(?:\b[fms]!|(?<=(?<!\.)\b(?:dbg_trace|println!|throwError)\s*|\btrace\[[^\]\s]+\]\s*|(?<!\.)\b(?:logNamedError|logNamedWarning|throwErrorAt|throwNamedError)\s+[^\s"]+\s+))"(?:[^"\\{]|\\[\s\S]|\{[^{}]*\})*"/,
 				greedy: true,
 				inside: {
 					'interpolation': {
