@@ -1,6 +1,7 @@
 /** @type {import('../types.d.ts').LanguageProto<'lean'>} */
 export default {
 	id: 'lean',
+	optional: 'markdown',
 	grammar () {
 		// Lean 4: https://lean-lang.org/doc/reference/latest/
 
@@ -21,10 +22,26 @@ export default {
 
 		const string = /"(?:[^"\\]|\\[\s\S])*"/;
 
+		// The text of a doc comment is Markdown:
+		// https://lean-lang.org/doc/reference/latest/Definitions/Modifiers/
+		// A `/--` doc comment before `#guard_msgs` holds its expected output, which is plain text.
+		const docComment = {
+			pattern: RegExp(`(?=/-!)${blockComment}|(?=/--)${blockComment}(?!\\s*#guard_msgs\\b)`),
+			greedy: true,
+			alias: 'comment',
+			inside: {
+				'language-markdown': {
+					pattern: /(?<=^\/-[-!])[\s\S]+(?=-\/$)/,
+					inside: 'markdown',
+				},
+			},
+		};
+
 		// `alias` and `lemma` come from Mathlib.
 		const keyword = `(?:${/Prop|Sort|Type|abbrev|alias|assert!|at|attribute|axiom|break|by\??|calc|catch|class|coinductive|coinductive_fixpoint|continue|dbg_trace|debug_assert!|declare_syntax_cat|decreasing_by|def|deriving|do|elab|elab_rules|else|end|example|exists|export|extends|finally|for|forall|from|fun|generalizing|have|haveI|hiding|if|import|in|include|inductive|inductive_fixpoint|infix|infixl|infixr|initialize|instance|lemma|let(?:\s+rec)?|letI|local|macro|macro_rules|match|meta|mut|mutual|namespace|nofun|nomatch|noncomputable|nonrec|notation|omit|opaque|open|panic!|partial|partial_fixpoint|postfix|prefix|prelude|private|protected|public|renaming|repeat|return|scoped|section|set_option|show|structure|suffices|syntax|termination_by\??|then|theorem|try|universe|unless|unreachable!|unsafe|until|using!?|variable|where|while|with/.source})(?!${letter}|${rest})`;
 
 		return {
+			'doc-comment': docComment,
 			'comment': {
 				pattern: RegExp(`${blockComment}|--.*`),
 				greedy: true,
@@ -70,6 +87,7 @@ export default {
 				greedy: true,
 				alias: 'attr-name',
 				inside: {
+					'doc-comment': docComment,
 					'comment': RegExp(blockComment),
 					'string': string,
 					'punctuation': /^@?\[|\]$/,

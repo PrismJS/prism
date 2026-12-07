@@ -42,14 +42,22 @@ attribute [-simp] foo
 	["attribute", [
 		["punctuation", "@["],
 		"to_additive ",
-		["comment", "/-- Addition [doc]. -/"],
+		["doc-comment", [
+			"/--",
+			["language-markdown", " Addition [doc]. "],
+			"-/"
+		]],
 		["punctuation", "]"]
 	]],
 
 	["attribute", [
 		["punctuation", "@["],
 		"to_additive ",
-		["comment", "/-- The \"sum\". -/"],
+		["doc-comment", [
+			"/--",
+			["language-markdown", " The \"sum\". "],
+			"-/"
+		]],
 		["punctuation", "]"]
 	]],
 
