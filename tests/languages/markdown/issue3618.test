@@ -1,0 +1,139 @@
+> ```html
+> <!-- comment -->
+> <a
+> href="#">
+> ```
+
+>```
+>a
+>
+>b
+>```
+
+> > ```
+> > nested
+> > ```
+
+>    ```
+>    indented
+>    ```
+
+> ```
+> rm /a/npm*
+> ```
+>
+> * [a](b)
+> * [c](d)
+
+> ```
+> not closed
+text
+> ```
+
+> quote
+>
+    indented code
+
+----------------------------------------------------
+
+[
+	["blockquote", ">"],
+	["code", [
+		["punctuation", "```"],
+		["code-language", "html"],
+
+		["blockquote", "> "],
+		["code-block", [
+			["comment", "<!-- comment -->"],
+
+			["blockquote", "> "],
+			["tag", [
+				["punctuation", "<"],
+				["tag", ["a"]],
+
+				["blockquote", "> "],
+				["attr-name", ["href"]],
+				["attr-value", [
+					["punctuation", "="],
+					["punctuation", "\""],
+					"#",
+					["punctuation", "\""]
+				]],
+				["punctuation", ">"]
+			]]
+		]],
+
+		["blockquote", "> "],
+		["punctuation", "```"]
+	]],
+
+	["blockquote", ">"],
+	["code", [
+		["punctuation", "```"],
+
+		["blockquote", ">"],
+		["code-block", [
+			"a\r\n",
+			["blockquote", ">"],
+			["blockquote", ">"], "b"
+		]],
+
+		["blockquote", ">"],
+		["punctuation", "```"]
+	]],
+
+	["blockquote", "> >"],
+	["code", [
+		["punctuation", "```"],
+		["blockquote", "> > "], ["code-block", "nested"],
+		["blockquote", "> > "], ["punctuation", "```"]
+	]],
+
+	["blockquote", ">"],
+	["code", [
+		["punctuation", "```"],
+		["blockquote", "> "], ["code-block", "   indented"],
+		["blockquote", "> "], ["punctuation", "```"]
+	]],
+
+	["blockquote", ">"],
+	["code", [
+		["punctuation", "```"],
+		["blockquote", "> "], ["code-block", "rm /a/npm*"],
+		["blockquote", "> "], ["punctuation", "```"]
+	]],
+
+	["blockquote", ">"],
+
+	["blockquote", ">"],
+	["list", "*"],
+	["url", [
+		"[",
+		["content", ["a"]],
+		"](",
+		["url", "b"],
+		")"
+	]],
+
+	["blockquote", ">"],
+	["list", "*"],
+	["url", [
+		"[",
+		["content", ["c"]],
+		"](",
+		["url", "d"],
+		")"
+	]],
+
+	["blockquote", ">"], " ```\r\n",
+	["blockquote", ">"], " not closed\r\ntext\r\n",
+	["blockquote", ">"], " ```\r\n\r\n",
+
+	["blockquote", ">"], " quote\r\n",
+	["blockquote", ">"],
+	["code", "    indented code"]
+]
+
+----------------------------------------------------
+
+Checks that a fenced code block inside a block quote is highlighted as one whole, with the `>` markers kept. A space after `>` belongs to the marker, so the fence can still be indented by 3 more. A `*` in the block does not turn a list marker after it into italic, and indented code after a quote stays code. See #3618
