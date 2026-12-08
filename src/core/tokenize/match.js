@@ -11,9 +11,18 @@ import { resolve, tokenizeByNamedGroups } from './util.js';
  * @param {LinkedListHeadNode<string | Token> | LinkedListMiddleNode<string | Token>} startNode
  * @param {number} startPos
  * @param {RematchOptions} [rematch]
+ * @param {Map<RegExp, Search>} [searches] The last search of each greedy pattern in `text`
  * @returns {void}
  */
-export function _matchGrammar (text, tokenList, grammar, startNode, startPos, rematch) {
+export function _matchGrammar (
+	text,
+	tokenList,
+	grammar,
+	startNode,
+	startPos,
+	rematch,
+	searches = new Map()
+) {
 	const prism = this ?? singleton;
 
 	// @ts-ignore
@@ -83,7 +92,7 @@ export function _matchGrammar (text, tokenList, grammar, startNode, startPos, re
 				let match = null;
 
 				if (greedy) {
-					match = matchPattern(pattern, pos, text, lookbehind);
+					match = matchGreedy(pattern, pos, text, lookbehind, searches);
 					if (!match || match.index >= text.length) {
 						break;
 					}
@@ -214,7 +223,8 @@ export function _matchGrammar (text, tokenList, grammar, startNode, startPos, re
 						grammar,
 						currentNode.prev,
 						pos,
-						nestedRematch
+						nestedRematch,
+						searches
 					);
 
 					// the reach might have been extended because of the rematching
@@ -225,6 +235,35 @@ export function _matchGrammar (text, tokenList, grammar, startNode, startPos, re
 			}
 		}
 	}
+}
+
+/**
+ * Searches `text` for a greedy pattern from `pos`, reusing an earlier search that covers `pos`.
+ *
+ * A search from `pos` that finds a match at `index` proves that no match starts in between.
+ * So a later search from anywhere in that range finds the same match.
+ * A sticky pattern tries only its start position, so its search proves nothing.
+ *
+ * @param {RegExp} pattern
+ * @param {number} pos
+ * @param {string} text
+ * @param {boolean} lookbehind
+ * @param {Map<RegExp, Search>} searches
+ */
+function matchGreedy (pattern, pos, text, lookbehind, searches) {
+	let last = searches.get(pattern);
+	if (last && last.pos <= pos && pos <= last.index && !pattern.sticky) {
+		return matchPattern(pattern, last.index, text, lookbehind);
+	}
+
+	let match = matchPattern(pattern, pos, text, lookbehind);
+	// `matchPattern` moves `index` past the lookbehind group, but the search found the match where the group starts
+	let index = text.length;
+	if (match) {
+		index = match.index - (lookbehind && match[1] ? match[1].length : 0);
+	}
+	searches.set(pattern, { pos, index });
+	return match;
 }
 
 /**
@@ -262,6 +301,12 @@ function toGrammarToken (pattern) {
  * @typedef {object} RematchOptions
  * @property {string} cause
  * @property {number} reach
+ */
+
+/**
+ * @typedef {object} Search
+ * @property {number} pos Where the search started
+ * @property {number} index Where its match starts, or the end of the text if it found none
  */
 
 /**
