@@ -86,6 +86,55 @@ describe('Greedy matching', () => {
 		});
 	});
 
+	it('should find the same matches when rematching repeats a search', () => {
+		// The search for `foo` from 0 finds its match at 7, where the lookbehind group starts.
+		// `bar baz` swallows `baz foo`, so rematching searches for `foo` again from 7 and must find the same match
+		testTokens({
+			grammar: {
+				'foo': {
+					pattern: /( )foo/,
+					lookbehind: true,
+					greedy: true,
+				},
+				'baz-foo': {
+					pattern: /baz foo/,
+					greedy: true,
+				},
+				'bar-baz': {
+					pattern: /bar baz/,
+					greedy: true,
+				},
+			},
+			code: 'bar baz foo',
+			expected: [
+				['bar-baz', 'bar baz'],
+				['foo', 'foo'],
+			],
+		});
+	});
+
+	it('should search again with sticky patterns when rematching', () => {
+		// A sticky search from 0 fails without proving there is no ` baz` at 7
+		testTokens({
+			grammar: {
+				'baz': {
+					pattern: / baz/y,
+					greedy: true,
+				},
+				'bar': /bar/,
+				'foo-bar': {
+					pattern: /foo bar/,
+					greedy: true,
+				},
+			},
+			code: 'foo bar baz',
+			expected: [
+				['foo-bar', 'foo bar'],
+				['baz', ' baz'],
+			],
+		});
+	});
+
 	it('should always match tokens against the whole text', () => {
 		// this is to test for a bug where greedy tokens where matched like non-greedy ones if the token stream ended on
 		// a string
