@@ -123,7 +123,6 @@ export function _matchGrammar (text, tokenList, grammar, startNode, startPos, re
 
 					// replace with the new match
 					str = text.slice(pos, p);
-					match.index -= pos;
 				}
 				else {
 					match = matchPattern(pattern, 0, str, lookbehind);
@@ -132,7 +131,9 @@ export function _matchGrammar (text, tokenList, grammar, startNode, startPos, re
 					}
 				}
 
-				const from = match.index;
+				// A greedy match ran on the whole text, so its index stays absolute.
+				// `tokenizeByNamedGroups` needs that to read the absolute `match.indices`.
+				const from = greedy ? match.index - pos : match.index;
 				const matchStr = match[0];
 
 				/** @type {TokenStream | string} */
