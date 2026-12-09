@@ -52,8 +52,9 @@ export function tokenizeByNamedGroups (match) {
 		.sort((a, b) => a.start - b.start);
 
 	for (let { type, start, end } of entries) {
-		// Skip groups nested in an emitted one or in a lookaround outside the match
-		if (start < i || end > str.length) {
+		// Skip empty groups, groups nested in an emitted one,
+		// and groups in a lookaround outside the match
+		if (start === end || start < i || end > str.length) {
 			continue;
 		}
 

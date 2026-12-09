@@ -60,6 +60,16 @@ describe('Named groups', () => {
 			expected: ['=', ['a', '<b>'], ';'],
 		});
 	});
+
+	it('should not create tokens for empty groups', () => {
+		testTokens({
+			grammar: {
+				'a': /(?<mods>-*)(?<name>\w+)!/,
+			},
+			code: 'ab!',
+			expected: [['a', [['name', 'ab'], '!']]],
+		});
+	});
 });
 
 /** @import { Grammar } from '../../src/types.d.ts'; */
