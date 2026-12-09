@@ -12,6 +12,7 @@ import { resolve, tokenizeByNamedGroups } from './util.js';
  * @param {number} startPos
  * @param {RematchOptions} [rematch]
  * @param {Map<RegExp, Search>} [searches] The last search of each greedy pattern in `text`
+ * @param {Pending[]} [pending] Tokens whose content waits for an inside grammar or named groups
  * @returns {void}
  */
 export function _matchGrammar (
@@ -21,20 +22,21 @@ export function _matchGrammar (
 	startNode,
 	startPos,
 	rematch,
-	searches = new Map()
+	searches = new Map(),
+	pending = []
 ) {
 	const prism = this ?? singleton;
 
 	// @ts-ignore
 	grammar = resolve.call(prism, grammar);
 
-	for (const token in grammar) {
+	tokens: for (const token in grammar) {
 		const tokenValue = grammar[token];
 		if (
 			!grammar.hasOwnProperty(token) ||
 			token.startsWith('$') ||
 			!tokenValue ||
-			typeof tokenValue === 'function' // functional tokens ($inside for now) are handled on L170, and we should ignore them in all other cases
+			typeof tokenValue === 'function' // functional tokens ($inside for now) are handled on L235, and we should ignore them in all other cases
 		) {
 			continue;
 		}
@@ -80,7 +82,7 @@ export function _matchGrammar (
 
 				if (tokenList.length > text.length) {
 					// Something went terribly wrong, ABORT, ABORT!
-					return;
+					break tokens;
 				}
 
 				if (str instanceof Token) {
@@ -153,9 +155,6 @@ export function _matchGrammar (
 				const from = greedy ? match.index - pos : match.index;
 				const matchStr = match[0];
 
-				/** @type {TokenStream | string} */
-				let content = matchStr;
-
 				const before = str.slice(0, from);
 				const after = str.slice(from + matchStr.length);
 
@@ -172,6 +171,55 @@ export function _matchGrammar (
 				}
 
 				tokenList.removeRange(removeFrom, removeCount);
+
+				const wrapped = new Token(token, matchStr, alias, matchStr);
+				currentNode = tokenList.addAfter(removeFrom, wrapped);
+
+				if (insideGrammar || match.groups) {
+					// A later greedy match can swallow this token, so its content waits until all of `text` is matched
+					pending.push({ node: currentNode, match, insideGrammar });
+				}
+
+				if (after) {
+					tokenList.addAfter(currentNode, after);
+				}
+
+				if (removeCount > 1) {
+					// at least one Token object was removed, so we have to do some rematching
+					// this can only happen if the current pattern is greedy
+
+					/** @type {RematchOptions} */
+					const nestedRematch = {
+						cause: `${token},${j}`,
+						reach,
+					};
+					_matchGrammar.call(
+						prism,
+						text,
+						tokenList,
+						grammar,
+						currentNode.prev,
+						pos,
+						nestedRematch,
+						searches,
+						pending
+					);
+
+					// the reach might have been extended because of the rematching
+					if (rematch && nestedRematch.reach > rematch.reach) {
+						rematch.reach = nestedRematch.reach;
+					}
+				}
+			}
+		}
+	}
+
+	if (!rematch) {
+		for (const { node, match, insideGrammar } of pending) {
+			// A node that left the list has no `prev`
+			if (node.prev) {
+				/** @type {TokenStream | string} */
+				let content = match[0];
 
 				const byGroups = match.groups ? tokenizeByNamedGroups(match) : null;
 				if (byGroups?.some(arg => typeof arg === 'object')) {
@@ -208,38 +256,7 @@ export function _matchGrammar (
 					content = tokenize.call(prism, content, insideGrammar);
 				}
 
-				const wrapped = new Token(token, content, alias, matchStr);
-				currentNode = tokenList.addAfter(removeFrom, wrapped);
-
-				if (after) {
-					tokenList.addAfter(currentNode, after);
-				}
-
-				if (removeCount > 1) {
-					// at least one Token object was removed, so we have to do some rematching
-					// this can only happen if the current pattern is greedy
-
-					/** @type {RematchOptions} */
-					const nestedRematch = {
-						cause: `${token},${j}`,
-						reach,
-					};
-					_matchGrammar.call(
-						prism,
-						text,
-						tokenList,
-						grammar,
-						currentNode.prev,
-						pos,
-						nestedRematch,
-						searches
-					);
-
-					// the reach might have been extended because of the rematching
-					if (rematch && nestedRematch.reach > rematch.reach) {
-						rematch.reach = nestedRematch.reach;
-					}
-				}
+				/** @type {Token} */ (node.value).content = content;
 			}
 		}
 	}
@@ -317,6 +334,13 @@ function toGrammarToken (pattern) {
  * @property {number} index Where its match starts, or the end of the text if it found none
  * @property {LinkedListMiddleNode<string | Token> | null} node The node where the last walk stopped
  * @property {number} start Where that node starts
+ */
+
+/**
+ * @typedef {object} Pending
+ * @property {LinkedListMiddleNode<string | Token>} node
+ * @property {RegExpExecArray} match
+ * @property {Grammar | Function | undefined} insideGrammar
  */
 
 /**
