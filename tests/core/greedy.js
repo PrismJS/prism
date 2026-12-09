@@ -202,6 +202,81 @@ describe('Greedy matching', () => {
 		});
 	});
 
+	it('should not tokenize the inside of tokens a greedy match swallows', () => {
+		// The first `x` becomes a token before `<x>` swallows it, so only the second `x` needs its inside grammar
+		let calls = 0;
+		const grammar = {
+			'x': {
+				pattern: /x/,
+				inside: {
+					$tokenize: text => {
+						calls++;
+						return [text];
+					},
+				},
+			},
+			't': {
+				pattern: /<[^>]*>/,
+				greedy: true,
+			},
+		};
+
+		new Prism().tokenize('<x>x', grammar);
+
+		assert.strictEqual(calls, 1);
+	});
+
+	it('should tokenize the inside of tokens found while rematching', () => {
+		// `foo` matches only at the start of a string, which `foo` gets once `baz bar` swallows the `bar` token
+		testTokens({
+			grammar: {
+				'foo': {
+					pattern: /^foo/,
+					inside: {
+						'o': /o+/,
+					},
+				},
+				'bar': /bar/,
+				'baz-bar': {
+					pattern: /baz bar/,
+					greedy: true,
+				},
+			},
+			code: 'baz barfoo',
+			expected: [
+				['baz-bar', 'baz bar'],
+				['foo', ['f', ['o', 'oo']]],
+			],
+		});
+	});
+
+	it('should tokenize the inside of tokens when matching aborts', () => {
+		// `x` matches the empty string, so the token list outgrows the text and matching aborts early
+		testTokens({
+			grammar: {
+				'x': {
+					pattern: /a*/,
+					inside: {
+						'y': /a/,
+					},
+				},
+			},
+			code: 'aab',
+			expected: [
+				[
+					'x',
+					[
+						['y', 'a'],
+						['y', 'a'],
+					],
+				],
+				['x', []],
+				['x', []],
+				'b',
+			],
+		});
+	});
+
 	it('should always match tokens against the whole text', () => {
 		// this is to test for a bug where greedy tokens where matched like non-greedy ones if the token stream ended on
 		// a string
