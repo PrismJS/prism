@@ -135,6 +135,73 @@ describe('Greedy matching', () => {
 		});
 	});
 
+	it('should start a rematch walk from where the last walk stopped', () => {
+		// `foo` takes both `foo` words first, so the walks of `greedy-foo` stop on tokens, which stay in the list.
+		// `baz foo` swallows the first `foo`, so rematching walks `greedy-foo` to the second `foo` again and starts where it stopped
+		testTokens({
+			grammar: {
+				'foo': /foo/,
+				'greedy-foo': {
+					pattern: /foo/,
+					greedy: true,
+				},
+				'baz-foo': {
+					pattern: /baz foo/,
+					greedy: true,
+				},
+			},
+			code: 'baz foo foo',
+			expected: [
+				['baz-foo', 'baz foo'],
+				['foo', 'foo'],
+			],
+		});
+	});
+
+	it('should not start a walk past the match when tokens share a pattern', () => {
+		// Both tokens share one RegExp, so they share its last search.
+		// The walk of `foo-after-space` stops at the `foo` token at 4, but the match of `space-foo` starts at 3
+		const pattern = /( )foo/g;
+		testTokens({
+			grammar: {
+				'foo': /foo/,
+				'foo-after-space': {
+					pattern,
+					lookbehind: true,
+					greedy: true,
+				},
+				'space-foo': {
+					pattern,
+					greedy: true,
+				},
+			},
+			code: 'bar foo',
+			expected: ['bar', ['space-foo', ' foo']],
+		});
+	});
+
+	it('should not start a rematch walk from a node that left the list', () => {
+		// The last walk of `foo` ends in the node ` foo` at 7, which is then split into ` ` and the `foo` token.
+		// `baz foo` swallows the first `foo`, so rematching walks `foo` to 8 again and must not start from the removed node
+		testTokens({
+			grammar: {
+				'foo': {
+					pattern: /foo/,
+					greedy: true,
+				},
+				'baz-foo': {
+					pattern: /baz foo/,
+					greedy: true,
+				},
+			},
+			code: 'baz foo foo',
+			expected: [
+				['baz-foo', 'baz foo'],
+				['foo', 'foo'],
+			],
+		});
+	});
+
 	it('should always match tokens against the whole text', () => {
 		// this is to test for a bug where greedy tokens where matched like non-greedy ones if the token stream ended on
 		// a string
