@@ -37,6 +37,29 @@ describe('Named groups', () => {
 			expected: [['a', [['word', '42']]]],
 		});
 	});
+
+	it('should keep nested groups inside the outer group', () => {
+		testTokens({
+			grammar: {
+				'a': /(?<outer>x(?<inner>y)z)!/,
+			},
+			code: 'xyz!',
+			expected: [['a', [['outer', 'xyz'], '!']]],
+		});
+	});
+
+	it('should not create tokens for groups outside the match', () => {
+		testTokens({
+			grammar: {
+				'a': {
+					pattern: /(?<pre>=)<\w+>(?=(?<post>;))/,
+					lookbehind: true,
+				},
+			},
+			code: '=<b>;',
+			expected: ['=', ['a', '<b>'], ';'],
+		});
+	});
 });
 
 /** @import { Grammar } from '../../src/types.d.ts'; */
