@@ -103,6 +103,12 @@ export function _matchGrammar (
 
 					// find the node that contains the match
 					p += currentNode.value.length;
+					// Rematching walks to the same match many times, so start where the last walk stopped
+					let search = /** @type {Search} */ (searches.get(pattern));
+					if (search.node?.prev && search.start <= from) {
+						currentNode = search.node;
+						p = search.start + currentNode.value.length;
+					}
 					while (from >= p) {
 						currentNode = currentNode.next;
 						if (currentNode.next === null) {
@@ -115,6 +121,8 @@ export function _matchGrammar (
 					// adjust pos (and p)
 					p -= currentNode.value.length;
 					pos = p;
+					search.node = currentNode;
+					search.start = p;
 
 					// the current node is a Token, then the match starts inside another Token, which is invalid
 					if (currentNode.value instanceof Token) {
@@ -262,7 +270,7 @@ function matchGreedy (pattern, pos, text, lookbehind, searches) {
 	if (match) {
 		index = match.index - (lookbehind && match[1] ? match[1].length : 0);
 	}
-	searches.set(pattern, { pos, index });
+	searches.set(pattern, { pos, index, node: null, start: 0 });
 	return match;
 }
 
@@ -307,6 +315,8 @@ function toGrammarToken (pattern) {
  * @typedef {object} Search
  * @property {number} pos Where the search started
  * @property {number} index Where its match starts, or the end of the text if it found none
+ * @property {LinkedListMiddleNode<string | Token> | null} node The node where the last walk stopped
+ * @property {number} start Where that node starts
  */
 
 /**
