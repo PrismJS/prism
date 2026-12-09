@@ -27,6 +27,16 @@ describe('Named groups', () => {
 			expected: [['a', [['y', 'y'], '!']]],
 		});
 	});
+
+	it('should create a token for a group that spans the whole match', () => {
+		testTokens({
+			grammar: {
+				'a': /(?<word>\d+)/,
+			},
+			code: '42',
+			expected: [['a', [['word', '42']]]],
+		});
+	});
 });
 
 /** @import { Grammar } from '../../src/types.d.ts'; */
