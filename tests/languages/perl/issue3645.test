@@ -1,0 +1,236 @@
+print <<"END";
+never return # not a comment
+END
+print <<END, "more";
+$x and $y
+END
+$c = <<'END'; # comment
+and
+END
+print << "Two words!";
+or
+Two words!
+print <<\END;
+and
+END
+if (1) {
+	print <<~END;
+		and
+		END
+}
+print <<END;
+  END
+and
+END
+print <<END;
+END
+print <<~"END";
+  #include <a.h>
+  END
+foo(); # see <<END
+bar();
+END
+$r = q(<<END);
+baz();
+END
+print <<NONE;
+qux();
+print <<"";
+ends at
+an empty line
+
+my $z;
+print << `END`;
+ls
+END
+print <<END;
+ENDING
+END
+print <<ENDX;
+foo
+END
+$x = 1<<2;
+2
+$x = $y << SHIFT;
+bar();
+SHIFT
+print <<"it's";
+foo
+it's
+
+----------------------------------------------------
+
+[
+	["keyword", "print"],
+	["heredoc", [
+		["operator", "<<"], ["string", "\"END\""], ["punctuation", ";"],
+		["heredoc-string", "never return # not a comment\r\nEND"]
+	]],
+
+	["keyword", "print"],
+	["heredoc", [
+		["operator", "<<"],
+		"END",
+		["punctuation", ","],
+		["string", "\"more\""],
+		["punctuation", ";"],
+
+		["heredoc-string", "$x and $y\r\nEND"]
+	]],
+
+	["variable", "$c"],
+	["operator", "="],
+	["heredoc", [
+		["operator", "<<"],
+		["string", "'END'"],
+		["punctuation", ";"],
+		["comment", "# comment"],
+
+		["heredoc-string", "and\r\nEND"]
+	]],
+
+	["keyword", "print"],
+	["heredoc", [
+		["operator", "<<"], ["string", "\"Two words!\""], ["punctuation", ";"],
+		["heredoc-string", "or\r\nTwo words!"]
+	]],
+
+	["keyword", "print"],
+	["heredoc", [
+		["operator", "<<"], ["operator", "\\"], "END", ["punctuation", ";"],
+		["heredoc-string", "and\r\nEND"]
+	]],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	["number", "1"],
+	["punctuation", ")"],
+	["punctuation", "{"],
+
+	["keyword", "print"],
+	["heredoc", [
+		["operator", "<<"], ["operator", "~"], "END", ["punctuation", ";"],
+		["heredoc-string", "\t\tand\r\n\t\tEND"]
+	]],
+
+	["punctuation", "}"],
+
+	["keyword", "print"],
+	["heredoc", [
+		["operator", "<<"], "END", ["punctuation", ";"],
+		["heredoc-string", "  END\r\nand\r\nEND"]
+	]],
+
+	["keyword", "print"],
+	["heredoc", [
+		["operator", "<<"], "END", ["punctuation", ";"],
+		["heredoc-string", "END"]
+	]],
+
+	["keyword", "print"],
+	["heredoc", [
+		["operator", "<<"],
+		["operator", "~"],
+		["string", "\"END\""],
+		["punctuation", ";"],
+
+		["heredoc-string", "  #include <a.h>\r\n  END"]
+	]],
+
+	"\r\nfoo",
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", ";"],
+	["comment", "# see <<END"],
+
+	"\r\nbar",
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	"\r\nEND\r\n",
+
+	["variable", "$r"],
+	["operator", "="],
+	["string", "q(<<END)"],
+	["punctuation", ";"],
+
+	"\r\nbaz",
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	"\r\nEND\r\n",
+
+	["keyword", "print"],
+	["operator", "<<"],
+	"NONE",
+	["punctuation", ";"],
+
+	"\r\nqux",
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["keyword", "print"],
+	["heredoc", [
+		["operator", "<<"], ["string", "\"\""], ["punctuation", ";"],
+		["heredoc-string", "ends at\r\nan empty line\r\n"]
+	]],
+
+	["keyword", "my"],
+	["variable", "$z"],
+	["punctuation", ";"],
+
+	["keyword", "print"],
+	["heredoc", [
+		["operator", "<<"], ["string", "`END`"], ["punctuation", ";"],
+		["heredoc-string", "ls\r\nEND"]
+	]],
+
+	["keyword", "print"],
+	["heredoc", [
+		["operator", "<<"], "END", ["punctuation", ";"],
+		["heredoc-string", "ENDING\r\nEND"]
+	]],
+
+	["keyword", "print"],
+	["operator", "<<"],
+	"ENDX",
+	["punctuation", ";"],
+
+	"\r\nfoo\r\nEND\r\n",
+
+	["variable", "$x"],
+	["operator", "="],
+	["number", "1"],
+	["operator", "<<"],
+	["number", "2"],
+	["punctuation", ";"],
+
+	["number", "2"],
+
+	["variable", "$x"],
+	["operator", "="],
+	["variable", "$y"],
+	["operator", "<<"],
+	" SHIFT",
+	["punctuation", ";"],
+
+	"\r\nbar",
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	"\r\nSHIFT\r\n",
+
+	["keyword", "print"],
+	["heredoc", [
+		["operator", "<<"], ["string", "\"it's\""], ["punctuation", ";"],
+		["heredoc-string", "foo\r\nit's"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for here-docs: the lines after the marker line are a string, and the rest of the marker line is code.
