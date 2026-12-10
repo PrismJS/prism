@@ -37,6 +37,14 @@
 	content: attr(data-continuation-prompt);
 }
 
+/*
+ * Line Numbers places its rows to the left of the first line box of <code>.
+ * In an inline <code>, that box starts after the floated prompt, so the rows would cover the prompt.
+ */
+.command-line.line-numbers > code {
+	display: block;
+}
+
 .command-line span.token.output {
 	/* Make shell output lines a bit lighter to distinguish them from shell commands */
 	opacity: 0.7;
