@@ -11,21 +11,32 @@ import { resolve, tokenizeByNamedGroups } from './util.js';
  * @param {LinkedListHeadNode<string | Token> | LinkedListMiddleNode<string | Token>} startNode
  * @param {number} startPos
  * @param {RematchOptions} [rematch]
+ * @param {Map<RegExp, Search>} [searches] The last search of each greedy pattern in `text`
+ * @param {Pending[]} [pending] Tokens whose content waits for an inside grammar or named groups
  * @returns {void}
  */
-export function _matchGrammar (text, tokenList, grammar, startNode, startPos, rematch) {
+export function _matchGrammar (
+	text,
+	tokenList,
+	grammar,
+	startNode,
+	startPos,
+	rematch,
+	searches = new Map(),
+	pending = []
+) {
 	const prism = this ?? singleton;
 
 	// @ts-ignore
 	grammar = resolve.call(prism, grammar);
 
-	for (const token in grammar) {
+	tokens: for (const token in grammar) {
 		const tokenValue = grammar[token];
 		if (
 			!grammar.hasOwnProperty(token) ||
 			token.startsWith('$') ||
 			!tokenValue ||
-			typeof tokenValue === 'function' // functional tokens ($inside for now) are handled on L170, and we should ignore them in all other cases
+			typeof tokenValue === 'function' // functional tokens ($inside for now) are handled on L235, and we should ignore them in all other cases
 		) {
 			continue;
 		}
@@ -71,7 +82,7 @@ export function _matchGrammar (text, tokenList, grammar, startNode, startPos, re
 
 				if (tokenList.length > text.length) {
 					// Something went terribly wrong, ABORT, ABORT!
-					return;
+					break tokens;
 				}
 
 				if (str instanceof Token) {
@@ -83,7 +94,7 @@ export function _matchGrammar (text, tokenList, grammar, startNode, startPos, re
 				let match = null;
 
 				if (greedy) {
-					match = matchPattern(pattern, pos, text, lookbehind);
+					match = matchGreedy(pattern, pos, text, lookbehind, searches);
 					if (!match || match.index >= text.length) {
 						break;
 					}
@@ -94,6 +105,12 @@ export function _matchGrammar (text, tokenList, grammar, startNode, startPos, re
 
 					// find the node that contains the match
 					p += currentNode.value.length;
+					// Rematching walks to the same match many times, so start where the last walk stopped
+					let search = /** @type {Search} */ (searches.get(pattern));
+					if (search.node?.prev && search.start <= from) {
+						currentNode = search.node;
+						p = search.start + currentNode.value.length;
+					}
 					while (from >= p) {
 						currentNode = currentNode.next;
 						if (currentNode.next === null) {
@@ -106,6 +123,8 @@ export function _matchGrammar (text, tokenList, grammar, startNode, startPos, re
 					// adjust pos (and p)
 					p -= currentNode.value.length;
 					pos = p;
+					search.node = currentNode;
+					search.start = p;
 
 					// the current node is a Token, then the match starts inside another Token, which is invalid
 					if (currentNode.value instanceof Token) {
@@ -136,9 +155,6 @@ export function _matchGrammar (text, tokenList, grammar, startNode, startPos, re
 				const from = greedy ? match.index - pos : match.index;
 				const matchStr = match[0];
 
-				/** @type {TokenStream | string} */
-				let content = matchStr;
-
 				const before = str.slice(0, from);
 				const after = str.slice(from + matchStr.length);
 
@@ -155,6 +171,55 @@ export function _matchGrammar (text, tokenList, grammar, startNode, startPos, re
 				}
 
 				tokenList.removeRange(removeFrom, removeCount);
+
+				const wrapped = new Token(token, matchStr, alias, matchStr);
+				currentNode = tokenList.addAfter(removeFrom, wrapped);
+
+				if (insideGrammar || match.groups) {
+					// A later greedy match can swallow this token, so its content waits until all of `text` is matched
+					pending.push({ node: currentNode, match, insideGrammar });
+				}
+
+				if (after) {
+					tokenList.addAfter(currentNode, after);
+				}
+
+				if (removeCount > 1) {
+					// at least one Token object was removed, so we have to do some rematching
+					// this can only happen if the current pattern is greedy
+
+					/** @type {RematchOptions} */
+					const nestedRematch = {
+						cause: `${token},${j}`,
+						reach,
+					};
+					_matchGrammar.call(
+						prism,
+						text,
+						tokenList,
+						grammar,
+						currentNode.prev,
+						pos,
+						nestedRematch,
+						searches,
+						pending
+					);
+
+					// the reach might have been extended because of the rematching
+					if (rematch && nestedRematch.reach > rematch.reach) {
+						rematch.reach = nestedRematch.reach;
+					}
+				}
+			}
+		}
+	}
+
+	if (!rematch) {
+		for (const { node, match, insideGrammar } of pending) {
+			// A node that left the list has no `prev`
+			if (node.prev) {
+				/** @type {TokenStream | string} */
+				let content = match[0];
 
 				const byGroups = match.groups ? tokenizeByNamedGroups(match) : null;
 				if (byGroups?.some(arg => typeof arg === 'object')) {
@@ -191,40 +256,39 @@ export function _matchGrammar (text, tokenList, grammar, startNode, startPos, re
 					content = tokenize.call(prism, content, insideGrammar);
 				}
 
-				const wrapped = new Token(token, content, alias, matchStr);
-				currentNode = tokenList.addAfter(removeFrom, wrapped);
-
-				if (after) {
-					tokenList.addAfter(currentNode, after);
-				}
-
-				if (removeCount > 1) {
-					// at least one Token object was removed, so we have to do some rematching
-					// this can only happen if the current pattern is greedy
-
-					/** @type {RematchOptions} */
-					const nestedRematch = {
-						cause: `${token},${j}`,
-						reach,
-					};
-					_matchGrammar.call(
-						prism,
-						text,
-						tokenList,
-						grammar,
-						currentNode.prev,
-						pos,
-						nestedRematch
-					);
-
-					// the reach might have been extended because of the rematching
-					if (rematch && nestedRematch.reach > rematch.reach) {
-						rematch.reach = nestedRematch.reach;
-					}
-				}
+				/** @type {Token} */ (node.value).content = content;
 			}
 		}
 	}
+}
+
+/**
+ * Searches `text` for a greedy pattern from `pos`, reusing an earlier search that covers `pos`.
+ *
+ * A search from `pos` that finds a match at `index` proves that no match starts in between.
+ * So a later search from anywhere in that range finds the same match.
+ * A sticky pattern tries only its start position, so its search proves nothing.
+ *
+ * @param {RegExp} pattern
+ * @param {number} pos
+ * @param {string} text
+ * @param {boolean} lookbehind
+ * @param {Map<RegExp, Search>} searches
+ */
+function matchGreedy (pattern, pos, text, lookbehind, searches) {
+	let last = searches.get(pattern);
+	if (last && last.pos <= pos && pos <= last.index && !pattern.sticky) {
+		return matchPattern(pattern, last.index, text, lookbehind);
+	}
+
+	let match = matchPattern(pattern, pos, text, lookbehind);
+	// `matchPattern` moves `index` past the lookbehind group, but the search found the match where the group starts
+	let index = text.length;
+	if (match) {
+		index = match.index - (lookbehind && match[1] ? match[1].length : 0);
+	}
+	searches.set(pattern, { pos, index, node: null, start: 0 });
+	return match;
 }
 
 /**
@@ -262,6 +326,21 @@ function toGrammarToken (pattern) {
  * @typedef {object} RematchOptions
  * @property {string} cause
  * @property {number} reach
+ */
+
+/**
+ * @typedef {object} Search
+ * @property {number} pos Where the search started
+ * @property {number} index Where its match starts, or the end of the text if it found none
+ * @property {LinkedListMiddleNode<string | Token> | null} node The node where the last walk stopped
+ * @property {number} start Where that node starts
+ */
+
+/**
+ * @typedef {object} Pending
+ * @property {LinkedListMiddleNode<string | Token>} node
+ * @property {RegExpExecArray} match
+ * @property {Grammar | Function | undefined} insideGrammar
  */
 
 /**
