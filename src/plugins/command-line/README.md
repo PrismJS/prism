@@ -82,7 +82,7 @@ You can configure the plugin to handle multi-line commands. This can be done in 
 ## Default Use Without Output
 
 ```html
-<pre class="command-line">
+<pre class="command-line language-bash">
 ```
 
 ```bash { .command-line }
@@ -94,7 +94,7 @@ vim vimrc
 ## Root User Without Output
 
 ```html
-<pre class="command-line"
+<pre class="command-line language-bash"
      data-user="root"
      data-host="localhost">
 ```
@@ -108,7 +108,7 @@ vi php.ini
 ## Non-Root User With Output
 
 ```html
-<pre class="command-line"
+<pre class="command-line language-bash"
      data-user="chris"
      data-host="remotehost"
      data-output="2, 4-8">
@@ -128,7 +128,7 @@ drwxr--r-x  45 chris  chris     92 Feb 14 11:10 ..
 ## Windows PowerShell With Output
 
 ```html
-<pre class="command-line"
+<pre class="command-line language-powershell"
      data-prompt="PS C:\Users\Chris>"
      data-output="2-19">
 ```
@@ -158,7 +158,7 @@ d-r--        10/14/2015   5:06 PM            Videos
 ## Line continuation with Output (bash)
 
 ```html
-<pre class="command-line"
+<pre class="command-line language-bash"
      data-filter-output="(out)"
      data-continuation-str="\" >
 ```
@@ -177,7 +177,7 @@ echo "goodbye"
 ## Line continuation with Output (PowerShell)
 
 ```html
-<pre class="command-line"
+<pre class="command-line language-powershell"
      data-prompt="ps c:\users\chris>"
      data-continuation-prompt=">>"
      data-filter-output="(out)"
@@ -195,7 +195,7 @@ Write-Host 'Goodbye from PowerShell!'
 ## Line continuation using prefix (MySQL/SQL)
 
 ```html
-<pre class="command-line"
+<pre class="command-line language-sql"
      data-prompt="mysql>"
      data-continuation-prompt="->"
      data-filter-output="(out)"
