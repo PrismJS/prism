@@ -2,6 +2,11 @@
 export default {
 	id: 'perl',
 	grammar () {
+		// Quote-like operator names are plain names, not operators, in
+		// `$s`, `$#m`, `&y`, `$o->y`, `sub qr`, `s => 1`, `$h{m}` and `tr_x`
+		const notName = /(?<![$@%*]#?|(?<!&)&|->|\bsub\s+)\b/.source;
+		const opEnd = /(?!\w|\s*(?:=>|\}))\s*/.source;
+
 		const brackets =
 			/(?:\((?:[^()\\]|\\[\s\S])*\)|\{(?:[^{}\\]|\\[\s\S])*\}|\[(?:[^[\]\\]|\\[\s\S])*\]|<(?:[^<>\\]|\\[\s\S])*>)/
 				.source;
@@ -24,7 +29,9 @@ export default {
 			'string': [
 				{
 					pattern: RegExp(
-						/\b(?:q|qq|qw|qx)(?![a-zA-Z0-9])\s*/.source +
+						notName +
+							/(?:q|qq|qw|qx)/.source +
+							opEnd +
 							'(?:' +
 							[
 								// q/.../
@@ -61,7 +68,9 @@ export default {
 			'regex': [
 				{
 					pattern: RegExp(
-						/\b(?:m|qr)(?![a-zA-Z0-9])\s*/.source +
+						notName +
+							/(?:m|qr)/.source +
+							opEnd +
 							'(?:' +
 							[
 								// m/.../
@@ -86,17 +95,19 @@ export default {
 				// The lookbehinds prevent -s from breaking
 				{
 					pattern: RegExp(
-						/(^|[^-])\b(?:s|tr|y)(?![a-zA-Z0-9])\s*/.source +
+						/(?<!-)/.source +
+							notName +
+							/(?:s|tr|y)/.source +
+							opEnd +
 							'(?:' +
 							[
 								// s/.../.../
-								// @ts-expect-error TS(2532): Ignore the non-existent capturing group error.
-								/([^a-zA-Z0-9\s{([<])(?:(?!\2)[^\\]|\\[\s\S])*\2(?:(?!\2)[^\\]|\\[\s\S])*\2/ // eslint-disable-line regexp/strict
+								/([^a-zA-Z0-9\s{([<])(?:(?!\1)[^\\]|\\[\s\S])*\1(?:(?!\1)[^\\]|\\[\s\S])*\1/
 									.source,
 
 								// s a...a...a
 								// @ts-expect-error TS(2532): Ignore the non-existent capturing group error.
-								/([a-zA-Z0-9])(?:(?!\3)[^\\]|\\[\s\S])*\3(?:(?!\3)[^\\]|\\[\s\S])*\3/ // eslint-disable-line regexp/strict
+								/([a-zA-Z0-9])(?:(?!\2)[^\\]|\\[\s\S])*\2(?:(?!\2)[^\\]|\\[\s\S])*\2/ // eslint-disable-line regexp/strict
 									.source,
 
 								// s(...)(...)
@@ -109,7 +120,6 @@ export default {
 							')' +
 							/[msixpodualngcer]*/.source
 					),
-					lookbehind: true,
 					greedy: true,
 				},
 
