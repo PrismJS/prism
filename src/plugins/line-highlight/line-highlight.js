@@ -47,6 +47,67 @@ function getContentBoxTopOffset (parent, child) {
 }
 
 /**
+ * Returns a function that counts the rows that the given number of first lines of the given `<code>` take.
+ * A line that wraps takes several rows.
+ *
+ * @param {HTMLElement} code
+ * @param {number} rowHeight The height of a row in client rects.
+ * @returns {(lines: number) => number}
+ */
+function measureRows (code, rowHeight) {
+	// Earlier highlights are children of `<code>`, and their text is not code
+	const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT, node =>
+		/** @type {Text} */ (node).length && !node.parentElement?.matches('.line-highlight')
+			? NodeFilter.FILTER_ACCEPT
+			: NodeFilter.FILTER_REJECT);
+	const range = document.createRange();
+	/**
+	 * Returns the top of the row with the given character, or `undefined` when the character is not rendered.
+	 *
+	 * @param {Text} node
+	 * @param {number} index
+	 */
+	const getTop = (node, index) => {
+		range.setStart(node, index);
+		range.setEnd(node, index + 1);
+		return range.getClientRects()[0]?.top;
+	};
+
+	let node = /** @type {Text | null} */ (walker.nextNode());
+	const origin = node && getTop(node, 0);
+	if (!node || origin == null) {
+		return lines => lines;
+	}
+
+	/**
+	 * The last character of each line: its line break, or the last character of the code.
+	 *
+	 * @type {[Text, number][]}
+	 */
+	const ends = [];
+	let last = node;
+	for (; node; node = /** @type {Text | null} */ (walker.nextNode())) {
+		for (const { index } of node.data.matchAll(/\n/g)) {
+			ends.push([node, index]);
+		}
+		last = node;
+	}
+	ends.push([last, last.length - 1]);
+
+	return function rows (lines) {
+		const end = ends[Math.min(lines, ends.length) - 1];
+		if (!end) {
+			// Lines before the first one, e.g. below `data-line-offset`, stay above the code
+			return lines;
+		}
+
+		const top = getTop(...end);
+		// A line that is not rendered takes no rows
+		return top === undefined ? rows(lines - 1) : Math.round((top - origin) / rowHeight) + 1;
+	};
+}
+
+/**
  * Returns whether the given element has the given class.
  *
  * @param {Element} element
@@ -145,6 +206,16 @@ export class LineHighlight {
 				? 0
 				: getContentBoxTopOffset(pre, codeElement);
 
+		// Lines that wrap take several rows, so the rows have to be measured.
+		// Client rects follow the transforms of the ancestors, e.g. a scaled slide, and `line-height` does not.
+		const rows =
+			!lineNumbers && codeElement && getComputedStyle(codeElement).textWrapMode === 'wrap'
+				? measureRows(
+						codeElement,
+						(lineHeight * pre.getBoundingClientRect().height) / pre.offsetHeight
+					)
+				: (/** @type {number} */ lines) => lines;
+
 		ranges.forEach(currentRange => {
 			const range = currentRange.split('-');
 
@@ -187,6 +258,9 @@ export class LineHighlight {
 				}
 			}
 			else {
+				const top = rows(start - offset - 1);
+				const bottom = rows(end - offset);
+
 				mutateActions.push(() => {
 					line.setAttribute('data-start', String(start));
 
@@ -194,9 +268,9 @@ export class LineHighlight {
 						line.setAttribute('data-end', String(end));
 					}
 
-					line.style.top = `${(start - offset - 1) * lineHeight + codePreOffset}px`;
+					line.style.top = `${top * lineHeight + codePreOffset}px`;
 
-					line.textContent = new Array(end - start + 2).join(' \n');
+					line.textContent = ' \n'.repeat(bottom - top);
 				});
 			}
 
