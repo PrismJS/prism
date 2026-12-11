@@ -1,0 +1,14 @@
+// a line comment
+/* a block
+comment */
+
+----------------------------------------------------
+
+[
+	["comment", "// a line comment"],
+	["comment", "/* a block\r\ncomment */"]
+]
+
+----------------------------------------------------
+
+Checks for line and block comments.

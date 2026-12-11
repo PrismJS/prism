@@ -1,0 +1,85 @@
+<bx:http url="https://example.com/#path#" method='get' result=r />
+<bx:else>
+</bx:if>
+<bx:loop array="#a#" index="i">
+
+----------------------------------------------------
+
+[
+	["bx-tag", [
+		["tag", [
+			["punctuation", "<"],
+			["namespace", "bx:"],
+			"http"
+		]],
+		["attr-name", "url"],
+		["punctuation", "="],
+		["attr-value", [
+			["punctuation", "\""],
+			"https://example.com/",
+			["interpolation", [
+				["interpolation-punctuation", "#"],
+				["expression", ["path"]],
+				["interpolation-punctuation", "#"]
+			]],
+			["punctuation", "\""]
+		]],
+		["attr-name", "method"],
+		["punctuation", "="],
+		["attr-value", [
+			["punctuation", "'"],
+			"get",
+			["punctuation", "'"]
+		]],
+		["attr-name", "result"],
+		["punctuation", "="],
+		["attr-value", ["r"]],
+		["punctuation", "/>"]
+	]],
+	["bx-tag", [
+		["tag", [
+			["punctuation", "<"],
+			["namespace", "bx:"],
+			"else"
+		]],
+		["punctuation", ">"]
+	]],
+	["bx-tag", [
+		["tag", [
+			["punctuation", "</"],
+			["namespace", "bx:"],
+			"if"
+		]],
+		["punctuation", ">"]
+	]],
+	["bx-tag", [
+		["tag", [
+			["punctuation", "<"],
+			["namespace", "bx:"],
+			"loop"
+		]],
+		["attr-name", "array"],
+		["punctuation", "="],
+		["attr-value", [
+			["punctuation", "\""],
+			["interpolation", [
+				["interpolation-punctuation", "#"],
+				["expression", ["a"]],
+				["interpolation-punctuation", "#"]
+			]],
+			["punctuation", "\""]
+		]],
+		["attr-name", "index"],
+		["punctuation", "="],
+		["attr-value", [
+			["punctuation", "\""],
+			"i",
+			["punctuation", "\""]
+		]],
+		["punctuation", ">"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for components and their attributes.

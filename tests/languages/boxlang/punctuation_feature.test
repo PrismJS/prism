@@ -1,0 +1,22 @@
+{ } [ ] ( ) ; , . : ...
+
+----------------------------------------------------
+
+[
+	["punctuation", "{"],
+	["punctuation", "}"],
+	["punctuation", "["],
+	["punctuation", "]"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", ";"],
+	["punctuation", ","],
+	["punctuation", "."],
+	["punctuation", ":"],
+	["operator", ".."],
+	["punctuation", "."]
+]
+
+----------------------------------------------------
+
+Checks for punctuation.

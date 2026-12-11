@@ -1,0 +1,153 @@
+a = "#a##b#"
+b = "x ## y #c#"
+c = "##"
+d = "#variables.port##arguments.path#"
+e = 'it''s ##1 #name#'
+f = "  ###idx#: #doc#"
+g = "*""#key#"
+h = ""
+i = ''
+j = "a####b#c#"
+
+----------------------------------------------------
+
+[
+	"a ",
+	["operator", "="],
+	["string", [
+		"\"",
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["a"]],
+			["interpolation-punctuation", "#"]
+		]],
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["b"]],
+			["interpolation-punctuation", "#"]
+		]],
+		"\""
+	]],
+
+	"\r\nb ",
+	["operator", "="],
+	["string", [
+		"\"x ",
+		["escape", "##"],
+		" y ",
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["c"]],
+			["interpolation-punctuation", "#"]
+		]],
+		"\""
+	]],
+
+	"\r\nc ",
+	["operator", "="],
+	["string", [
+		"\"",
+		["escape", "##"],
+		"\""
+	]],
+
+	"\r\nd ",
+	["operator", "="],
+	["string", [
+		"\"",
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", [
+				["scope", "variables"],
+				["punctuation", "."],
+				"port"
+			]],
+			["interpolation-punctuation", "#"]
+		]],
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", [
+				["scope", "arguments"],
+				["punctuation", "."],
+				"path"
+			]],
+			["interpolation-punctuation", "#"]
+		]],
+		"\""
+	]],
+
+	"\r\ne ",
+	["operator", "="],
+	["string", [
+		"'it",
+		["escape", "''"],
+		"s ",
+		["escape", "##"],
+		"1 ",
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["name"]],
+			["interpolation-punctuation", "#"]
+		]],
+		"'"
+	]],
+
+	"\r\nf ",
+	["operator", "="],
+	["string", [
+		"\"  ",
+		["escape", "##"],
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["idx"]],
+			["interpolation-punctuation", "#"]
+		]],
+		": ",
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["doc"]],
+			["interpolation-punctuation", "#"]
+		]],
+		"\""
+	]],
+
+	"\r\ng ",
+	["operator", "="],
+	["string", [
+		"\"*",
+		["escape", "\"\""],
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["key"]],
+			["interpolation-punctuation", "#"]
+		]],
+		"\""
+	]],
+
+	"\r\nh ",
+	["operator", "="],
+	["string", ["\"\""]],
+
+	"\r\ni ",
+	["operator", "="],
+	["string", ["''"]],
+
+	"\r\nj ",
+	["operator", "="],
+	["string", [
+		"\"a",
+		["escape", "##"],
+		["escape", "##"],
+		"b",
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["c"]],
+			["interpolation-punctuation", "#"]
+		]],
+		"\""
+	]]
+]
+
+----------------------------------------------------
+
+In strings `##` is an escaped hash, except where it closes one interpolation and opens the next one: `#a##b#` is two interpolations. In a run of hashes the pairs are escapes and an odd leftover hash opens an interpolation: `###idx#` is `##` and `#idx#`. The quotes of the string itself are not escapes, so `""` is an empty string.
