@@ -22,10 +22,8 @@
 			["latte", [
 				["delimiter", "{"],
 				["latte-tag", "link"],
+				["unquoted-string", "Post:show"],
 				["php", [
-					"Post",
-					["punctuation", ":"],
-					["class-name", "show"],
 					["variable", "$post"],
 					["operator", "->"],
 					["property", "id"]
