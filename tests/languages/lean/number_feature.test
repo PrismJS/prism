@@ -1,0 +1,42 @@
+0 42 1_000_000
+3.14 1e10 6.02e-23 2.5E+3
+0b1010 0B11 0o17 0xFF 0XdeadBEEF 0x_ff
+x1 h.1 h.1.2 (a, b).2
+α1 h'1 x₁
+1...5
+
+----------------------------------------------------
+
+[
+	["number", "0"],
+	["number", "42"],
+	["number", "1_000_000"],
+
+	["number", "3.14"],
+	["number", "1e10"],
+	["number", "6.02e-23"],
+	["number", "2.5E+3"],
+
+	["number", "0b1010"],
+	["number", "0B11"],
+	["number", "0o17"],
+	["number", "0xFF"],
+	["number", "0XdeadBEEF"],
+	["number", "0x_ff"],
+
+	"\r\nx1 h.1 h.1.2 ",
+	["punctuation", "("],
+	"a",
+	["punctuation", ","],
+	" b",
+	["punctuation", ")"],
+	".2\r\nα1 h'1 x₁\r\n",
+
+	["number", "1"],
+	["operator", "..."],
+	["number", "5"]
+]
+
+----------------------------------------------------
+
+Numbers. Digits inside a name or after a projection dot, as in `h.1`, are not numbers.

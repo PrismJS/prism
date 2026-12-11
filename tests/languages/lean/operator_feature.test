@@ -1,0 +1,100 @@
+:= :: .. ...
++ - * / % ^ ++ == != < > <= >= && || = => -> <- |> <| <|> >>= <$> |||  &&& ^^^ ~~~ <<< >>>
+← → ↔ ↦ ∘ × ∧ ∨ ¬ ≠ ≤ ≥ ∣ ∈ ∉ ⊆ ⊂ ⊇ ⊃ ∪ ∩ • ≈ ≍ ▸ ⊕ \ ⁻¹
+<;> ↑x ⇑f ↥s
+!b xs[i]! get! x
+x'! h₁! ![1, 2]
+
+----------------------------------------------------
+
+[
+	["operator", ":="],
+	["operator", "::"],
+	["operator", ".."],
+	["operator", "..."],
+
+	["operator", "+"],
+	["operator", "-"],
+	["operator", "*"],
+	["operator", "/"],
+	["operator", "%"],
+	["operator", "^"],
+	["operator", "++"],
+	["operator", "=="],
+	["operator", "!="],
+	["operator", "<"],
+	["operator", ">"],
+	["operator", "<="],
+	["operator", ">="],
+	["operator", "&&"],
+	["operator", "||"],
+	["operator", "="],
+	["operator", "=>"],
+	["operator", "->"],
+	["operator", "<-"],
+	["operator", "|>"],
+	["operator", "<|"],
+	["operator", "<|>"],
+	["operator", ">>="],
+	["operator", "<$>"],
+	["operator", "|||"],
+	["operator", "&&&"],
+	["operator", "^^^"],
+	["operator", "~~~"],
+	["operator", "<<<"],
+	["operator", ">>>"],
+
+	["operator", "←"],
+	["operator", "→"],
+	["operator", "↔"],
+	["operator", "↦"],
+	["operator", "∘"],
+	["operator", "×"],
+	["operator", "∧"],
+	["operator", "∨"],
+	["operator", "¬"],
+	["operator", "≠"],
+	["operator", "≤"],
+	["operator", "≥"],
+	["operator", "∣"],
+	["operator", "∈"],
+	["operator", "∉"],
+	["operator", "⊆"],
+	["operator", "⊂"],
+	["operator", "⊇"],
+	["operator", "⊃"],
+	["operator", "∪"],
+	["operator", "∩"],
+	["operator", "•"],
+	["operator", "≈"],
+	["operator", "≍"],
+	["operator", "▸"],
+	["operator", "⊕"],
+	["operator", "\\"],
+	["operator", "⁻¹"],
+
+	["operator", "<;>"],
+	["operator", "↑"],
+	"x ",
+	["operator", "⇑"],
+	"f ",
+	["operator", "↥"],
+	"s\r\n",
+
+	["operator", "!"],
+	"b xs",
+	["punctuation", "["],
+	"i",
+	["punctuation", "]"],
+	["operator", "!"],
+	" get! x\r\nx'! h₁! !",
+	["punctuation", "["],
+	["number", "1"],
+	["punctuation", ","],
+	["number", "2"],
+	["punctuation", "]"]
+]
+
+----------------------------------------------------
+
+Operators from the Lean core notation.
