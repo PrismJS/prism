@@ -224,11 +224,12 @@ export default {
 			// The first argument of queryExecute( "SELECT ..." ) or queryExecute( sql = "SELECT ..." ) is SQL
 			'sql-string': {
 				pattern: RegExp(
-					/(?<=\bqueryExecute\s*\(\s*(?:sql\s*=\s*)?)(?:<dq>|<sq>)/.source
+					/(\bqueryExecute\s*\(\s*(?:sql\s*=\s*)?)(?:<dq>|<sq>)/.source
 						.replace(/<dq>/g, () => stringTokens[0].pattern.source)
 						.replace(/<sq>/g, () => stringTokens[1].pattern.source),
 					'i'
 				),
+				lookbehind: true,
 				greedy: true,
 				inside: {
 					'language-sql': {
@@ -265,10 +266,11 @@ export default {
 			// class extends="Base" implements="IFoo" {  and  class Foo {  and  interface {
 			'class-header': {
 				pattern: RegExp(
-					/(?<=(?:^|[^\w$.])(?:class|interface)(?![\w$]))/.source +
+					/((?:^|[^\w$.])(?:class|interface)(?![\w$]))/.source +
 						/(?:[^{};"']|"[^"]*"|'[^']*')+(?=\{)/.source,
 					'i'
 				),
+				lookbehind: true,
 				greedy: true,
 				inside: {
 					'quoted-string': regionStrings,
@@ -287,10 +289,11 @@ export default {
 			// property name="foo" type="string" default="bar";
 			'property-attributes': {
 				pattern: RegExp(
-					/(?<=(?:^|[^\w$.])property(?![\w$]))/.source +
+					/((?:^|[^\w$.])property(?![\w$]))/.source +
 						/(?:[^;{}"']|"[^"]*"|'[^']*')+/.source,
 					'i'
 				),
+				lookbehind: true,
 				greedy: true,
 				inside: {
 					...attributeTypeTokens,
@@ -303,11 +306,12 @@ export default {
 			// function foo() output=false hint="..." {
 			'function-attributes': {
 				pattern: RegExp(
-					`(?<=(?:^|[^\\w$.])function(?:\\s+${id})?\\s*${parens})` +
+					`((?:^|[^\\w$.])function(?:\\s+${id})?\\s*${parens})` +
 						`(?:\\s+${attrNameSource}(?:\\s*[=:](?!:)\\s*(?:${attrValue}))?)+` +
 						/(?=\s*\{)/.source,
 					'i'
 				),
+				lookbehind: true,
 				greedy: true,
 				inside: {
 					...attributeTypeTokens,
@@ -320,10 +324,11 @@ export default {
 			// bx:http url="..." method="get" {
 			'component-attributes': {
 				pattern: RegExp(
-					/(?<=\bbx:[a-z_][\w-]*)/.source +
+					/(\bbx:[a-z_][\w-]*)/.source +
 						`(?:\\s+${attrNameSource}(?:\\s*=\\s*(?:${attrValue}))?)+`,
 					'i'
 				),
+				lookbehind: true,
 				greedy: true,
 				inside: {
 					...attributeTypeTokens,
@@ -337,9 +342,10 @@ export default {
 			// The type can be any class name or path.
 			'function-parameters': {
 				pattern: RegExp(
-					/(?<=(?:^|[^\w$.])function(?![\w$]))/.source + `(?:\\s+${id})?\\s*` + parens,
+					/((?:^|[^\w$.])function(?![\w$]))/.source + `(?:\\s+${id})?\\s*` + parens,
 					'i'
 				),
+				lookbehind: true,
 				greedy: true,
 				inside: {
 					'function-name': {
@@ -350,12 +356,13 @@ export default {
 					'parameter-type': {
 						alias: 'class-name',
 						pattern: RegExp(
-							/(?<=(?:\(|,)\s*(?:required\s+)?)(?!(?:default|required)(?![\w$]))/
+							/((?:\(|,)\s*(?:required\s+)?)(?!(?:default|required)(?![\w$]))/
 								.source +
 								type +
 								`(?=\\s+(?!(?:default|required)(?![\\w$]))[a-z_$])`,
 							'i'
 						),
+						lookbehind: true,
 						inside: typeInside,
 					},
 					$rest: 'boxlang',
@@ -366,12 +373,13 @@ export default {
 				// import java:foo.bar.Baz as alias; and new java:foo.Bar()
 				{
 					pattern: RegExp(
-						/(?<=\b(?:import|new)\s+)(?:<id>:(?!:))?<id>(?:\.<id>)*(?:\.\*)?(?:@<id>(?:[.-]<id>)*)?/.source.replace(
+						/(\b(?:import|new)\s+)(?:<id>:(?!:))?<id>(?:\.<id>)*(?:\.\*)?(?:@<id>(?:[.-]<id>)*)?/.source.replace(
 							/<id>/g,
 							() => id
 						),
 						'i'
 					),
+					lookbehind: true,
 					inside: {
 						'namespace': RegExp(id + '(?=[.:](?!:))', 'i'),
 						'punctuation': /[.:@*]/,
@@ -379,7 +387,8 @@ export default {
 				},
 				// class Foo {} (named local classes)
 				{
-					pattern: RegExp(/(?<=\bclass\s+)/.source + id + /(?![\w$]|\s*=)/.source, 'i'),
+					pattern: RegExp(/(\bclass\s+)/.source + id + /(?![\w$]|\s*=)/.source, 'i'),
+					lookbehind: true,
 				},
 				// String function foo() and MyClass[] function foo()
 				{
@@ -395,22 +404,25 @@ export default {
 				// var models.User user = new models.User()
 				{
 					pattern: RegExp(
-						/(?<=(?:^|[^\w$.])(?:(?:final|static|var)\s+)+)(?!(?:final|static|var)(?![\w$]))/
+						/((?:^|[^\w$.])(?:(?:final|static|var)\s+)+)(?!(?:final|static|var)(?![\w$]))/
 							.source +
 							type +
 							`(?=\\s+${id}\\s*(?:=(?![=>])|;|,|\\)|$))`,
 						'im'
 					),
+					lookbehind: true,
 					inside: typeInside,
 				},
 				// catch ( models.MyException e ) {
 				{
-					pattern: RegExp(/(?<=\bcatch\s*\(\s*)/.source + type + `(?=\\s+[a-z_$])`, 'i'),
+					pattern: RegExp(/(\bcatch\s*\(\s*)/.source + type + `(?=\\s+[a-z_$])`, 'i'),
+					lookbehind: true,
 					inside: typeInside,
 				},
 				// x castas models.User and x instanceof models.User
 				{
-					pattern: RegExp(/(?<=\b(?:castas|instanceof)\s+)/.source + type, 'i'),
+					pattern: RegExp(/(\b(?:castas|instanceof)\s+)/.source + type, 'i'),
+					lookbehind: true,
 					inside: typeInside,
 				},
 			],
@@ -425,7 +437,8 @@ export default {
 			'namespace': /\b(?:bx|java)(?=:[a-z_$])/i,
 
 			'function-definition': {
-				pattern: RegExp(/(?<=\bfunction\s+)/.source + id + /(?=\s*\()/.source, 'i'),
+				pattern: RegExp(/(\bfunction\s+)/.source + id + /(?=\s*\()/.source, 'i'),
+				lookbehind: true,
 				alias: 'function',
 			},
 
