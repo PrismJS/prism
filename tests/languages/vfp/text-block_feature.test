@@ -1,0 +1,33 @@
+TEXT TO m.var
+* Esta línea no debe mosstrarse como un  comentario ya que está dentro de un bloque.
+IF .T. && Esto también es texto.
+ENDTEXT_extra
+ENDTEXT
+* Este sí es un comentario.
+TEXT
+ENDTEXT
+text to m.otro
+"Texto" <<m.valor>> #DEFINE X
+endtext
+TEXT
+* Bloque sin terminar.
+
+----------------------------------------------------
+
+[
+	["command", "TEXT"],
+	["keyword", "TO"],
+	["variable", "m.var"],
+	["text-content", "* Esta línea no debe mosstrarse como un  comentario ya que está dentro de un bloque.\r\nIF .T. && Esto también es texto.\r\nENDTEXT_extra\r\n"],
+	["keyword", "ENDTEXT"],
+	["comment", "* Este sí es un comentario."],
+	["command", "TEXT"],
+	["keyword", "ENDTEXT"],
+	["command", "text"],
+	["keyword", "to"],
+	["variable", "m.otro"],
+	["text-content", "\"Texto\" <<m.valor>> #DEFINE X\r\n"],
+	["keyword", "endtext"],
+	["command", "TEXT"],
+	["text-content", "* Bloque sin terminar."]
+]
