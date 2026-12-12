@@ -1,0 +1,21 @@
+#!/usr/bin/env blyx
+// line comment
+/// doc comment
+//! inner doc comment
+/* block comment
+   /* nested block comment */
+   still in outer comment */
+
+----------------------------------------------------
+
+[
+	["shebang", "#!/usr/bin/env blyx"],
+	["comment", "// line comment"],
+	["comment", "/// doc comment"],
+	["comment", "//! inner doc comment"],
+	["comment", "/* block comment\r\n   /* nested block comment */\r\n   still in outer comment */"]
+]
+
+----------------------------------------------------
+
+Checks for shebangs, line comments, doc comments, and nested block comments.
