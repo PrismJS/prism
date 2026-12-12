@@ -1,13 +1,17 @@
 class Foo
 class foobar_42
 class _
+return Kind.CLASS
+if x: pass
 
 ----------------------------------------------------
 
 [
 	["keyword", "class"], ["class-name", "Foo"],
 	["keyword", "class"], ["class-name", "foobar_42"],
-	["keyword", "class"], ["class-name", "_"]
+	["keyword", "class"], ["class-name", "_"],
+	["keyword", "return"], " Kind", ["punctuation", "."], "CLASS\r\n",
+	["keyword", "if"], " x", ["punctuation", ":"], ["keyword", "pass"]
 ]
 
 ----------------------------------------------------

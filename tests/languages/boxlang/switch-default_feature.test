@@ -1,0 +1,62 @@
+switch ( x ) {
+	case 1 : {
+		break
+	}
+	default : {
+		break
+	}
+}
+default : { }
+public default string function foo() {}
+
+----------------------------------------------------
+
+[
+	["keyword", "switch"],
+	["punctuation", "("],
+	" x ",
+	["punctuation", ")"],
+	["punctuation", "{"],
+
+	["keyword", "case"],
+	["number", "1"],
+	["punctuation", ":"],
+	["punctuation", "{"],
+
+	["keyword", "break"],
+
+	["punctuation", "}"],
+
+	["keyword", "default"],
+	["punctuation", ":"],
+	["punctuation", "{"],
+
+	["keyword", "break"],
+
+	["punctuation", "}"],
+
+	["punctuation", "}"],
+
+	["keyword", "default"],
+	["punctuation", ":"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["modifier", "public"],
+	["modifier", "default"],
+	["class-name", [
+		["builtin-type", "string"]
+	]],
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "foo"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+`default` is a modifier before a declaration, but a label in a `switch`.

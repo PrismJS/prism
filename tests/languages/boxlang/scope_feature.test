@@ -1,0 +1,148 @@
+variables.a = 1
+local.x = 2
+arguments.name
+this.title
+super.init()
+static.count
+url.id = form.name
+cgi.remote_addr
+cookie.pref
+session.user
+application.name
+request.start
+server.os.name
+thread.result
+bxThread.t1
+bxFile.name
+bxHttp.statusCode
+attributes.foo
+caller.bar
+cluster.x
+client.y
+url["id"]
+url?.id
+return this
+foo.url
+url
+variables
+
+----------------------------------------------------
+
+[
+	["scope", "variables"],
+	["punctuation", "."],
+	"a ",
+	["operator", "="],
+	["number", "1"],
+
+	["scope", "local"],
+	["punctuation", "."],
+	"x ",
+	["operator", "="],
+	["number", "2"],
+
+	["scope", "arguments"],
+	["punctuation", "."],
+	"name\r\n",
+
+	["scope", "this"],
+	["punctuation", "."],
+	"title\r\n",
+
+	["scope", "super"],
+	["punctuation", "."],
+	["function", "init"],
+	["punctuation", "("],
+	["punctuation", ")"],
+
+	["scope", "static"],
+	["punctuation", "."],
+	"count\r\n",
+
+	["scope", "url"],
+	["punctuation", "."],
+	"id ",
+	["operator", "="],
+	["scope", "form"],
+	["punctuation", "."],
+	"name\r\n",
+
+	["scope", "cgi"],
+	["punctuation", "."],
+	"remote_addr\r\n",
+
+	["scope", "cookie"],
+	["punctuation", "."],
+	"pref\r\n",
+
+	["scope", "session"],
+	["punctuation", "."],
+	"user\r\n",
+
+	["scope", "application"],
+	["punctuation", "."],
+	"name\r\n",
+
+	["scope", "request"],
+	["punctuation", "."],
+	"start\r\n",
+
+	["scope", "server"],
+	["punctuation", "."],
+	"os",
+	["punctuation", "."],
+	"name\r\n",
+
+	["scope", "thread"],
+	["punctuation", "."],
+	"result\r\n",
+
+	["scope", "bxThread"],
+	["punctuation", "."],
+	"t1\r\n",
+
+	["scope", "bxFile"],
+	["punctuation", "."],
+	"name\r\n",
+
+	["scope", "bxHttp"],
+	["punctuation", "."],
+	"statusCode\r\n",
+
+	["scope", "attributes"],
+	["punctuation", "."],
+	"foo\r\n",
+
+	["scope", "caller"],
+	["punctuation", "."],
+	"bar\r\n",
+
+	["scope", "cluster"],
+	["punctuation", "."],
+	"x\r\n",
+
+	["scope", "client"],
+	["punctuation", "."],
+	"y\r\n",
+
+	["scope", "url"],
+	["punctuation", "["],
+	["string", ["\"id\""]],
+	["punctuation", "]"],
+
+	["scope", "url"],
+	["operator", "?"],
+	["punctuation", "."],
+	"id\r\n",
+
+	["keyword", "return"],
+	["scope", "this"],
+
+	"\r\nfoo",
+	["punctuation", "."],
+	"url\r\nurl\r\nvariables"
+]
+
+----------------------------------------------------
+
+Checks for scopes. A scope is only highlighted when a variable is accessed through it, and not as a member.

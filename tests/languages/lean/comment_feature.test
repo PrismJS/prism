@@ -1,0 +1,30 @@
+-- a line comment
+/- a block comment -/
+/- an outer /- nested -/ comment
+spanning lines -/
+/-- A doc comment with `code`. -/
+/-! # A module doc comment -/
+"-- not a comment"
+
+----------------------------------------------------
+
+[
+	["comment", "-- a line comment"],
+	["comment", "/- a block comment -/"],
+	["comment", "/- an outer /- nested -/ comment\r\nspanning lines -/"],
+	["doc-comment", [
+		"/--",
+		["language-markdown", " A doc comment with `code`. "],
+		"-/"
+	]],
+	["doc-comment", [
+		"/-!",
+		["language-markdown", " # A module doc comment "],
+		"-/"
+	]],
+	["string", "\"-- not a comment\""]
+]
+
+----------------------------------------------------
+
+Line, block, doc and module doc comments. Block comments nest, so the first `-/` does not end the outer comment. The text of a doc comment is Markdown.

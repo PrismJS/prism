@@ -1,0 +1,36 @@
+<p>#notInterpolated#</p>
+<style>a { color: #fff; border-color: #ccc #ddd }</style>
+
+----------------------------------------------------
+
+[
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["p"]],
+		["punctuation", ">"]
+	]],
+	"#notInterpolated#",
+	["tag", [
+		["punctuation", "</"],
+		["tag", ["p"]],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["style"]],
+		["punctuation", ">"]
+	]],
+	["style", [
+		["language-css", "a { color: #fff; border-color: #ccc #ddd }"]
+	]],
+	["tag", [
+		["punctuation", "</"],
+		["tag", ["style"]],
+		["punctuation", ">"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks that hashes are plain text outside of `<bx:output>`.

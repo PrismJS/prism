@@ -23,6 +23,7 @@ const Self = {
 			'(': ')',
 			'[': ']',
 			'{': '}',
+			'⟨': '⟩',
 		};
 
 		// The names for brace types.
@@ -32,6 +33,7 @@ const Self = {
 			'(': 'brace-round',
 			'[': 'brace-square',
 			'{': 'brace-curly',
+			'⟨': 'brace-angle',
 		};
 
 		// A map for brace aliases.
@@ -125,7 +127,7 @@ const Self = {
 			// find the braces to match
 			const toMatch = [];
 			if (isActive(code, 'match-braces')) {
-				toMatch.push('(', '[', '{');
+				toMatch.push('(', '[', '{', '⟨');
 			}
 
 			if (toMatch.length === 0) {

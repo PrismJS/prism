@@ -1,0 +1,92 @@
+<bx:query name="q" returntype="array">select 1</bx:query>
+<bx:function name="f" returntype="numeric" returnformat="json" />
+<bx:function name="g" returntype="models.User" returnformat="other" />
+
+----------------------------------------------------
+
+[
+	["query", [
+		["bx-tag", [
+			["tag", [
+				["punctuation", "<"],
+				["namespace", "bx:"],
+				"query"
+			]],
+			["attr-name", "name"],
+			["punctuation", "="],
+			["attr-value", [
+				["punctuation", "\""],
+				"q",
+				["punctuation", "\""]
+			]],
+			["attr-name", "returntype"],
+			["punctuation", "="],
+			["return-format", "\"array\""],
+			["punctuation", ">"]
+		]],
+		["keyword", "select"],
+		["number", "1"],
+		["bx-tag", [
+			["tag", [
+				["punctuation", "</"],
+				["namespace", "bx:"],
+				"query"
+			]],
+			["punctuation", ">"]
+		]]
+	]],
+	["bx-tag", [
+		["tag", [
+			["punctuation", "<"],
+			["namespace", "bx:"],
+			"function"
+		]],
+		["attr-name", "name"],
+		["punctuation", "="],
+		["attr-value", [
+			["punctuation", "\""],
+			"f",
+			["punctuation", "\""]
+		]],
+		["attr-name", "returntype"],
+		["punctuation", "="],
+		["builtin-type", "\"numeric\""],
+		["attr-name", "returnformat"],
+		["punctuation", "="],
+		["return-format", "\"json\""],
+		["punctuation", "/>"]
+	]],
+	["bx-tag", [
+		["tag", [
+			["punctuation", "<"],
+			["namespace", "bx:"],
+			"function"
+		]],
+		["attr-name", "name"],
+		["punctuation", "="],
+		["attr-value", [
+			["punctuation", "\""],
+			"g",
+			["punctuation", "\""]
+		]],
+		["attr-name", "returntype"],
+		["punctuation", "="],
+		["attr-value", [
+			["punctuation", "\""],
+			"models.User",
+			["punctuation", "\""]
+		]],
+		["attr-name", "returnformat"],
+		["punctuation", "="],
+		["attr-value", [
+			["punctuation", "\""],
+			"other",
+			["punctuation", "\""]
+		]],
+		["punctuation", "/>"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for internal types and return formats in the attributes of components.

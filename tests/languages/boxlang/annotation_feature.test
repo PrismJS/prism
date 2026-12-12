@@ -1,0 +1,32 @@
+@singleton
+@foo-bar.baz( "x" )
+foo@module
+
+----------------------------------------------------
+
+[
+	["annotation", [
+		["annotation-name", [
+			["punctuation", "@"],
+			"singleton"
+		]]
+	]],
+
+	["annotation", [
+		["annotation-name", [
+			["punctuation", "@"],
+			"foo-bar.baz"
+		]],
+		["punctuation", "("],
+		["string", ["\"x\""]],
+		["punctuation", ")"]
+	]],
+
+	"\r\nfoo",
+	["punctuation", "@"],
+	"module"
+]
+
+----------------------------------------------------
+
+Checks for annotations. A module qualifier is not an annotation.

@@ -1,0 +1,66 @@
+def hypoténuse(a, b):
+def 𝑓(x):
+class Ünï𝐶ode:
+	@_dé1._𝑓ör2
+x = a @b
+forêt = 提示符1 + idée
+名and = 名True + 名list + 名0x1f
+if　x: y　=　1
+
+----------------------------------------------------
+
+[
+	["keyword", "def"],
+	["function", "hypoténuse"],
+	["punctuation", "("],
+	"a",
+	["punctuation", ","],
+	" b",
+	["punctuation", ")"],
+	["punctuation", ":"],
+
+	["keyword", "def"],
+	["function", "𝑓"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+	["punctuation", ":"],
+
+	["keyword", "class"],
+	["class-name", "Ünï𝐶ode"],
+	["punctuation", ":"],
+
+	["decorator", [
+		"@_dé1",
+		["punctuation", "."],
+		"_𝑓ör2"
+	]],
+
+	"\r\nx ",
+	["operator", "="],
+	" a ",
+	["operator", "@"],
+	"b\r\nforêt ",
+	["operator", "="],
+	" 提示符1 ",
+	["operator", "+"],
+	" idée\r\n名and ",
+	["operator", "="],
+	" 名True ",
+	["operator", "+"],
+	" 名list ",
+	["operator", "+"],
+	" 名0x1f\r\n",
+
+	["keyword", "if"],
+	"　x",
+	["punctuation", ":"],
+	" y　",
+	["operator", "="],
+	["number", "1"]
+]
+
+----------------------------------------------------
+
+Checks for non-ASCII function, class and decorator names, for keywords, builtins and numbers inside non-ASCII names,
+and that non-ASCII whitespace and a matrix multiplication do not break highlighting.

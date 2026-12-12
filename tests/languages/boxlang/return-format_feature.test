@@ -1,0 +1,145 @@
+queryExecute( "SELECT 1", [], { returnType: "array" } )
+queryExecute( "SELECT 1", [], { "returnType": "struct" } )
+queryExecute( "SELECT 1", [], { returnType: "query" } )
+function a() returnFormat="json" {}
+function b() returnFormat='plain' {}
+function c() returnformat="wddx" {}
+x = { returnType: "other" }
+x = "json"
+bx:http returnformat="xml" {}
+
+----------------------------------------------------
+
+[
+	["function", "queryExecute"],
+	["punctuation", "("],
+	["sql-string", [
+		["string", "\""],
+		["language-sql", [
+			["keyword", "SELECT"],
+			["number", "1"]
+		]],
+		["string", "\""]
+	]],
+	["punctuation", ","],
+	["punctuation", "["],
+	["punctuation", "]"],
+	["punctuation", ","],
+	["punctuation", "{"],
+	" returnType",
+	["punctuation", ":"],
+	["return-format", "\"array\""],
+	["punctuation", "}"],
+	["punctuation", ")"],
+
+	["function", "queryExecute"],
+	["punctuation", "("],
+	["sql-string", [
+		["string", "\""],
+		["language-sql", [
+			["keyword", "SELECT"],
+			["number", "1"]
+		]],
+		["string", "\""]
+	]],
+	["punctuation", ","],
+	["punctuation", "["],
+	["punctuation", "]"],
+	["punctuation", ","],
+	["punctuation", "{"],
+	["string", ["\"returnType\""]],
+	["punctuation", ":"],
+	["return-format", "\"struct\""],
+	["punctuation", "}"],
+	["punctuation", ")"],
+
+	["function", "queryExecute"],
+	["punctuation", "("],
+	["sql-string", [
+		["string", "\""],
+		["language-sql", [
+			["keyword", "SELECT"],
+			["number", "1"]
+		]],
+		["string", "\""]
+	]],
+	["punctuation", ","],
+	["punctuation", "["],
+	["punctuation", "]"],
+	["punctuation", ","],
+	["punctuation", "{"],
+	" returnType",
+	["punctuation", ":"],
+	["return-format", "\"query\""],
+	["punctuation", "}"],
+	["punctuation", ")"],
+
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "a"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["function-attributes", [
+		["attr-name", "returnFormat"],
+		["operator", "="],
+		["return-format", "\"json\""]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "b"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["function-attributes", [
+		["attr-name", "returnFormat"],
+		["operator", "="],
+		["return-format", "'plain'"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "c"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["function-attributes", [
+		["attr-name", "returnformat"],
+		["operator", "="],
+		["return-format", "\"wddx\""]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	"\r\nx ",
+	["operator", "="],
+	["punctuation", "{"],
+	" returnType",
+	["punctuation", ":"],
+	["string", ["\"other\""]],
+	["punctuation", "}"],
+
+	"\r\nx ",
+	["operator", "="],
+	["string", ["\"json\""]],
+
+	["namespace", "bx"],
+	["punctuation", ":"],
+	"http",
+	["component-attributes", [
+		["attr-name", "returnformat"],
+		["operator", "="],
+		["return-format", "\"xml\""]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks for the internal return formats of queries and remote functions. Other strings are not highlighted.

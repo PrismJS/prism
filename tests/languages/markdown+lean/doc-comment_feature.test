@@ -1,0 +1,78 @@
+/-- Returns `n` **doubled**. -/
+def double (n : Nat) := 2 * n
+
+/-!
+# Lists
+Lemmas about `List.length`.
+-/
+
+/--
+error: Unknown identifier `bar`
+---
+info: [Meta.debug] done
+-/
+#guard_msgs in
+#check bar
+
+/-! # Tests -/
+#guard_msgs in
+#check bar
+
+----------------------------------------------------
+
+[
+	["doc-comment", [
+		"/--",
+		["language-markdown", [
+			" Returns ",
+			["code-snippet", "`n`"],
+			["bold", [["punctuation", "**"], ["content", ["doubled"]], ["punctuation", "**"]]],
+			". "
+		]],
+		"-/"
+	]],
+	["keyword", "def"],
+	["function", "double"],
+	["punctuation", "("],
+	"n ",
+	["punctuation", ":"],
+	" Nat",
+	["punctuation", ")"],
+	["operator", ":="],
+	["number", "2"],
+	["operator", "*"],
+	" n\r\n\r\n",
+
+	["doc-comment", [
+		"/-!",
+		["language-markdown", [
+			["title", [["punctuation", "#"], " Lists"]],
+			"\r\nLemmas about ",
+			["code-snippet", "`List.length`"],
+			".\r\n"
+		]],
+		"-/"
+	]],
+
+	["comment", "/--\r\nerror: Unknown identifier `bar`\r\n---\r\ninfo: [Meta.debug] done\r\n-/"],
+	["keyword", "#guard_msgs"],
+	["keyword", "in"],
+	["keyword", "#check"],
+	" bar\r\n\r\n",
+
+	["doc-comment", [
+		"/-!",
+		["language-markdown", [
+			["title", [["punctuation", "#"], " Tests "]]
+		]],
+		"-/"
+	]],
+	["keyword", "#guard_msgs"],
+	["keyword", "in"],
+	["keyword", "#check"],
+	" bar"
+]
+
+----------------------------------------------------
+
+Doc comments are Markdown, so code, emphasis and headings inside them are highlighted. The expected output of `#guard_msgs` is plain text, but a module doc before it is still Markdown, because only a `/--` doc comment can hold the expected output.

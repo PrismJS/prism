@@ -236,6 +236,17 @@
 			},
 			"owner": "RunDevelopment"
 		},
+		"boxlang": {
+			"title": "BoxLang",
+			"aliasTitles": {
+				"bxs": "BoxLang Script"
+			},
+			"owner": "lmajano"
+		},
+		"boxlang-template": {
+			"title": "BoxLang Template",
+			"owner": "lmajano"
+		},
 		"bqn": {
 			"title": "BQN",
 			"owner": "yewscion"
@@ -704,6 +715,10 @@
 			"title": "Latte",
 			"owner": "nette"
 		},
+		"lean": {
+			"title": "Lean",
+			"owner": "tomaz1502"
+		},
 		"less": {
 			"title": "Less",
 			"owner": "Golmote"
@@ -1078,6 +1093,9 @@
 		"robotframework": {
 			"title": "Robot Framework",
 			"owner": "RunDevelopment"
+		},
+		"rql": {
+			"title": "RQL (RavenDB)"
 		},
 		"ruby": {
 			"title": "Ruby",

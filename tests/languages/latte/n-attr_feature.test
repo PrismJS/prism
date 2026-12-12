@@ -15,10 +15,8 @@
 			["attr-value", [
 				["punctuation", "="],
 				["punctuation", "\""],
+				["unquoted-string", "Post:show"],
 				["php", [
-					"Post",
-					["punctuation", ":"],
-					["class-name", "show"],
 					["variable", "$post"],
 					["operator", "->"],
 					["property", "id"]
@@ -43,10 +41,8 @@
 			["attr-value", [
 				["punctuation", "="],
 				["punctuation", "\""],
+				["unquoted-string", "Post:show"],
 				["php", [
-					"Post",
-					["punctuation", ":"],
-					["class-name", "show"],
 					["variable", "$post"],
 					["operator", "->"],
 					["property", "id"]

@@ -1,0 +1,23 @@
+Foo(Bar @default = null, int @class);
+
+----------------------------------------------------
+
+[
+	["function", "Foo"],
+	["punctuation", "("],
+	["class-name", ["Bar"]],
+	" @default ",
+	["operator", "="],
+	["keyword", "null"],
+	["punctuation", ","],
+	["class-name", [
+		["keyword", "int"]
+	]],
+	" @class",
+	["punctuation", ")"],
+	["punctuation", ";"]
+]
+
+----------------------------------------------------
+
+The `@` prefix turns a keyword into an identifier. See #3764.

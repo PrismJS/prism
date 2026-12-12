@@ -1,0 +1,17 @@
+`Nat.add
+``Lean.Option
+`«weird name».foo
+`(term)
+
+----------------------------------------------------
+
+[
+	["symbol", "`Nat.add"],
+	["symbol", "``Lean.Option"],
+	["symbol", "`«weird name».foo"],
+	"\r\n`", ["punctuation", "("], "term", ["punctuation", ")"]
+]
+
+----------------------------------------------------
+
+Name literals. A backquote before a parenthesis starts a syntax quotation, not a name.

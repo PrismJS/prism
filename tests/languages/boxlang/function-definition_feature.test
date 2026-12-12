@@ -1,0 +1,153 @@
+function run( numeric a = calc( 1, max( 2, 3 ) ), string b = "x" ) {}
+function stats( /* the id */ id, // the name
+	name ) {}
+class Foo {
+	function bar() {}
+}
+property name="tag" class="css-class" type="string";
+@singleton
+class extends="Base" {}
+
+function deep( a = f( g( h( i( j( 1 ) ) ) ) ) ) {}
+function broken( a = "x ) {}
+class Local
+
+----------------------------------------------------
+
+[
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "run"],
+		["punctuation", "("],
+		["parameter-type", [
+			["builtin-type", "numeric"]
+		]],
+		" a ",
+		["operator", "="],
+		["function", "calc"],
+		["punctuation", "("],
+		["number", "1"],
+		["punctuation", ","],
+		["function", "max"],
+		["punctuation", "("],
+		["number", "2"],
+		["punctuation", ","],
+		["number", "3"],
+		["punctuation", ")"],
+		["punctuation", ")"],
+		["punctuation", ","],
+		["parameter-type", [
+			["builtin-type", "string"]
+		]],
+		" b ",
+		["operator", "="],
+		["quoted-string", ["\"x\""]],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "stats"],
+		["punctuation", "("],
+		["comment", "/* the id */"],
+		" id",
+		["punctuation", ","],
+		["comment", "// the name"],
+
+		"\r\n\tname ",
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "class"],
+	["class-header", [
+		["header-class-name", "Foo"]
+	]],
+	["punctuation", "{"],
+
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "bar"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["punctuation", "}"],
+
+	["keyword", "property"],
+	["property-attributes", [
+		["attr-name", "name"],
+		["operator", "="],
+		["quoted-string", ["\"tag\""]],
+		["attr-name", "class"],
+		["operator", "="],
+		["quoted-string", ["\"css-class\""]],
+		["attr-name", "type"],
+		["operator", "="],
+		["builtin-type", "\"string\""]
+	]],
+	["punctuation", ";"],
+
+	["annotation", [
+		["annotation-name", [
+			["punctuation", "@"],
+			"singleton"
+		]]
+	]],
+
+	["keyword", "class"],
+	["class-header", [
+		["attr-name", "extends"],
+		["operator", "="],
+		["quoted-string", ["\"Base\""]]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "function"],
+	["function-definition", "deep"],
+	["punctuation", "("],
+	" a ",
+	["operator", "="],
+	["function", "f"],
+	["punctuation", "("],
+	["function", "g"],
+	["punctuation", "("],
+	["function", "h"],
+	["punctuation", "("],
+	["function", "i"],
+	["punctuation", "("],
+	["function", "j"],
+	["punctuation", "("],
+	["number", "1"],
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "function"],
+	["function-definition", "broken"],
+	["punctuation", "("],
+	" a ",
+	["operator", "="],
+	" \"x ",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "class"],
+	["class-name", "Local"]
+]
+
+----------------------------------------------------
+
+Function definitions with nested calls and comments in the default values and parameters, named local classes and a `class` attribute on a property. Parameters which are nested too deeply or are not balanced still highlight the name of the function.

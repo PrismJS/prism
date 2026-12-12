@@ -1,0 +1,58 @@
+"Hello #name#!"
+'#user.name# is #age + 1#'
+"#fn( "x" )#"
+
+----------------------------------------------------
+
+[
+	["string", [
+		"\"Hello ",
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["name"]],
+			["interpolation-punctuation", "#"]
+		]],
+		"!\""
+	]],
+	["string", [
+		"'",
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", [
+				"user",
+				["punctuation", "."],
+				"name"
+			]],
+			["interpolation-punctuation", "#"]
+		]],
+		" is ",
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", [
+				"age ",
+				["operator", "+"],
+				["number", "1"]
+			]],
+			["interpolation-punctuation", "#"]
+		]],
+		"'"
+	]],
+	["string", [
+		"\"",
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", [
+				["function", "fn"],
+				["punctuation", "("],
+				["string", ["\"x\""]],
+				["punctuation", ")"]
+			]],
+			["interpolation-punctuation", "#"]
+		]],
+		"\""
+	]]
+]
+
+----------------------------------------------------
+
+Checks for interpolations inside of strings.

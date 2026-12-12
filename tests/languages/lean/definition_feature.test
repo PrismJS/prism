@@ -1,0 +1,182 @@
+def Nat.double (n : Nat) := 2 * n
+private def go := 0
+theorem add_comm' : True := trivial
+lemma foo₁ : True := trivial
+abbrev «my name» := Nat
+opaque secret : Nat
+axiom choice : True
+instance instAddFoo : Add Foo := ⟨fun a _ => a⟩
+instance : Inhabited Foo := ⟨0⟩
+structure Point where
+class TypeName (α : Type) where unsafe mk ::
+class abbrev Ring' := Mul Nat
+deriving instance Repr for Point
+instance (priority := 100) Foo.toBar : Bar := ⟨⟩
+alias add_comm := Nat.add_comm
+theorem forall₂_congr : True := trivial
+class inductive Decidable (p : Prop)
+inductive Tree (α : Type u)
+coinductive InfSeq (r : α → α → Prop) : α → Prop where
+
+----------------------------------------------------
+
+[
+	["keyword", "def"],
+	["function", "Nat.double"],
+	["punctuation", "("],
+	"n ",
+	["punctuation", ":"],
+	" Nat",
+	["punctuation", ")"],
+	["operator", ":="],
+	["number", "2"],
+	["operator", "*"],
+	" n\r\n",
+
+	["keyword", "private"],
+	["keyword", "def"],
+	["function", "go"],
+	["operator", ":="],
+	["number", "0"],
+
+	["keyword", "theorem"],
+	["function", "add_comm'"],
+	["punctuation", ":"],
+	" True ",
+	["operator", ":="],
+	" trivial\r\n",
+
+	["keyword", "lemma"],
+	["function", "foo₁"],
+	["punctuation", ":"],
+	" True ",
+	["operator", ":="],
+	" trivial\r\n",
+
+	["keyword", "abbrev"],
+	["function", "«my name»"],
+	["operator", ":="],
+	" Nat\r\n",
+
+	["keyword", "opaque"],
+	["function", "secret"],
+	["punctuation", ":"],
+	" Nat\r\n",
+
+	["keyword", "axiom"],
+	["function", "choice"],
+	["punctuation", ":"],
+	" True\r\n",
+
+	["keyword", "instance"],
+	["function", "instAddFoo"],
+	["punctuation", ":"],
+	" Add Foo ",
+	["operator", ":="],
+	["punctuation", "⟨"],
+	["keyword", "fun"],
+	" a _ ",
+	["operator", "=>"],
+	" a",
+	["punctuation", "⟩"],
+
+	["keyword", "instance"],
+	["punctuation", ":"],
+	" Inhabited Foo ",
+	["operator", ":="],
+	["punctuation", "⟨"],
+	["number", "0"],
+	["punctuation", "⟩"],
+
+	["keyword", "structure"],
+	["class-name", "Point"],
+	["keyword", "where"],
+
+	["keyword", "class"],
+	["class-name", "TypeName"],
+	["punctuation", "("],
+	"α ",
+	["punctuation", ":"],
+	["keyword", "Type"],
+	["punctuation", ")"],
+	["keyword", "where"],
+	["keyword", "unsafe"],
+	" mk ",
+	["operator", "::"],
+
+	["keyword", "class"],
+	["keyword", "abbrev"],
+	["class-name", "Ring'"],
+	["operator", ":="],
+	" Mul Nat\r\n",
+
+	["keyword", "deriving"],
+	["keyword", "instance"],
+	" Repr ",
+	["keyword", "for"],
+	" Point\r\n",
+
+	["keyword", "instance"],
+	["punctuation", "("],
+	"priority ",
+	["operator", ":="],
+	["number", "100"],
+	["punctuation", ")"],
+	["function", "Foo.toBar"],
+	["punctuation", ":"],
+	" Bar ",
+	["operator", ":="],
+	["punctuation", "⟨"],
+	["punctuation", "⟩"],
+
+	["keyword", "alias"],
+	["function", "add_comm"],
+	["operator", ":="],
+	" Nat.add_comm\r\n",
+
+	["keyword", "theorem"],
+	["function", "forall₂_congr"],
+	["punctuation", ":"],
+	" True ",
+	["operator", ":="],
+	" trivial\r\n",
+
+	["keyword", "class"],
+	["keyword", "inductive"],
+	["class-name", "Decidable"],
+	["punctuation", "("],
+	"p ",
+	["punctuation", ":"],
+	["keyword", "Prop"],
+	["punctuation", ")"],
+
+	["keyword", "inductive"],
+	["class-name", "Tree"],
+	["punctuation", "("],
+	"α ",
+	["punctuation", ":"],
+	["keyword", "Type"],
+	" u",
+	["punctuation", ")"],
+
+	["keyword", "coinductive"],
+	["class-name", "InfSeq"],
+	["punctuation", "("],
+	"r ",
+	["punctuation", ":"],
+	" α ",
+	["operator", "→"],
+	" α ",
+	["operator", "→"],
+	["keyword", "Prop"],
+	["punctuation", ")"],
+	["punctuation", ":"],
+	" α ",
+	["operator", "→"],
+	["keyword", "Prop"],
+	["keyword", "where"]
+]
+
+----------------------------------------------------
+
+Names right after a declaration keyword. `instance :` names no instance, and `deriving instance Repr` derives one without naming it.

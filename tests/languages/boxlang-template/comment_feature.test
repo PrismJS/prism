@@ -1,0 +1,15 @@
+<!--- a comment --->
+<!--- a <!--- nested ---> comment --->
+<!-- an html comment -->
+
+----------------------------------------------------
+
+[
+	["bx-comment", "<!--- a comment --->"],
+	["bx-comment", "<!--- a <!--- nested ---> comment --->"],
+	["comment", "<!-- an html comment -->"]
+]
+
+----------------------------------------------------
+
+Checks for BoxLang comments, which can be nested. HTML comments are markup.

@@ -1,0 +1,37 @@
+""
+''
+"double"
+'single'
+"a ""quoted"" word"
+'it''s'
+"a ##hash"
+
+----------------------------------------------------
+
+[
+	["string", ["\"\""]],
+	["string", ["''"]],
+	["string", ["\"double\""]],
+	["string", ["'single'"]],
+	["string", [
+		"\"a ",
+		["escape", "\"\""],
+		"quoted",
+		["escape", "\"\""],
+		" word\""
+	]],
+	["string", [
+		"'it",
+		["escape", "''"],
+		"s'"
+	]],
+	["string", [
+		"\"a ",
+		["escape", "##"],
+		"hash\""
+	]]
+]
+
+----------------------------------------------------
+
+Checks for strings and their escapes.

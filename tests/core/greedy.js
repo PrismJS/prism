@@ -102,6 +102,23 @@ describe('Greedy matching', () => {
 		});
 	});
 
+	it('should split named groups correctly after an earlier token', () => {
+		testTokens({
+			grammar: {
+				'a': /x/,
+				'b': {
+					pattern: /<(?<name>\w+)>/,
+					greedy: true,
+				},
+			},
+			code: 'x <foo>',
+			expected: [
+				['a', 'x'],
+				['b', ['<', ['name', 'foo'], '>']],
+			],
+		});
+	});
+
 	it('issue3052', () => {
 		// If a greedy pattern creates an empty token at the end of the string, then this token should be discarded
 		testTokens({

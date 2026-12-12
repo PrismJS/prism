@@ -1,0 +1,15 @@
+true
+False
+TRUE
+
+----------------------------------------------------
+
+[
+	["boolean", "true"],
+	["boolean", "False"],
+	["boolean", "TRUE"]
+]
+
+----------------------------------------------------
+
+Checks for boolean values.

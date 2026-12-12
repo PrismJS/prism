@@ -1,0 +1,132 @@
+/// <summary>A</summary>
+[Foo]
+int a;
+
+// B
+[Foo(1)]
+int b;
+
+int c; // C
+[Foo]
+int d;
+
+#if DEBUG
+[Foo]
+#endif
+int e;
+
+var f = new Dictionary<string, int>
+{
+	// F
+	[Key] = 1,
+};
+
+----------------------------------------------------
+
+[
+	["comment", "/// <summary>A</summary>"],
+
+	["punctuation", "["],
+	["attribute", [
+		["class-name", ["Foo"]]
+	]],
+	["punctuation", "]"],
+
+	["class-name", [
+		["keyword", "int"]
+	]],
+	" a",
+	["punctuation", ";"],
+
+	["comment", "// B"],
+
+	["punctuation", "["],
+	["attribute", [
+		["class-name", ["Foo"]],
+		["attribute-arguments", [
+			["punctuation", "("],
+			["number", "1"],
+			["punctuation", ")"]
+		]]
+	]],
+	["punctuation", "]"],
+
+	["class-name", [
+		["keyword", "int"]
+	]],
+	" b",
+	["punctuation", ";"],
+
+	["class-name", [
+		["keyword", "int"]
+	]],
+	" c",
+	["punctuation", ";"],
+	["comment", "// C"],
+
+	["punctuation", "["],
+	"Foo",
+	["punctuation", "]"],
+
+	["class-name", [
+		["keyword", "int"]
+	]],
+	" d",
+	["punctuation", ";"],
+
+	["preprocessor", [
+		"#",
+		["directive", "if"],
+		" DEBUG"
+	]],
+
+	["punctuation", "["],
+	["attribute", [
+		["class-name", ["Foo"]]
+	]],
+	["punctuation", "]"],
+
+	["preprocessor", [
+		"#",
+		["directive", "endif"]
+	]],
+
+	["class-name", [
+		["keyword", "int"]
+	]],
+	" e",
+	["punctuation", ";"],
+
+	["class-name", [
+		["keyword", "var"]
+	]],
+	" f ",
+	["operator", "="],
+	["keyword", "new"],
+	["constructor-invocation", [
+		"Dictionary",
+		["punctuation", "<"],
+		["keyword", "string"],
+		["punctuation", ","],
+		["keyword", "int"],
+		["punctuation", ">"]
+	]],
+
+	["punctuation", "{"],
+
+	["comment", "// F"],
+
+	["punctuation", "["],
+	"Key",
+	["punctuation", "]"],
+	["operator", "="],
+	["number", "1"],
+	["punctuation", ","],
+
+	["punctuation", "}"],
+	["punctuation", ";"]
+]
+
+----------------------------------------------------
+
+An attribute can follow a line with only a comment or a directive. After a trailing comment, `[Foo]` can be a collection expression, so it stays plain, and so does an index initializer such as `[Key] = 1`. See #3799.

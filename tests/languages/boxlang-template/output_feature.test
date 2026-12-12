@@ -1,0 +1,77 @@
+<bx:output query="q">
+	<p>#q.name# and #dateFormat( now(), "yyyy" )#</p>
+	## is a hash
+</bx:output>
+
+----------------------------------------------------
+
+[
+	["output", [
+		["bx-tag", [
+			["tag", [
+				["punctuation", "<"],
+				["namespace", "bx:"],
+				"output"
+			]],
+			["attr-name", "query"],
+			["punctuation", "="],
+			["attr-value", [
+				["punctuation", "\""],
+				"q",
+				["punctuation", "\""]
+			]],
+			["punctuation", ">"]
+		]],
+
+		["tag", [
+			["punctuation", "<"],
+			["tag", ["p"]],
+			["punctuation", ">"]
+		]],
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", [
+				"q",
+				["punctuation", "."],
+				"name"
+			]],
+			["interpolation-punctuation", "#"]
+		]],
+		" and ",
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", [
+				["function", "dateFormat"],
+				["punctuation", "("],
+				["function", "now"],
+				["punctuation", "("],
+				["punctuation", ")"],
+				["punctuation", ","],
+				["string", ["\"yyyy\""]],
+				["punctuation", ")"]
+			]],
+			["interpolation-punctuation", "#"]
+		]],
+		["tag", [
+			["punctuation", "</"],
+			["tag", ["p"]],
+			["punctuation", ">"]
+		]],
+
+		["escape", "##"],
+		" is a hash\r\n",
+
+		["bx-tag", [
+			["tag", [
+				["punctuation", "</"],
+				["namespace", "bx:"],
+				"output"
+			]],
+			["punctuation", ">"]
+		]]
+	]]
+]
+
+----------------------------------------------------
+
+Checks that expressions are interpolated inside of `<bx:output>`.

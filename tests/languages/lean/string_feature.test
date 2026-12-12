@@ -1,0 +1,22 @@
+"hello"
+"a \"quoted\" word -- not a comment"
+"line one
+line two"
+"\t \x41 \u03B1 \\"
+r"C:\path"
+r#"a "quoted" word"#
+
+----------------------------------------------------
+
+[
+	["string", "\"hello\""],
+	["string", "\"a \\\"quoted\\\" word -- not a comment\""],
+	["string", "\"line one\r\nline two\""],
+	["string", "\"\\t \\x41 \\u03B1 \\\\\""],
+	["string", "r\"C:\\path\""],
+	["string", "r#\"a \"quoted\" word\"#"]
+]
+
+----------------------------------------------------
+
+Strings may span lines. Raw strings take no escapes and end at a quote followed by as many `#` as they opened with.

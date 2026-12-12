@@ -42,6 +42,8 @@ export function tokenizeByNamedGroups (match) {
 	let i = 0;
 
 	const entries = Object.entries(match.indices?.groups || {})
+		// A group that did not take part in the match has no indices
+		.filter(([, indices]) => indices)
 		.map(([type, [start, end]]) => ({
 			type,
 			start: start - match.index,
@@ -50,6 +52,12 @@ export function tokenizeByNamedGroups (match) {
 		.sort((a, b) => a.start - b.start);
 
 	for (let { type, start, end } of entries) {
+		// Skip empty groups, groups nested in an emitted one,
+		// and groups in a lookaround outside the match
+		if (start === end || start < i || end > str.length) {
+			continue;
+		}
+
 		if (start > i) {
 			result.push(str.slice(i, start));
 		}

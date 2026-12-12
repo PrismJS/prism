@@ -1,0 +1,117 @@
+queryExecute( "SELECT id, name FROM users WHERE id = :id" )
+queryExecute( sql = 'UPDATE t SET a = 1 -- comment' )
+queryExecute( "SELECT * FROM t WHERE n = '#name#' ORDER BY #col#", { id: 1 } )
+queryExecute( 'SELECT 1', [], { datasource: "x" } )
+other( "SELECT 1" )
+
+----------------------------------------------------
+
+[
+	["function", "queryExecute"],
+	["punctuation", "("],
+	["sql-string", [
+		["string", "\""],
+		["language-sql", [
+			["keyword", "SELECT"],
+			" id",
+			["punctuation", ","],
+			" name ",
+			["keyword", "FROM"],
+			" users ",
+			["keyword", "WHERE"],
+			" id ",
+			["operator", "="],
+			" :id"
+		]],
+		["string", "\""]
+	]],
+	["punctuation", ")"],
+
+	["function", "queryExecute"],
+	["punctuation", "("],
+	" sql ",
+	["operator", "="],
+	["sql-string", [
+		["string", "'"],
+		["language-sql", [
+			["keyword", "UPDATE"],
+			" t ",
+			["keyword", "SET"],
+			" a ",
+			["operator", "="],
+			["number", "1"],
+			["comment", "-- comment"]
+		]],
+		["string", "'"]
+	]],
+	["punctuation", ")"],
+
+	["function", "queryExecute"],
+	["punctuation", "("],
+	["sql-string", [
+		["string", "\""],
+		["language-sql", [
+			["keyword", "SELECT"],
+			["operator", "*"],
+			["keyword", "FROM"],
+			" t ",
+			["keyword", "WHERE"],
+			" n ",
+			["operator", "="],
+			["sql-string-literal", [
+				"'",
+				["interpolation", [
+					["interpolation-punctuation", "#"],
+					["expression", ["name"]],
+					["interpolation-punctuation", "#"]
+				]],
+				"'"
+			]],
+			["keyword", "ORDER"],
+			["keyword", "BY"],
+			["interpolation", [
+				["interpolation-punctuation", "#"],
+				["expression", ["col"]],
+				["interpolation-punctuation", "#"]
+			]]
+		]],
+		["string", "\""]
+	]],
+	["punctuation", ","],
+	["punctuation", "{"],
+	" id",
+	["punctuation", ":"],
+	["number", "1"],
+	["punctuation", "}"],
+	["punctuation", ")"],
+
+	["function", "queryExecute"],
+	["punctuation", "("],
+	["sql-string", [
+		["string", "'"],
+		["language-sql", [
+			["keyword", "SELECT"],
+			["number", "1"]
+		]],
+		["string", "'"]
+	]],
+	["punctuation", ","],
+	["punctuation", "["],
+	["punctuation", "]"],
+	["punctuation", ","],
+	["punctuation", "{"],
+	" datasource",
+	["punctuation", ":"],
+	["string", ["\"x\""]],
+	["punctuation", "}"],
+	["punctuation", ")"],
+
+	["function", "other"],
+	["punctuation", "("],
+	["string", ["\"SELECT 1\""]],
+	["punctuation", ")"]
+]
+
+----------------------------------------------------
+
+Checks for SQL inside of the first argument of queryExecute. `#` is an interpolation, not a SQL comment.

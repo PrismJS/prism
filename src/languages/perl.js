@@ -2,11 +2,16 @@
 export default {
 	id: 'perl',
 	grammar () {
+		// Quote-like operator names are plain names, not operators, in
+		// `$s`, `$#m`, `&y`, `$o->y`, `sub qr`, `s => 1`, `$h{m}` and `tr_x`
+		const notName = /(?<![$@%*]#?|(?<!&)&|->|\bsub\s+)\b/.source;
+		const opEnd = /(?!\w|\s*(?:=>|\}))\s*/.source;
+
 		const brackets =
 			/(?:\((?:[^()\\]|\\[\s\S])*\)|\{(?:[^{}\\]|\\[\s\S])*\}|\[(?:[^[\]\\]|\\[\s\S])*\]|<(?:[^<>\\]|\\[\s\S])*>)/
 				.source;
 
-		return {
+		const code = {
 			'comment': [
 				{
 					// POD
@@ -20,11 +25,12 @@ export default {
 					greedy: true,
 				},
 			],
-			// TODO Could be nice to handle Heredoc too.
 			'string': [
 				{
 					pattern: RegExp(
-						/\b(?:q|qq|qw|qx)(?![a-zA-Z0-9])\s*/.source +
+						notName +
+							/(?:q|qq|qw|qx)/.source +
+							opEnd +
 							'(?:' +
 							[
 								// q/.../
@@ -61,7 +67,9 @@ export default {
 			'regex': [
 				{
 					pattern: RegExp(
-						/\b(?:m|qr)(?![a-zA-Z0-9])\s*/.source +
+						notName +
+							/(?:m|qr)/.source +
+							opEnd +
 							'(?:' +
 							[
 								// m/.../
@@ -86,17 +94,19 @@ export default {
 				// The lookbehinds prevent -s from breaking
 				{
 					pattern: RegExp(
-						/(^|[^-])\b(?:s|tr|y)(?![a-zA-Z0-9])\s*/.source +
+						/(?<!-)/.source +
+							notName +
+							/(?:s|tr|y)/.source +
+							opEnd +
 							'(?:' +
 							[
 								// s/.../.../
-								// @ts-expect-error TS(2532): Ignore the non-existent capturing group error.
-								/([^a-zA-Z0-9\s{([<])(?:(?!\2)[^\\]|\\[\s\S])*\2(?:(?!\2)[^\\]|\\[\s\S])*\2/ // eslint-disable-line regexp/strict
+								/([^a-zA-Z0-9\s{([<])(?:(?!\1)[^\\]|\\[\s\S])*\1(?:(?!\1)[^\\]|\\[\s\S])*\1/
 									.source,
 
 								// s a...a...a
 								// @ts-expect-error TS(2532): Ignore the non-existent capturing group error.
-								/([a-zA-Z0-9])(?:(?!\3)[^\\]|\\[\s\S])*\3(?:(?!\3)[^\\]|\\[\s\S])*\3/ // eslint-disable-line regexp/strict
+								/([a-zA-Z0-9])(?:(?!\2)[^\\]|\\[\s\S])*\2(?:(?!\2)[^\\]|\\[\s\S])*\2/ // eslint-disable-line regexp/strict
 									.source,
 
 								// s(...)(...)
@@ -109,7 +119,6 @@ export default {
 							')' +
 							/[msixpodualngcer]*/.source
 					),
-					lookbehind: true,
 					greedy: true,
 				},
 
@@ -161,6 +170,28 @@ export default {
 			'operator':
 				/-[rwxoRWXOezsfdlpSbctugkTBMAC]\b|\+[+=]?|-[-=>]?|\*\*?=?|\/\/?=?|=[=~>]?|~[~=]?|\|\|?=?|&&?=?|<(?:=>?|<=?)?|>>?=?|![~=]?|[%^]=?|\.(?:=|\.\.?)?|[\\?]|\bx(?:=|\b)|\b(?:and|cmp|eq|ge|gt|le|lt|ne|not|or|xor)\b/,
 			'punctuation': /[{}[\];(),:]/,
+		};
+
+		return {
+			// <<END, <<"END", <<'END', <<`END`, <<\END or <<~END, the rest of its line, the lines after it, and the END line.
+			// `(?<=["'`])` takes the quoted branch only after a quote, so a bare `<<` never gets an empty terminator.
+			// `(?!\1)` always fails when `\1` (the `~`) is empty, so only <<~ allows an indented END line.
+			'heredoc': {
+				pattern:
+					/<<(~?)(?:[\t ]*(?=["'`])|\\?)(["'`]?)((?<=["'`])(?:(?!\2).)*|[A-Za-z_]\w*\b)\2[\s\S]*?(?:\r?\n|\r(?!\n))(?:(?!\1)[\t ]*)?\3(?![^\r\n])/,
+				greedy: true,
+				inside: {
+					'heredoc-string': {
+						pattern: /(?<=\n|\r(?!\n))[\s\S]+/,
+						greedy: true,
+						alias: 'string',
+					},
+					// The rest of the line with the marker is code, e.g. `print <<END, "more";`
+					// `$rest: 'perl'` would bring in `heredoc` too, which matches its own text again and recurses forever
+					...code,
+				},
+			},
+			...code,
 		};
 	},
 };

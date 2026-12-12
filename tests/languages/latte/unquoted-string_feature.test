@@ -1,0 +1,525 @@
+{link Post:show $post->id}
+{plink :Admin:Home:}
+{link edit! $id}
+{link this}
+{link $dest}
+{link "Post:show", 5}
+{link Foo::BAR}
+{link 123}
+{link Post:show, 5}
+{link -5}
+{link 1.5}
+{link 1e5}
+{include 404.latte}
+{layout auto}
+{_ Basket}
+{include foo.latte}
+{include block sidebar}
+{include #sidebar}
+{ifset #footer}
+{block local content}
+{layout none}
+{control menu}
+{control menu:render}
+{input email}
+{input sex:m}
+{label sex:m}
+{input $field:m}
+{label Foo::X}
+{_Basket}
+{_ "Basket"}
+{__foo}
+{label name/}
+{form myForm /}
+{if true}
+{= FOO}
+<a n:href="Post:show $post->id">link</a>
+<a n:href="this">link</a>
+<input n:name=email>
+<input n:name="sex:m">
+<div n:if="$items">
+<li n:class="active">
+<div n:block="local content">
+<div n:tag-ifset="#foo">
+<a n:href=" Post:show">link</a>
+
+----------------------------------------------------
+
+[
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "link"],
+		["unquoted-string", "Post:show"],
+		["php", [
+			["variable", "$post"],
+			["operator", "->"],
+			["property", "id"]
+		]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "plink"],
+		["unquoted-string", ":Admin:Home:"],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "link"],
+		["unquoted-string", "edit!"],
+		["php", [
+			["variable", "$id"]
+		]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "link"],
+		["unquoted-string", "this"],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "link"],
+		["php", [
+			["variable", "$dest"]
+		]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "link"],
+		["php", [
+			["string", ["\"Post:show\""]],
+			["punctuation", ","],
+			["number", "5"]
+		]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "link"],
+		["php", [
+			["class-name", "Foo"],
+			["operator", "::"],
+			["constant", "BAR"]
+		]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "link"],
+		["php", [
+			["number", "123"]
+		]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "link"],
+		["unquoted-string", "Post:show"],
+		["php", [
+			["punctuation", ","],
+			["number", "5"]
+		]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "link"],
+		["php", [
+			["operator", "-"],
+			["number", "5"]
+		]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "link"],
+		["php", [
+			["number", "1.5"]
+		]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "link"],
+		["php", [
+			["number", "1e5"]
+		]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "include"],
+		["unquoted-string", "404.latte"],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "layout"],
+		["php", ["auto"]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "_"],
+		["unquoted-string", "Basket"],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "include"],
+		["unquoted-string", "foo.latte"],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "include"],
+		["php", ["block"]],
+		["unquoted-string", "sidebar"],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "include"],
+		["unquoted-string", "#sidebar"],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "ifset"],
+		["unquoted-string", "#footer"],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "block"],
+		["php", ["local"]],
+		["unquoted-string", "content"],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "layout"],
+		["php", ["none"]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "control"],
+		["unquoted-string", "menu"],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "control"],
+		["unquoted-string", "menu"],
+		["php", [
+			["punctuation", ":"],
+			"render"
+		]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "input"],
+		["unquoted-string", "email"],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "input"],
+		["unquoted-string", "sex"],
+		["php", [
+			["punctuation", ":"]
+		]],
+		["unquoted-string", "m"],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "label"],
+		["unquoted-string", "sex"],
+		["php", [
+			["punctuation", ":"]
+		]],
+		["unquoted-string", "m"],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "input"],
+		["php", [
+			["variable", "$field"],
+			["punctuation", ":"]
+		]],
+		["unquoted-string", "m"],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "label"],
+		["php", [
+			["class-name", "Foo"],
+			["operator", "::"],
+			["constant", "X"]
+		]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "_"],
+		["unquoted-string", "Basket"],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "_"],
+		["php", [
+			["string", ["\"Basket\""]]
+		]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "_"],
+		["php", ["_foo"]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "label"],
+		["unquoted-string", "name"],
+		["php", [
+			["operator", "/"]
+		]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "form"],
+		["unquoted-string", "myForm"],
+		["php", [
+			["operator", "/"]
+		]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "if"],
+		["php", [
+			["constant", "true"]
+		]],
+		["delimiter", "}"]
+	]],
+
+	["latte", [
+		["delimiter", "{"],
+		["latte-tag", "="],
+		["php", [
+			["constant", "FOO"]
+		]],
+		["delimiter", "}"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["a"]],
+		["n-attr", [
+			["attr-name", "n:href"],
+			["attr-value", [
+				["punctuation", "="],
+				["punctuation", "\""],
+				["unquoted-string", "Post:show"],
+				["php", [
+					["variable", "$post"],
+					["operator", "->"],
+					["property", "id"]
+				]],
+				["punctuation", "\""]
+			]]
+		]],
+		["punctuation", ">"]
+	]],
+	"link",
+	["tag", [
+		["punctuation", "</"],
+		["tag", ["a"]],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["a"]],
+		["n-attr", [
+			["attr-name", "n:href"],
+			["attr-value", [
+				["punctuation", "="],
+				["punctuation", "\""],
+				["unquoted-string", "this"],
+				["punctuation", "\""]
+			]]
+		]],
+		["punctuation", ">"]
+	]],
+	"link",
+	["tag", [
+		["punctuation", "</"],
+		["tag", ["a"]],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["input"]],
+		["n-attr", [
+			["attr-name", "n:name"],
+			["attr-value", [
+				["punctuation", "="],
+				["unquoted-string", "email"]
+			]]
+		]],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["input"]],
+		["n-attr", [
+			["attr-name", "n:name"],
+			["attr-value", [
+				["punctuation", "="],
+				["punctuation", "\""],
+				["unquoted-string", "sex"],
+				["php", [
+					["punctuation", ":"]
+				]],
+				["unquoted-string", "m"],
+				["punctuation", "\""]
+			]]
+		]],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["div"]],
+		["n-attr", [
+			["attr-name", "n:if"],
+			["attr-value", [
+				["punctuation", "="],
+				["punctuation", "\""],
+				["php", [
+					["variable", "$items"]
+				]],
+				["punctuation", "\""]
+			]]
+		]],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["li"]],
+		["n-attr", [
+			["attr-name", "n:class"],
+			["attr-value", [
+				["punctuation", "="],
+				["punctuation", "\""],
+				["php", ["active"]],
+				["punctuation", "\""]
+			]]
+		]],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["div"]],
+		["n-attr", [
+			["attr-name", "n:block"],
+			["attr-value", [
+				["punctuation", "="],
+				["punctuation", "\""],
+				["php", ["local"]],
+				["unquoted-string", "content"],
+				["punctuation", "\""]
+			]]
+		]],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["div"]],
+		["n-attr", [
+			["attr-name", "n:tag-ifset"],
+			["attr-value", [
+				["punctuation", "="],
+				["punctuation", "\""],
+				["unquoted-string", "#foo"],
+				["punctuation", "\""]
+			]]
+		]],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["a"]],
+		["n-attr", [
+			["attr-name", "n:href"],
+			["attr-value", [
+				["punctuation", "="],
+				["punctuation", "\""],
+				["unquoted-string", "Post:show"],
+				["punctuation", "\""]
+			]]
+		]],
+		["punctuation", ">"]
+	]],
+	"link",
+	["tag", [
+		["punctuation", "</"],
+		["tag", ["a"]],
+		["punctuation", ">"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks that Latte arguments it reads as strings without quotes are strings.

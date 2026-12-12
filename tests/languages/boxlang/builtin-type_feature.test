@@ -1,0 +1,163 @@
+function a( numeric n, string s, array a, struct st, query q, any x, boolean b, date d, uuid u, binary bin, function f, xml x ) {}
+numeric function b() {}
+var string s = ""
+catch ( any e ) {}
+x castas datetime
+x castas array
+property name="a" type="numeric";
+property name="b" type="models.User";
+function c() returnType="string" {}
+
+----------------------------------------------------
+
+[
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "a"],
+		["punctuation", "("],
+		["parameter-type", [
+			["builtin-type", "numeric"]
+		]],
+		" n",
+		["punctuation", ","],
+		["parameter-type", [
+			["builtin-type", "string"]
+		]],
+		" s",
+		["punctuation", ","],
+		["parameter-type", [
+			["builtin-type", "array"]
+		]],
+		" a",
+		["punctuation", ","],
+		["parameter-type", [
+			["builtin-type", "struct"]
+		]],
+		" st",
+		["punctuation", ","],
+		["parameter-type", [
+			["builtin-type", "query"]
+		]],
+		" q",
+		["punctuation", ","],
+		["parameter-type", [
+			["builtin-type", "any"]
+		]],
+		" x",
+		["punctuation", ","],
+		["parameter-type", [
+			["builtin-type", "boolean"]
+		]],
+		" b",
+		["punctuation", ","],
+		["parameter-type", [
+			["builtin-type", "date"]
+		]],
+		" d",
+		["punctuation", ","],
+		["parameter-type", [
+			["builtin-type", "uuid"]
+		]],
+		" u",
+		["punctuation", ","],
+		["parameter-type", [
+			["builtin-type", "binary"]
+		]],
+		" bin",
+		["punctuation", ","],
+		["parameter-type", [
+			["builtin-type", "function"]
+		]],
+		" f",
+		["punctuation", ","],
+		["parameter-type", [
+			["builtin-type", "xml"]
+		]],
+		" x ",
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["class-name", [
+		["builtin-type", "numeric"]
+	]],
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "b"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["modifier", "var"],
+	["class-name", [
+		["builtin-type", "string"]
+	]],
+	" s ",
+	["operator", "="],
+	["string", ["\"\""]],
+
+	["keyword", "catch"],
+	["punctuation", "("],
+	["class-name", [
+		["builtin-type", "any"]
+	]],
+	" e ",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	"\r\nx ",
+	["keyword", "castas"],
+	["class-name", [
+		["builtin-type", "datetime"]
+	]],
+
+	"\r\nx ",
+	["keyword", "castas"],
+	["class-name", [
+		["builtin-type", "array"]
+	]],
+
+	["keyword", "property"],
+	["property-attributes", [
+		["attr-name", "name"],
+		["operator", "="],
+		["quoted-string", ["\"a\""]],
+		["attr-name", "type"],
+		["operator", "="],
+		["builtin-type", "\"numeric\""]
+	]],
+	["punctuation", ";"],
+
+	["keyword", "property"],
+	["property-attributes", [
+		["attr-name", "name"],
+		["operator", "="],
+		["quoted-string", ["\"b\""]],
+		["attr-name", "type"],
+		["operator", "="],
+		["quoted-string", ["\"models.User\""]]
+	]],
+	["punctuation", ";"],
+
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "c"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["function-attributes", [
+		["attr-name", "returnType"],
+		["operator", "="],
+		["builtin-type", "\"string\""]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks for internal types, which are highlighted differently from other class names.

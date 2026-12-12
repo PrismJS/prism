@@ -1,0 +1,17 @@
+x = ```<bx:output>#foo#</bx:output>```
+
+----------------------------------------------------
+
+[
+	"x ",
+	["operator", "="],
+	["component-island", [
+		["punctuation", "```"],
+		["language-boxlang-template", "<bx:output>#foo#</bx:output>"],
+		["punctuation", "```"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for template code inside of a script.

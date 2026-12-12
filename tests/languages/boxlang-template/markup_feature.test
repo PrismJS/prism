@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<style>a { color: red }</style>
+	<script>var a = 1;</script>
+</head>
+<body class="x">
+	<p>Hello</p>
+</body>
+</html>
+
+----------------------------------------------------
+
+[
+	["doctype", [
+		["punctuation", "<!"],
+		["doctype-tag", "DOCTYPE"],
+		["name", "html"],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["html"]],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["head"]],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["style"]],
+		["punctuation", ">"]
+	]],
+	["style", [
+		["language-css", "a { color: red }"]
+	]],
+	["tag", [
+		["punctuation", "</"],
+		["tag", ["style"]],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["script"]],
+		["punctuation", ">"]
+	]],
+	["script", [
+		["language-javascript", "var a = 1;"]
+	]],
+	["tag", [
+		["punctuation", "</"],
+		["tag", ["script"]],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "</"],
+		["tag", ["head"]],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["body"]],
+		["attr-name", ["class"]],
+		["attr-value", [
+			["punctuation", "="],
+			["punctuation", "\""],
+			"x",
+			["punctuation", "\""]
+		]],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["p"]],
+		["punctuation", ">"]
+	]],
+	"Hello",
+	["tag", [
+		["punctuation", "</"],
+		["tag", ["p"]],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "</"],
+		["tag", ["body"]],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "</"],
+		["tag", ["html"]],
+		["punctuation", ">"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks that everything outside of BoxLang is highlighted as markup, including CSS and JavaScript.

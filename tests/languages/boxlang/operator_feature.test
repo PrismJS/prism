@@ -1,0 +1,151 @@
+a eq b
+a NEQ b
+a is not b
+a gte b
+a does not contain b
+a greater than or equal to b
+a and b or not c xor d
+a eqv b imp c
+a mod b
+a & b
+a ?: b
+a ? b : c
+a == b
+a === b
+a != b
+a !== b
+a <> b
+a <= b
+a >= b
+a += 1
+a ++
+a --
+a -> b
+a => b
+a::b
+1..5
+1..<5
+1>..5
+1>..<5
+b|
+b&
+b^
+b~
+b<<
+b>>
+b>>>
+x.eq
+
+----------------------------------------------------
+
+[
+	"a ",
+	["operator", "eq"],
+	" b\r\na ",
+	["operator", "NEQ"],
+	" b\r\na ",
+	["operator", "is"],
+	["operator", "not"],
+	" b\r\na ",
+	["operator", "gte"],
+	" b\r\na ",
+	["operator", "does"],
+	["operator", "not"],
+	["operator", "contain"],
+	" b\r\na ",
+	["operator", "greater"],
+	["operator", "than"],
+	["operator", "or"],
+	["operator", "equal"],
+	["operator", "to"],
+	" b\r\na ",
+	["operator", "and"],
+	" b ",
+	["operator", "or"],
+	["operator", "not"],
+	" c ",
+	["operator", "xor"],
+	" d\r\na ",
+	["operator", "eqv"],
+	" b ",
+	["operator", "imp"],
+	" c\r\na ",
+	["operator", "mod"],
+	" b\r\na ",
+	["operator", "&"],
+	" b\r\na ",
+	["operator", "?:"],
+	" b\r\na ",
+	["operator", "?"],
+	" b ",
+	["punctuation", ":"],
+	" c\r\na ",
+	["operator", "=="],
+	" b\r\na ",
+	["operator", "==="],
+	" b\r\na ",
+	["operator", "!="],
+	" b\r\na ",
+	["operator", "!=="],
+	" b\r\na ",
+	["operator", "<>"],
+	" b\r\na ",
+	["operator", "<="],
+	" b\r\na ",
+	["operator", ">="],
+	" b\r\na ",
+	["operator", "+="],
+	["number", "1"],
+
+	"\r\na ",
+	["operator", "++"],
+
+	"\r\na ",
+	["operator", "--"],
+
+	"\r\na ",
+	["operator", "->"],
+	" b\r\na ",
+	["operator", "=>"],
+	" b\r\na",
+	["operator", "::"],
+	"b\r\n",
+
+	["number", "1"],
+	["operator", ".."],
+	["number", "5"],
+
+	["number", "1"],
+	["operator", "..<"],
+	["number", "5"],
+
+	["number", "1"],
+	["operator", ">.."],
+	["number", "5"],
+
+	["number", "1"],
+	["operator", ">..<"],
+	["number", "5"],
+
+	["operator", "b|"],
+
+	["operator", "b&"],
+
+	["operator", "b^"],
+
+	["operator", "b~"],
+
+	["operator", "b<<"],
+
+	["operator", "b>>"],
+
+	["operator", "b>>>"],
+
+	"\r\nx",
+	["punctuation", "."],
+	"eq"
+]
+
+----------------------------------------------------
+
+Checks for operators.

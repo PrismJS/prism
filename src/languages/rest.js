@@ -63,8 +63,7 @@ export default {
 			},
 		],
 		'directive': {
-			pattern: /(^[\t ]*\.\. )[^:]+::/m,
-			lookbehind: true,
+			pattern: /(?<=^[\t ]*\.\. )[^\s:]+(?::[^\s:]+)*::/m,
 			alias: 'function',
 			inside: {
 				'punctuation': /::$/,
@@ -152,8 +151,7 @@ export default {
 		'inline': [
 			{
 				pattern:
-					/(^|[\s\-:\/'"<(\[{])(?::[^:]+:`.*?`|`.*?`:[^:]+:|(\*\*?|``?|\|)(?!\s)(?:(?!\2).)*\S\2(?=[\s\-.,:;!?\\\/'")\]}]|$))/m,
-				lookbehind: true,
+					/(?<=^|[\s\-:\/'"<(\[{])(?:(?::[^\s:`]+)+:`(?!`).*?`|`.*?`(?::[^\s:`]+)+:|(\*\*?|``?|\|)(?!\s)(?:(?!\1).)*\S\1(?=[\s\-.,:;!?\\\/'")\]}]|$))/m,
 				inside: {
 					'bold': {
 						pattern: /(^\*\*).+(?=\*\*$)/,
@@ -169,7 +167,7 @@ export default {
 						alias: 'symbol',
 					},
 					'role': {
-						pattern: /^:[^:]+:|:[^:]+:$/,
+						pattern: /^:[^`]+|[^`]+:$/,
 						alias: 'function',
 						inside: {
 							'punctuation': /^:|:$/,

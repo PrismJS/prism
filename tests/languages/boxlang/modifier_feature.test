@@ -1,0 +1,159 @@
+public function a() {}
+private function b() {}
+remote function c() {}
+package function d() {}
+static function e() {}
+final function f() {}
+abstract function g() {}
+public static final numeric h = 1
+default string function i() {}
+static var count = 0
+static { x = 1 }
+function j( required numeric x ) {}
+switch ( x ) { default: break }
+foo.final
+foo.static
+
+----------------------------------------------------
+
+[
+	["modifier", "public"],
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "a"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["modifier", "private"],
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "b"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["modifier", "remote"],
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "c"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["modifier", "package"],
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "d"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["modifier", "static"],
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "e"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["modifier", "final"],
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "f"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["modifier", "abstract"],
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "g"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["modifier", "public"],
+	["modifier", "static"],
+	["modifier", "final"],
+	["class-name", [
+		["builtin-type", "numeric"]
+	]],
+	" h ",
+	["operator", "="],
+	["number", "1"],
+
+	["modifier", "default"],
+	["class-name", [
+		["builtin-type", "string"]
+	]],
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "i"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["modifier", "static"],
+	["modifier", "var"],
+	" count ",
+	["operator", "="],
+	["number", "0"],
+
+	["keyword", "static"],
+	["punctuation", "{"],
+	" x ",
+	["operator", "="],
+	["number", "1"],
+	["punctuation", "}"],
+
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "j"],
+		["punctuation", "("],
+		["modifier", "required"],
+		["parameter-type", [
+			["builtin-type", "numeric"]
+		]],
+		" x ",
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "switch"],
+	["punctuation", "("],
+	" x ",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["keyword", "default"],
+	["punctuation", ":"],
+	["keyword", "break"],
+	["punctuation", "}"],
+
+	"\r\nfoo",
+	["punctuation", "."],
+	"final\r\nfoo",
+	["punctuation", "."],
+	"static"
+]
+
+----------------------------------------------------
+
+Checks for modifiers. `static {}` and a `default:` case are plain keywords.

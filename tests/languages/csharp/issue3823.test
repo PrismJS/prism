@@ -1,0 +1,65 @@
+_ = """
+{
+  "A": "B"
+}
+""";
+_ = """"He said """hi""" """";
+_ = @"C:\path\""quoted""\";
+_ = $@"C:\{dir}\file";
+_ = $"""a {x}""";
+int y = 2;
+_ = $"""b""";
+
+----------------------------------------------------
+
+[
+	"_ ",
+	["operator", "="],
+	["string", "\"\"\"\r\n{\r\n  \"A\": \"B\"\r\n}\r\n\"\"\""],
+	["punctuation", ";"],
+
+	"\r\n_ ",
+	["operator", "="],
+	["string", "\"\"\"\"He said \"\"\"hi\"\"\" \"\"\"\""],
+	["punctuation", ";"],
+
+	"\r\n_ ",
+	["operator", "="],
+	["string", "@\"C:\\path\\\"\"quoted\"\"\\\""],
+	["punctuation", ";"],
+
+	"\r\n_ ",
+	["operator", "="],
+	["interpolation-string", [
+		["string", "$@\"C:\\"],
+		["interpolation", [
+			["punctuation", "{"],
+			["expression", ["dir"]],
+			["punctuation", "}"]
+		]],
+		["string", "\\file\""]
+	]],
+	["punctuation", ";"],
+
+	"\r\n_ ",
+	["operator", "="],
+	["string", "$\"\"\"a {x}\"\"\""],
+	["punctuation", ";"],
+
+	["class-name", [
+		["keyword", "int"]
+	]],
+	" y ",
+	["operator", "="],
+	["number", "2"],
+	["punctuation", ";"],
+
+	"\r\n_ ",
+	["operator", "="],
+	["string", "$\"\"\"b\"\"\""],
+	["punctuation", ";"]
+]
+
+----------------------------------------------------
+
+Raw strings end with as many quotes as they start with, and a verbatim string treats a backslash as text. The closing quotes of `$"""…"""` start no new raw string. See #3823.

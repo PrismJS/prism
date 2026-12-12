@@ -1,0 +1,68 @@
+from Products
+where vector.search(embedding.text(Description), $query)
+where vector.search(embedding.text(Name), embedding.forDoc($documentID), 0.82)
+where vector.search(embedding.i8(TagsEmbeddedAsInt8), $queryVector)
+where vector.search(embedding.text(Name, ai.task('id-for-task-open-ai')), $searchTerm, 0.75)
+
+----------------------------------------------------
+
+[
+	["keyword", "from"],
+	" Products\r\n",
+
+	["keyword", "where"],
+	["function", "vector.search"],
+	["punctuation", "("],
+	["function", "embedding.text"],
+	["punctuation", "("],
+	"Description",
+	["punctuation", ")"],
+	["punctuation", ","],
+	["variable", "$query"],
+	["punctuation", ")"],
+
+	["keyword", "where"],
+	["function", "vector.search"],
+	["punctuation", "("],
+	["function", "embedding.text"],
+	["punctuation", "("],
+	"Name",
+	["punctuation", ")"],
+	["punctuation", ","],
+	["function", "embedding.forDoc"],
+	["punctuation", "("],
+	["variable", "$documentID"],
+	["punctuation", ")"],
+	["punctuation", ","],
+	["number", "0.82"],
+	["punctuation", ")"],
+
+	["keyword", "where"],
+	["function", "vector.search"],
+	["punctuation", "("],
+	["function", "embedding.i8"],
+	["punctuation", "("],
+	"TagsEmbeddedAsInt8",
+	["punctuation", ")"],
+	["punctuation", ","],
+	["variable", "$queryVector"],
+	["punctuation", ")"],
+
+	["keyword", "where"],
+	["function", "vector.search"],
+	["punctuation", "("],
+	["function", "embedding.text"],
+	["punctuation", "("],
+	"Name",
+	["punctuation", ","],
+	["function", "ai.task"],
+	["punctuation", "("],
+	["string", "'id-for-task-open-ai'"],
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", ","],
+	["variable", "$searchTerm"],
+	["punctuation", ","],
+	["number", "0.75"],
+	["punctuation", ")"]
+]

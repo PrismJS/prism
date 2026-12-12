@@ -1,0 +1,144 @@
+<bx:output>
+	<a title="#encodeForHTML( "x" )#" <bx:if a>class="b"</bx:if>>#name#</a>
+	<p style="color: ##333">##tag #a##b#</p>
+</bx:output>
+<a href="#url#">outside</a>
+
+----------------------------------------------------
+
+[
+	["output", [
+		["bx-tag", [
+			["tag", [
+				["punctuation", "<"],
+				["namespace", "bx:"],
+				"output"
+			]],
+			["punctuation", ">"]
+		]],
+
+		["tag", [
+			["punctuation", "<"],
+			["tag", ["a"]],
+			["attr-name", ["title"]],
+			["attr-value", [
+				["punctuation", "="],
+				["punctuation", "\""],
+				["interpolation", [
+					["interpolation-punctuation", "#"],
+					["expression", [
+						["function", "encodeForHTML"],
+						["punctuation", "("],
+						["string", ["\"x\""]],
+						["punctuation", ")"]
+					]],
+					["interpolation-punctuation", "#"]
+				]],
+				["punctuation", "\""]
+			]],
+			["expression-tag", [
+				["tag", [
+					["punctuation", "<"],
+					["namespace", "bx:"],
+					"if"
+				]],
+				["language-boxlang", [" a"]],
+				["punctuation", ">"]
+			]],
+			["attr-name", ["class"]],
+			["attr-value", [
+				["punctuation", "="],
+				["punctuation", "\""],
+				"b",
+				["punctuation", "\""]
+			]],
+			["bx-tag", [
+				["tag", [
+					["punctuation", "</"],
+					["namespace", "bx:"],
+					"if"
+				]],
+				["punctuation", ">"]
+			]],
+			["punctuation", ">"]
+		]],
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["name"]],
+			["interpolation-punctuation", "#"]
+		]],
+		["tag", [
+			["punctuation", "</"],
+			["tag", ["a"]],
+			["punctuation", ">"]
+		]],
+
+		["tag", [
+			["punctuation", "<"],
+			["tag", ["p"]],
+			["special-attr", [
+				["attr-name", "style"],
+				["attr-value", [
+					["punctuation", "="],
+					["punctuation", "\""],
+					["value", [
+						"color: ",
+						["escape", "##"],
+						"333"
+					]],
+					["punctuation", "\""]
+				]]
+			]],
+			["punctuation", ">"]
+		]],
+		["escape", "##"],
+		"tag ",
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["a"]],
+			["interpolation-punctuation", "#"]
+		]],
+		["interpolation", [
+			["interpolation-punctuation", "#"],
+			["expression", ["b"]],
+			["interpolation-punctuation", "#"]
+		]],
+		["tag", [
+			["punctuation", "</"],
+			["tag", ["p"]],
+			["punctuation", ">"]
+		]],
+
+		["bx-tag", [
+			["tag", [
+				["punctuation", "</"],
+				["namespace", "bx:"],
+				"output"
+			]],
+			["punctuation", ">"]
+		]]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["a"]],
+		["attr-name", ["href"]],
+		["attr-value", [
+			["punctuation", "="],
+			["punctuation", "\""],
+			"#url#",
+			["punctuation", "\""]
+		]],
+		["punctuation", ">"]
+	]],
+	"outside",
+	["tag", [
+		["punctuation", "</"],
+		["tag", ["a"]],
+		["punctuation", ">"]
+	]]
+]
+
+----------------------------------------------------
+
+HTML inside of `<bx:output>` is not broken by interpolations with quotes or by components inside of its tags.
