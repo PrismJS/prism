@@ -9,11 +9,6 @@ export default {
 		};
 
 		return {
-			'directive': {
-				pattern:
-					/^[ \t]*#(?:DEFINE|ELIF|ELSE|ENDIF|IF|IFDEF|IFNDEF|INCLUDE|INSERT|NAME|READCLAUSES|REGION|SECTION|UNDEF)\b.*/i,
-				alias: 'property',
-			},
 			'text-content': {
 				pattern:
 					/(^[ \t]*TEXT\b[^\r\n]*(?:\r\n|\r(?!\n)|\n))(?![ \t]*ENDTEXT\b)[\s\S]+?(?=^[ \t]*ENDTEXT\b|(?![\s\S]))/im,
@@ -30,6 +25,15 @@ export default {
 					greedy: true,
 				},
 			],
+			'directive': {
+				pattern:
+					/^[ \t]*#(?:DEFINE|ELIF|ELSE|ENDIF|IF|IFDEF|IFNDEF|INCLUDE|INSERT|NAME|UNDEF)\b/im,
+				alias: 'property',
+				inside: {
+					'keyword':
+						/\b(?:DEFINE|ELIF|ELSE|ENDIF|IF|IFDEF|IFNDEF|INCLUDE|INSERT|NAME|UNDEF)\b/i,
+				},
+			},
 			'string': [
 				{
 					pattern: /"(?:""|[^"\r\n])*"|'(?:''|[^'\r\n])*'/,
@@ -82,7 +86,7 @@ export default {
 			'command': {
 				pattern:
 					/\b(?:ACCEPT|ACTIVATE|ADD|ALTER|APPEND|ASSERT|ASSIST|AVERAGE|BEGIN|BLANK|BROWSE|BUILD|CALCULATE|CALL|CANCEL|CD|CHANGE|CLEAR|CLOSE|COMPILE|CONTINUE|COPY|COUNT|CREATE|DEACTIVATE|DEBUG|DEBUGOUT|DECLARE|DELETE|DIR|DISPLAY|DOEVENTS|EDIT|EJECT|END|ERASE|ERROR|EXPORT|EXTERNAL|FIND|FLUSH|FREE|GATHER|GETEXPR|GO|GOTO|HELP|HIDE|IMPORT|INDEX|INPUT|INSERT|KEYBOARD|LABEL|LIST|LOAD|LOCATE|MD|MENU|MODIFY|MOUSE|MOVE|NOTE|OPEN|PACK|PLAY|POP|PRINTJOB|PUSH|QUIT|RD|READ|RECALL|REGIONAL|REINDEX|RELEASE|REMOVE|RENAME|REPLACE|REPORT|RESTORE|RESUME|RETRY|ROLLBACK|RUN|SAVE|SCATTER|SCROLL|SEEK|SELECT|SET|SHOW|SIZE|SKIP|SORT|STORE|SUM|SUSPEND|TEXT|TOTAL|TYPE|UNLOCK|USE|VALIDATE|WAIT|ZAP|ZOOM)\b/i,
-				alias: 'important',
+				alias: 'keyword',
 			},
 			'sql': {
 				pattern:

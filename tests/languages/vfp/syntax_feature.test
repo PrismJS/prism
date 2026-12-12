@@ -11,7 +11,9 @@ ENDDEFINE
 ----------------------------------------------------
 
 [
-	["directive", "#DEFINE MAXIMO 10"],
+	["directive", ["#", ["keyword", "DEFINE"]]],
+	" MAXIMO ",
+	["number", "10"],
 
 	["keyword", "DEFINE"],
 	["keyword", "CLASS"],
