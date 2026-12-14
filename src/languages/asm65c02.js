@@ -14,8 +14,7 @@ export default {
 					alias: 'keyword',
 				},
 				{
-					pattern:
-						/\b(?:STP|WAI|stp|wai)\b/,
+					pattern: /\b(?:STP|WAI|stp|wai)\b/,
 					alias: 'keyword',
 				},
 			],

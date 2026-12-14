@@ -14,7 +14,8 @@ export default {
 				op6502,
 				op65c02,
 				{
-					pattern: /\b(?:ASR|ASW|AUG|BSR|CLE|CPZ|DEW|DEZ|INW|INZ|LBCC|LBCS|LBEQ|LBMI|LBNE|LBPL|LBRA|LBVC|LBVS|LDZ|NEG|PHW|PHZ|PLZ|ROW|RTN|SEE|TAB|TAZ|TBA|TSY|TYS|TZA|asr|asw|aug|bsr|cle|cpz|dew|dez|inw|inz|lbcc|lbcs|lbeq|lbmi|lbne|lbpl|lbra|lbvc|lbvs|ldz|neg|phw|phz|plz|row|rtn|see|tab|taz|tba|tsy|tys|tza)\b/,
+					pattern:
+						/\b(?:ASR|ASW|AUG|BSR|CLE|CPZ|DEW|DEZ|INW|INZ|LBCC|LBCS|LBEQ|LBMI|LBNE|LBPL|LBRA|LBVC|LBVS|LDZ|NEG|PHW|PHZ|PLZ|ROW|RTN|SEE|TAB|TAZ|TBA|TSY|TYS|TZA|asr|asw|aug|bsr|cle|cpz|dew|dez|inw|inz|lbcc|lbcs|lbeq|lbmi|lbne|lbpl|lbra|lbvc|lbvs|ldz|neg|phw|phz|plz|row|rtn|see|tab|taz|tba|tsy|tys|tza)\b/,
 					alias: 'keyword',
 				},
 			],
