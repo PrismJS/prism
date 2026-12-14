@@ -1,6 +1,7 @@
 LDA $8000,z
 ASL A
 LDA (label,S),Y
+sta ($0f,sp),y
 
 ----------------------------------------------------
 
@@ -20,7 +21,16 @@ LDA (label,S),Y
 	["register", "S"],
 	["punctuation", ")"],
 	["punctuation", ","],
-	["register", "Y"]
+	["register", "Y"],
+
+	["op-code", "sta"],
+	["punctuation", "("],
+	["hex-number", "$0f"],
+	["punctuation", ","],
+	["register", "sp"],
+	["punctuation", ")"],
+	["punctuation", ","],
+	["register", "y"]
 ]
 
 ----------------------------------------------------
