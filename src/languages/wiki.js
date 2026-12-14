@@ -7,6 +7,15 @@ export default {
 	grammar ({ base }) {
 		const tag = /** @type {import('../types.d.ts').GrammarToken} */ (base['tag']);
 
+		// Templates and magic words can contain templates, e.g. `{{Template1|{{Template2|arg1}}}}`.
+		// Every alternative starts differently (a character that is not part of `{{` or `}}`, or `{{`),
+		// so the pattern cannot backtrack exponentially. Templates can nest up to 8 levels deep.
+		let templateSource = /\{\{(?:(?!\{\{|\}\}).|<self>)+?\}\}/.source;
+		for (let i = 0; i < 3; i++) {
+			templateSource = templateSource.replace(/<self>/g, () => templateSource);
+		}
+		templateSource = templateSource.replace(/<self>/g, '[]');
+
 		return {
 			'block-comment': {
 				pattern: /(^|[^\\])\/\*[\s\S]*?\*\//,
@@ -53,7 +62,7 @@ export default {
 				// FIXME Nested structures should be handled
 				// {{formatnum:{{#expr:{{{3}}}}}}}
 				/\{{3}.+?\}{3}/,
-				/\{\{.+?\}\}/,
+				RegExp(templateSource),
 			],
 			'symbol': [/^#redirect/im, /~{3,5}/],
 			// Handle table attrs:
