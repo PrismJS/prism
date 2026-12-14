@@ -47,7 +47,7 @@ export default {
 				'function': {
 					$before: 'keyword',
 					pattern: RegExp(
-						/(?<![\p{L}\p{Nd}_])[\p{L}\p{Nd}_]+(?=(?:\[(?:[^\[\]]|\[[^\[\]]*\])*\])?\()(?<!<keyword>|\b_)/u.source.replace(
+						/(?<![\p{L}\p{Nd}_])(?!(?:<keyword>|_)(?![\p{L}\p{Nd}_]))[\p{L}\p{Nd}_]+(?=(?:\[(?:[^\[\]]|\[[^\[\]]*\])*\])?\()/u.source.replace(
 							/<keyword>/g,
 							() => keywords.source
 						),
