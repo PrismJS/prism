@@ -48,6 +48,17 @@ const Self = {
 
 					env.tag = 'a';
 					env.attributes.href = href;
+
+					// Decode only non-ASCII, e.g. `wiki/%D0%9A%D0%BE%D1%82` shows `wiki/Кот`.
+					// An ASCII escape like `%20` stays, so a copied URL still works
+					env.content = env.content.replace(/(?:%[89a-f][\da-f])+/gi, bytes => {
+						try {
+							return decodeURIComponent(bytes);
+						}
+						catch {
+							return bytes;
+						}
+					});
 				}
 			},
 		});
