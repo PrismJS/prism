@@ -20,8 +20,10 @@ const Self = {
 				`(?:#${balanced(/[\w\-+%~/.:=&!$'*,;@?#]/.source)}*)?`
 		);
 		const email = /\b\S+@[\w.]+[a-z]{2}/;
-		// Only a URL target: `handlers[name](event)` is code
-		const mdLink = RegExp(String.raw`\[([^\]]+)\]\((${url.source})\)`);
+		// Only a URL or `mailto:` target: `handlers[name](event)` is code
+		const mdLink = RegExp(
+			String.raw`\[([^\]]+)\]\((${url.source}|mailto:${balanced(/[^\s()]/.source)}+)\)`
+		);
 
 		const links = {
 			'md-link': mdLink,
@@ -48,6 +50,17 @@ const Self = {
 
 					env.tag = 'a';
 					env.attributes.href = href;
+
+					// Decode only non-ASCII, e.g. `wiki/%D0%9A%D0%BE%D1%82` shows `wiki/Кот`.
+					// An ASCII escape like `%20` stays, so a copied URL still works
+					env.content = env.content.replace(/(?:%[89a-f][\da-f])+/gi, bytes => {
+						try {
+							return decodeURIComponent(bytes);
+						}
+						catch {
+							return bytes;
+						}
+					});
 				}
 			},
 		});
