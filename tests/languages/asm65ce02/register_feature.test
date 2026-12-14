@@ -1,0 +1,38 @@
+LDA $8000,z
+ASL A
+LDA (label,S),Y
+sta ($0f,sp),y
+
+----------------------------------------------------
+
+[
+	["op-code", "LDA"],
+	["hex-number", "$8000"],
+	["punctuation", ","],
+	["register", "z"],
+
+	["op-code", "ASL"],
+	["register", "A"],
+
+	["op-code", "LDA"],
+	["punctuation", "("],
+	"label",
+	["punctuation", ","],
+	["register", "S"],
+	["punctuation", ")"],
+	["punctuation", ","],
+	["register", "Y"],
+
+	["op-code", "sta"],
+	["punctuation", "("],
+	["hex-number", "$0f"],
+	["punctuation", ","],
+	["register", "sp"],
+	["punctuation", ")"],
+	["punctuation", ","],
+	["register", "y"]
+]
+
+----------------------------------------------------
+
+Check for registers
