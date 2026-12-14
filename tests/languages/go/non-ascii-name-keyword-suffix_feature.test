@@ -1,0 +1,40 @@
+func обработатьfor() string { return "" }
+func Δif() {}
+func é_(x int) int { return x }
+
+----------------------------------------------------
+
+[
+	["keyword", "func"],
+	["function", "обработатьfor"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["builtin", "string"],
+	["punctuation", "{"],
+	["keyword", "return"],
+	["string", "\"\""],
+	["punctuation", "}"],
+
+	["keyword", "func"],
+	["function", "Δif"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "func"],
+	["function", "é_"],
+	["punctuation", "("],
+	"x ",
+	["builtin", "int"],
+	["punctuation", ")"],
+	["builtin", "int"],
+	["punctuation", "{"],
+	["keyword", "return"],
+	" x ",
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+A name that ends in a keyword or `_` right after a non-ASCII letter (e.g. `обработатьfor`) is still a function name.

@@ -1,0 +1,50 @@
+func جمع(أ, ب int) int { return أ + ب }
+func héllo() { forêt := 1; Δfor := nilé; ifé := 0x1é }
+len2é(1)
+
+----------------------------------------------------
+
+[
+	["keyword", "func"],
+	["function", "جمع"],
+	["punctuation", "("],
+	"أ",
+	["punctuation", ","],
+	" ب ",
+	["builtin", "int"],
+	["punctuation", ")"],
+	["builtin", "int"],
+	["punctuation", "{"],
+	["keyword", "return"],
+	" أ ",
+	["operator", "+"],
+	" ب ",
+	["punctuation", "}"],
+
+	["keyword", "func"],
+	["function", "héllo"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", "{"],
+	" forêt ",
+	["operator", ":="],
+	["number", "1"],
+	["punctuation", ";"],
+	" Δfor ",
+	["operator", ":="],
+	" nilé",
+	["punctuation", ";"],
+	" ifé ",
+	["operator", ":="],
+	" 0x1é ",
+	["punctuation", "}"],
+
+	["function", "len2é"],
+	["punctuation", "("],
+	["number", "1"],
+	["punctuation", ")"]
+]
+
+----------------------------------------------------
+
+Keywords, literals and numbers are not highlighted inside names that contain non-ASCII letters (e.g. `forêt` and `nilé`), and functions are named by the whole name.
