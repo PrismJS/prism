@@ -20,8 +20,10 @@ const Self = {
 				`(?:#${balanced(/[\w\-+%~/.:=&!$'*,;@?#]/.source)}*)?`
 		);
 		const email = /\b\S+@[\w.]+[a-z]{2}/;
-		// Only a URL target: `handlers[name](event)` is code
-		const mdLink = RegExp(String.raw`\[([^\]]+)\]\((${url.source})\)`);
+		// Only a URL or `mailto:` target: `handlers[name](event)` is code
+		const mdLink = RegExp(
+			String.raw`\[([^\]]+)\]\((${url.source}|mailto:${balanced(/[^\s()]/.source)}+)\)`
+		);
 
 		const links = {
 			'md-link': mdLink,
