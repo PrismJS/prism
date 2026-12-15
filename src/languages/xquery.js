@@ -110,31 +110,7 @@ function walkTokens (tokens) {
 export default {
 	id: 'xquery',
 	base: markup,
-	grammar ({ base }) {
-		const tag = /** @type {GrammarToken} */ (base['tag']);
-		tag.pattern =
-			/<\/?(?!\d)[^\s>\/=$<%"']+(?:\s+[^\s>\/=<"']+(?:=(?:("|')(?:\\[\s\S]|\{(?!\{)(?:\{(?:\{[^{}]*\}|[^{}])*\}|[^{}])+\}|(?!\1)[^\\])*\1|[^\s'">=<]+))?)*\s*\/?>/;
-
-		const attrValue = /** @type {GrammarToken} */ (
-			/** @type {Grammar} */ (tag.inside)['attr-value']
-		);
-		attrValue.pattern =
-			/=(?:("|')(?:\\[\s\S]|\{(?!\{)(?:\{(?:\{[^{}]*\}|[^{}])*\}|[^{}])+\}|(?!\1)[^\\])*\1|[^\s'">=]+)/;
-		const attrValueInside = /** @type {Grammar} */ (attrValue.inside);
-		attrValueInside['punctuation'] = /^="|"$/;
-		attrValueInside['expression'] = {
-			// Allow for two levels of nesting
-			pattern: /\{(?!\{)(?:\{(?:\{[^{}]*\}|[^{}])*\}|[^{}])+\}/,
-			alias: 'language-xquery',
-			inside: 'xquery',
-		};
-
-		base.$tokenize = (code, grammar, Prism) => {
-			const tokens = Prism.tokenize(code, withoutTokenize(grammar));
-			walkTokens(tokens);
-			return tokens;
-		};
-
+	grammar () {
 		return {
 			'xquery-comment': {
 				pattern: /\(:[\s\S]*?:\)/,
@@ -192,6 +168,33 @@ export default {
 				},
 			],
 			'punctuation': /[[\](){},;:/]/,
+			$merge: {
+				'tag': {
+					pattern:
+						/<\/?(?!\d)[^\s>\/=$<%"']+(?:\s+[^\s>\/=<"']+(?:=(?:("|')(?:\\[\s\S]|\{(?!\{)(?:\{(?:\{[^{}]*\}|[^{}])*\}|[^{}])+\}|(?!\1)[^\\])*\1|[^\s'">=<]+))?)*\s*\/?>/,
+					inside: {
+						'attr-value': {
+							pattern:
+								/=(?:("|')(?:\\[\s\S]|\{(?!\{)(?:\{(?:\{[^{}]*\}|[^{}])*\}|[^{}])+\}|(?!\1)[^\\])*\1|[^\s'">=]+)/,
+							inside: {
+								'punctuation': /^="|"$/,
+								'expression': {
+									// Allow for two levels of nesting
+									pattern: /\{(?!\{)(?:\{(?:\{[^{}]*\}|[^{}])*\}|[^{}])+\}/,
+									alias: 'language-xquery',
+									inside: 'xquery',
+								},
+							},
+						},
+					},
+				},
+			},
+			/** @type {Grammar['$tokenize']} */
+			$tokenize (code, grammar, Prism) {
+				const tokens = Prism.tokenize(code, withoutTokenize(grammar));
+				walkTokens(tokens);
+				return tokens;
+			},
 		};
 	},
 };
