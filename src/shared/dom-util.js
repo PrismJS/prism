@@ -30,7 +30,8 @@ export function getLanguage (element) {
 export function setLanguage (element, language) {
 	// remove all `language-xxxx` classes
 	// (this might leave behind a leading space)
-	element.className = element.className.replace(RegExp(lang, 'gi'), '');
+	// (`RegExp(regex, flags)` throws in IE10/11, so pass the source string)
+	element.className = element.className.replace(RegExp(lang.source, 'gi'), '');
 
 	// add the new `language-xxxx` class
 	// (using `classList` will automatically clean up spaces for us)
