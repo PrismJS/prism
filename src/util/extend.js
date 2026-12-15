@@ -31,8 +31,8 @@ export function extend (base, grammar) {
 	const lang = deepClone(base);
 
 	for (const key in grammar) {
-		if (typeof key !== 'string' || key.startsWith('$')) {
-			// ignore special keys
+		if (['$insert', '$insertBefore', '$insertAfter', '$delete', '$merge'].includes(key)) {
+			// patch instructions, applied below
 			continue;
 		}
 
