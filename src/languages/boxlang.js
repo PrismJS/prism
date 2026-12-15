@@ -30,6 +30,20 @@ export const internalTypes =
 // The formats a query or a remote function can return: `returnType: "array"` and `returnFormat="json"`
 export const returnFormats = 'array|json|plain|query|struct|wddx|xml';
 
+// The type of a parameter: `string x`, `required models.User user`
+/** @type {import('../types.d.ts').GrammarToken} */
+const parameterType = {
+	alias: 'class-name',
+	pattern: RegExp(
+		/((?:\(|,)\s*(?:required\s+)?)(?!(?:default|required)(?![\w$]))/.source +
+			type +
+			`(?=\\s+(?!(?:default|required)(?![\\w$]))[a-z_$])`,
+		'i'
+	),
+	lookbehind: true,
+	inside: undefined,
+};
+
 // Inside of a type: the internal types are highlighted differently than the names of classes
 /** @type {import('../types.d.ts').Grammar} */
 const typeInside = {
@@ -38,9 +52,16 @@ const typeInside = {
 		alias: 'builtin',
 	},
 };
+parameterType.inside = typeInside;
 
 // An interpolation `#expr#` inside of a string. Quoted strings inside of the expression are skipped over.
 // The `#` starts an interpolation only after an even number of hashes: `###1#` is an escaped hash `##` and then `#1#`.
+// Words that are keywords only when a statement-like construct follows. They are plain names in `if ( param.required )`,
+// `for ( var property in props )` and `thread = x`.
+const weakKeywords = 'assert|include|lock|param|property|required|thread|transaction|when';
+const wordOperators =
+	'and|castas|contains|eq|equal|ge|gt|gte|in|instanceof|is|isnot|le|lt|lte|mod|neq|not|or|xor';
+
 const interpolation = /(?<=(?:^|[^#])(?:##)*)#(?:[^#"'\r\n]|"[^"\r\n]*"|'[^'\r\n]*')+#/.source;
 
 // Either an interpolation or an escaped hash (`##`). This is a single alternative so that `##` has exactly one way to be matched.
@@ -240,7 +261,8 @@ export default {
 				},
 			},
 
-			...attributeTypeTokens,
+			// `returnType: "array"` of queryExecute options. The other attribute types are not matched in structs: `{ "type": "object" }`
+			'return-format': attributeTypeTokens['return-format'],
 			'string': stringTokens,
 
 			// @singleton, @foo-bar.baz, @foo( "bar", 1 ). Very similar to annotations in Java.
@@ -289,13 +311,25 @@ export default {
 			// property name="foo" type="string" default="bar";
 			'property-attributes': {
 				pattern: RegExp(
-					/((?:^|[^\w$.])property(?![\w$]))/.source +
-						/(?:[^;{}"']|"[^"]*"|'[^']*')+/.source,
+					/((?:^|[^\w$.])property(?=\s+(?!(?:<ops>)(?![\w$]))[a-z_$]))/.source.replace(
+						'<ops>',
+						wordOperators
+					) + /(?:[^;{}"']|"[^"]*"|'[^']*')+/.source,
 					'i'
 				),
 				lookbehind: true,
 				greedy: true,
 				inside: {
+					// property String name;
+					'property-type': {
+						alias: 'class-name',
+						pattern: RegExp(
+							/(^\s*)/.source + type + `(?=\\s+${id}(?![\\w$]|\\s*[=:]))`,
+							'i'
+						),
+						lookbehind: true,
+						inside: typeInside,
+					},
 					...attributeTypeTokens,
 					'quoted-string': regionStrings,
 					'attr-name': attrName,
@@ -353,18 +387,20 @@ export default {
 						pattern: RegExp(/(?<=^\s+)/.source + id + /(?=\s*\()/.source, 'i'),
 					},
 					'quoted-string': regionStrings,
-					'parameter-type': {
-						alias: 'class-name',
-						pattern: RegExp(
-							/((?:\(|,)\s*(?:required\s+)?)(?!(?:default|required)(?![\w$]))/
-								.source +
-								type +
-								`(?=\\s+(?!(?:default|required)(?![\\w$]))[a-z_$])`,
-							'i'
-						),
-						lookbehind: true,
-						inside: typeInside,
-					},
+					'parameter-type': parameterType,
+					$rest: 'boxlang',
+				},
+			},
+
+			// ( string x ) -> x.len()
+			'lambda-parameters': {
+				// Only lambdas with a typed parameter: `( string x ) -> x`. The others need no extra token.
+				pattern:
+					/\((?=[^(){};"'=]*?[\w$\]]\s+[a-z_$])(?:[^(){};"']|"[^"]*"|'[^']*')*\)(?=\s*(?:->|=>))/,
+				greedy: true,
+				inside: {
+					'quoted-string': regionStrings,
+					'parameter-type': parameterType,
 					$rest: 'boxlang',
 				},
 			},
@@ -393,10 +429,10 @@ export default {
 				// String function foo() and MyClass[] function foo()
 				{
 					pattern: RegExp(
-						/(?<![\w$.])(?!(?:abstract|default|final|package|private|public|remote|static)(?![\w$]))/
+						/(?<![\w$.])(?!(?:abstract|default|false|final|null|package|private|public|remote|static|true)(?![\w$]))/
 							.source +
 							id +
-							/(?:\.[a-z_$][\w$]*)*(?:\[\])?(?=\s+function\b)/.source,
+							/(?:\.[a-z_$][\w$]*)*(?:\[\])?(?=[ \t]+function\b)/.source,
 						'i'
 					),
 					inside: typeInside,
@@ -463,8 +499,12 @@ export default {
 
 			// Keywords are not highlighted when they are accessed as a member (`foo.default`)
 			'keyword': {
-				pattern:
-					/(?<![\w$.])(?:abort|abstract|as|assert|break|case|castas|catch|class|continue|default|do|else|exit|final|finally|for|function|if|import|in|include|instanceof|interface|lock|new|package|param|private|property|public|remote|required|rethrow|return|static|switch|thread|throw|transaction|try|var|when|while)(?![\w$])/i,
+				pattern: RegExp(
+					/(?<![\w$.])(?:abort|abstract|as|break|case|castas|catch|class|continue|default|do|else|exit|final|finally|for|function|if|import|in|instanceof|interface|new|package|private|public|remote|rethrow|return|static|switch|throw|try|var|while)(?![\w$])/
+						.source +
+						`|(?<![\\w$.])(?:${weakKeywords})(?![\\w$])(?!(?:[ \\t]*(?:[.,;)=\\[\\]:?]|\\r?\\n(?![ \\t]*[\\w$.-]+[ \\t]*=(?!=)))|[ \\t]+(?:${wordOperators})(?![\\w$])))`,
+					'i'
+				),
 			},
 			'boolean': /\b(?:false|true)\b/i,
 			'constant': {

@@ -1,0 +1,44 @@
+property String name;
+property models.User owner;
+property name="x" type="string";
+property name default="x";
+
+----------------------------------------------------
+
+[
+	["keyword", "property"],
+	["property-attributes", [
+		["property-type", [
+			["builtin-type", "String"]
+		]],
+		" name"
+	]],
+	["punctuation", ";"],
+
+	["keyword", "property"],
+	["property-attributes", [
+		["property-type", ["models.User"]],
+		" owner"
+	]],
+	["punctuation", ";"],
+
+	["keyword", "property"],
+	["property-attributes", [
+		["attr-name", "name"],
+		["operator", "="],
+		["quoted-string", ["\"x\""]],
+		["attr-name", "type"],
+		["operator", "="],
+		["builtin-type", "\"string\""]
+	]],
+	["punctuation", ";"],
+
+	["keyword", "property"],
+	["property-attributes", [
+		" name ",
+		["attr-name", "default"],
+		["operator", "="],
+		["quoted-string", ["\"x\""]]
+	]],
+	["punctuation", ";"]
+]

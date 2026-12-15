@@ -1,0 +1,35 @@
+pseudoRan = true
+
+function foo() {
+}
+String function bar() {
+}
+
+----------------------------------------------------
+
+[
+	"pseudoRan ", ["operator", "="], ["boolean", "true"],
+
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "foo"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+
+	["punctuation", "}"],
+
+	["class-name", [
+		["builtin-type", "String"]
+	]],
+	["keyword", "function"],
+	["function-parameters", [
+		["function-name", "bar"],
+		["punctuation", "("],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+
+	["punctuation", "}"]
+]

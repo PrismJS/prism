@@ -1,0 +1,65 @@
+for ( var property in allProperties ) {
+}
+if ( param.required ) {
+}
+thread = 1
+property.type = "any"
+param name="url.id" default=1;
+thread name="t" {
+}
+include "foo.bxm"
+
+----------------------------------------------------
+
+[
+	["keyword", "for"],
+	["punctuation", "("],
+	["modifier", "var"],
+	" property ",
+	["keyword", "in"],
+	" allProperties ",
+	["punctuation", ")"],
+	["punctuation", "{"],
+
+	["punctuation", "}"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	" param",
+	["punctuation", "."],
+	"required ",
+	["punctuation", ")"],
+	["punctuation", "{"],
+
+	["punctuation", "}"],
+
+	"\r\nthread ",
+	["operator", "="],
+	["number", "1"],
+
+	"\r\nproperty",
+	["punctuation", "."],
+	"type ",
+	["operator", "="],
+	["string", ["\"any\""]],
+
+	["keyword", "param"],
+	" name",
+	["operator", "="],
+	["string", ["\"url.id\""]],
+	["keyword", "default"],
+	["operator", "="],
+	["number", "1"],
+	["punctuation", ";"],
+
+	["keyword", "thread"],
+	" name",
+	["operator", "="],
+	["string", ["\"t\""]],
+	["punctuation", "{"],
+
+	["punctuation", "}"],
+
+	["keyword", "include"],
+	["string", ["\"foo.bxm\""]]
+]

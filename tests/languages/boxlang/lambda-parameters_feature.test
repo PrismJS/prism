@@ -1,0 +1,33 @@
+c = ( string x ) -> x.len();
+d = ( x ) -> x;
+
+----------------------------------------------------
+
+[
+	"c ",
+	["operator", "="],
+	["lambda-parameters", [
+		["punctuation", "("],
+		["parameter-type", [
+			["builtin-type", "string"]
+		]],
+		" x ",
+		["punctuation", ")"]
+	]],
+	["operator", "->"],
+	" x",
+	["punctuation", "."],
+	["function", "len"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	"\r\nd ",
+	["operator", "="],
+	["punctuation", "("],
+	" x ",
+	["punctuation", ")"],
+	["operator", "->"],
+	" x",
+	["punctuation", ";"]
+]

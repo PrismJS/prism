@@ -1,0 +1,38 @@
+var schema = { "type": "object" };
+queryExecute( "SELECT 1", {}, { returnType: "array" } );
+
+----------------------------------------------------
+
+[
+	["modifier", "var"],
+	" schema ",
+	["operator", "="],
+	["punctuation", "{"],
+	["string", ["\"type\""]],
+	["punctuation", ":"],
+	["string", ["\"object\""]],
+	["punctuation", "}"],
+	["punctuation", ";"],
+
+	["function", "queryExecute"],
+	["punctuation", "("],
+	["sql-string", [
+		["string", "\""],
+		["language-sql", [
+			["keyword", "SELECT"],
+			["number", "1"]
+		]],
+		["string", "\""]
+	]],
+	["punctuation", ","],
+	["punctuation", "{"],
+	["punctuation", "}"],
+	["punctuation", ","],
+	["punctuation", "{"],
+	" returnType",
+	["punctuation", ":"],
+	["return-format", "\"array\""],
+	["punctuation", "}"],
+	["punctuation", ")"],
+	["punctuation", ";"]
+]
