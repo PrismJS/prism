@@ -300,7 +300,7 @@ export default {
 		// Only allow alpha-numeric HTML tags, not XML tags
 		const tag = /** @type {GrammarToken} */ (base.tag);
 		tag.pattern =
-			/<\/?(?!\d)[a-z0-9]+(?:\s+[^\s>\/=]+(?:=(?:("|')(?:\\[\s\S]|(?!\1)[^\\])*\1|[^\s'">=]+))?)*\s*\/?>/i;
+			/<\/?(?!\d)[a-z0-9]+(?:\s+[^\s>\/=<"']+(?:=(?:("|')(?:\\[\s\S]|(?!\1)[^\\])*\1|[^\s'">=<]+))?)*\s*\/?>/i;
 
 		return {
 			'phrase': phrase,

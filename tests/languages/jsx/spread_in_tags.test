@@ -4,6 +4,7 @@
 <div {...{onClick, disabled}}></div>
 <div {...foo()}></div>
 <div {...(foo ?? bar)}></div>
+<input {...register("email")} />
 
 ----------------------------------------------------
 
@@ -118,6 +119,21 @@
 		["punctuation", "</"],
 		["tag", ["div"]],
 		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["input"]],
+		["spread", [
+			["punctuation", "{"],
+			["operator", "..."],
+			["function", "register"],
+			["punctuation", "("],
+			["string", "\"email\""],
+			["punctuation", ")"],
+			["punctuation", "}"]
+		]],
+		["punctuation", "/>"]
 	]]
 ]
 

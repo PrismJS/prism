@@ -1,0 +1,61 @@
+<div foo<div>
+<a href=x<b>
+<a title="a<b">
+<a "x" y>
+<'a>
+<!DOCTYPE html <!DOCTYPE x>
+<!DOCTYPE a [<!DOCTYPE b []>
+
+----------------------------------------------------
+
+[
+	"<div foo",
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["div"]],
+		["punctuation", ">"]
+	]],
+
+	"\r\n<a href=x",
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["b"]],
+		["punctuation", ">"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["a"]],
+		["attr-name", ["title"]],
+		["attr-value", [
+			["punctuation", "="],
+			["punctuation", "\""],
+			"a<b",
+			["punctuation", "\""]
+		]],
+		["punctuation", ">"]
+	]],
+
+	"\r\n<a \"x\" y>\r\n<'a>\r\n<!DOCTYPE html ",
+	["doctype", [
+		["punctuation", "<!"],
+		["doctype-tag", "DOCTYPE"],
+		["name", "x"],
+		["punctuation", ">"]
+	]],
+
+	"\r\n<!DOCTYPE a [",
+	["doctype", [
+		["punctuation", "<!"],
+		["doctype-tag", "DOCTYPE"],
+		["name", "b"],
+		["punctuation", "["],
+		["punctuation", "]"],
+		["punctuation", ">"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks that a tag or a doctype does not match across a "<" outside quotes, and that a tag name or attribute name with a quote does not match.
+A "<" inside a quoted value stays in the tag.

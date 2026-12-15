@@ -37,7 +37,7 @@ export default {
 				'tag': {
 					// Regexp copied from markup, with a negative look-ahead added
 					pattern:
-						/<(?!%)\/?[^\s>\/]+(?:\s+[^\s>\/=]+(?:=(?:("|')(?:\\[\s\S]|(?!\1)[^\\])*\1|[^\s'">=]+))?)*\s*\/?>/,
+						/<(?!%)\/?[^\s>\/<"']+(?:\s+[^\s>\/=<"']+(?:=(?:("|')(?:\\[\s\S]|(?!\1)[^\\])*\1|[^\s'">=<]+))?)*\s*\/?>/,
 				},
 			},
 			$insertBefore: {

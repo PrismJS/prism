@@ -1,0 +1,17 @@
+<!ENTITY writer "Donald Duck.">
+
+----------------------------------------------------
+
+[
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["!ENTITY"]],
+		["attr-name", ["writer"]],
+		["string", "\"Donald Duck.\""],
+		["punctuation", ">"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for declarations in a standalone DTD.
