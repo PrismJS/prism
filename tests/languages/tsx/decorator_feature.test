@@ -1,0 +1,36 @@
+@Component()
+class App {
+	@Input() name: string;
+}
+
+----------------------------------------------------
+
+[
+	["decorator", [
+		["at", "@"],
+		["function", "Component"]
+	]],
+	["punctuation", "("],
+	["punctuation", ")"],
+
+	["keyword", "class"],
+	["class-name", ["App"]],
+	["punctuation", "{"],
+
+	["decorator", [
+		["at", "@"],
+		["function", "Input"]
+	]],
+	["punctuation", "("],
+	["punctuation", ")"],
+	" name",
+	["operator", ":"],
+	["builtin", "string"],
+	["punctuation", ";"],
+
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks that decorators are highlighted as in TypeScript.

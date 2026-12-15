@@ -1,5 +1,5 @@
 import { getTextContent, Token } from '../core/classes/token.js';
-import { insertBefore, withoutTokenize } from '../util/language-util.js';
+import { withoutTokenize } from '../util/language-util.js';
 import javascript from './javascript.js';
 import markup from './markup.js';
 
@@ -115,8 +115,9 @@ function walkTokens (tokens) {
 /** @type {import('../types.d.ts').LanguageProto<'jsx'>} */
 export default {
 	id: 'jsx',
-	require: [markup, javascript],
-	grammar ({ extend }) {
+	base: markup,
+	require: javascript,
+	grammar ({ languages }) {
 		const space = /(?:\s|\/\/.*(?!.)|\/\*(?:[^*]|\*(?!\/))\*\/)/.source;
 		const braces = /(?:\{(?:\{(?:\{[^{}]*\}|[^{}])*\}|[^{}])*\})/.source;
 		let spread = /(?:\{<S>*\.{3}(?:[^{}]|<BRACES>)*\})/.source;
@@ -137,57 +138,62 @@ export default {
 
 		spread = re(spread).source;
 
-		const javascript = extend('javascript', {});
-		const jsx = extend('markup', javascript);
+		const { comment, ...js } = /** @type {GrammarTokens} */ (languages.javascript);
 
-		const tag =
-			/** @type {GrammarToken & {inside: Grammar & {tag: GrammarToken & { inside: Grammar };'attr-value': GrammarToken;};}} */ (
-				jsx.tag
-			);
-		tag.pattern = re(
-			/<\/?(?:[\w.:-]+(?:<S>+(?:[\w.:$-]+(?:=(?:"(?:\\[\s\S]|[^\\"])*"|'(?:\\[\s\S]|[^\\'])*'|[^\s{'"/>=]+|<BRACES>))?|<SPREAD>))*<S>*\/?)?>/
-				.source
-		);
-
-		tag.inside['attr-value'].pattern =
-			/=(?!\{)(?:"(?:\\[\s\S]|[^\\"])*"|'(?:\\[\s\S]|[^\\'])*'|[^\s'">]+)/;
-		tag.inside['tag'].inside['class-name'] = /^[A-Z]\w*(?:\.[A-Z]\w*)*$/;
-		tag.inside['comment'] = javascript['comment'];
-
-		insertBefore(tag.inside, 'string', {
-			'spread': {
-				pattern: re(/<SPREAD>/.source),
-				inside: 'jsx',
-			},
-		});
-
-		insertBefore(tag.inside, 'special-attr', {
-			'script': {
-				// Allow for two levels of nesting
-				pattern: re(/=<BRACES>/.source),
-				alias: 'language-javascript',
-				inside: /** @type {Grammar} */ ({
-					'script-punctuation': {
-						pattern: /^=(?=\{)/,
-						alias: 'punctuation',
+		return {
+			'comment': comment,
+			$insertAfter: { 'entity': js },
+			$insert: {
+				'spread': {
+					pattern: re(/<SPREAD>/.source),
+					inside: 'jsx',
+					$before: 'tag/string',
+				},
+				'script': {
+					// Allow for two levels of nesting
+					pattern: re(/=<BRACES>/.source),
+					alias: 'language-javascript',
+					inside: {
+						'script-punctuation': {
+							pattern: /^=(?=\{)/,
+							alias: 'punctuation',
+						},
+						$rest: 'jsx',
 					},
-					$rest: /** @type {Grammar['$rest']} */ ('jsx'),
-				}),
+					$before: 'tag/special-attr',
+				},
 			},
-		});
-
-		jsx.$tokenize = (code, grammar, Prism) => {
-			const tokens = Prism.tokenize(code, withoutTokenize(grammar));
-			walkTokens(tokens);
-			return tokens;
+			$merge: {
+				'tag': {
+					pattern: re(
+						/<\/?(?:[\w.:-]+(?:<S>+(?:[\w.:$-]+(?:=(?:"(?:\\[\s\S]|[^\\"])*"|'(?:\\[\s\S]|[^\\'])*'|[^\s{'"/>=]+|<BRACES>))?|<SPREAD>))*<S>*\/?)?>/
+							.source
+					),
+					inside: {
+						'tag': {
+							inside: {
+								'class-name': /^[A-Z]\w*(?:\.[A-Z]\w*)*$/,
+							},
+						},
+						'attr-value': {
+							pattern:
+								/=(?!\{)(?:"(?:\\[\s\S]|[^\\"])*"|'(?:\\[\s\S]|[^\\'])*'|[^\s'">]+)/,
+						},
+						'comment': comment,
+					},
+				},
+			},
+			$tokenize (code, grammar, Prism) {
+				const tokens = Prism.tokenize(code, withoutTokenize(grammar));
+				walkTokens(tokens);
+				return tokens;
+			},
 		};
-
-		return jsx;
 	},
 };
 
 /**
  * @typedef {import('../types.d.ts').Grammar} Grammar
  * @typedef {import('../types.d.ts').TokenStream} TokenStream
- * @typedef {import('../types.d.ts').GrammarToken} GrammarToken
+ * @typedef {import('../types.d.ts').GrammarTokens} GrammarTokens
  */
