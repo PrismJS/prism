@@ -6,12 +6,6 @@ export default {
 	id: 'flow',
 	base: javascript,
 	grammar ({ base }) {
-		const fnVariable = /** @type {import('../types.d.ts').GrammarToken} */ (
-			base['function-variable']
-		);
-		fnVariable.pattern =
-			/(?!\s)[_$a-z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*=\s*(?:function\b|(?:\([^()]*\)(?:\s*:\s*\w+)?|(?!\s)[_$a-z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*)\s*=>))/i;
-
 		return {
 			'keyword': [
 				{
@@ -39,6 +33,12 @@ export default {
 				},
 			},
 			$delete: ['parameter'],
+			$merge: {
+				'function-variable': {
+					pattern:
+						/(?!\s)[_$a-z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*=\s*(?:function\b|(?:\([^()]*\)(?:\s*:\s*\w+)?|(?!\s)[_$a-z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*)\s*=>))/i,
+				},
+			},
 		};
 	},
 };

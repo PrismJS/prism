@@ -4,7 +4,7 @@ import markup from './markup.js';
 export default {
 	id: 'textile',
 	base: markup,
-	grammar ({ base }) {
+	grammar () {
 		// We don't allow for pipes inside parentheses
 		// to not break table pattern |(. foo |). bar |
 		const modifierRegex = /\([^|()\n]+\)|\[[^\]\n]+\]|\{[^}\n]+\}/.source;
@@ -297,13 +297,15 @@ export default {
 		// Allow some styles inside table cells
 		Object.assign(phraseInside['table'].inside, nestedPatterns);
 
-		// Only allow alpha-numeric HTML tags, not XML tags
-		const tag = /** @type {GrammarToken} */ (base.tag);
-		tag.pattern =
-			/<\/?(?!\d)[a-z0-9]+(?:\s+[^\s>\/=<"']+(?:=(?:("|')(?:\\[\s\S]|(?!\1)[^\\])*\1|[^\s'">=<]+))?)*\s*\/?>/i;
-
 		return {
 			'phrase': phrase,
+			$merge: {
+				'tag': {
+					// Only allow alpha-numeric HTML tags, not XML tags
+					pattern:
+						/<\/?(?!\d)[a-z0-9]+(?:\s+[^\s>\/=<"']+(?:=(?:("|')(?:\\[\s\S]|(?!\1)[^\\])*\1|[^\s'">=<]+))?)*\s*\/?>/i,
+				},
+			},
 		};
 	},
 };
