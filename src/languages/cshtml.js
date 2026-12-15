@@ -1,4 +1,3 @@
-import { insertBefore } from '../util/language-util.js';
 import csharp from './csharp.js';
 import markup from './markup.js';
 
@@ -8,7 +7,7 @@ export default {
 	base: markup,
 	require: csharp,
 	alias: 'razor',
-	grammar ({ extend }) {
+	grammar ({ languages }) {
 		// Docs:
 		// https://docs.microsoft.com/en-us/aspnet/core/razor-pages/?view=aspnetcore-5.0&tabs=visual-studio
 		// https://docs.microsoft.com/en-us/aspnet/core/mvc/views/razor?view=aspnetcore-5.0
@@ -139,14 +138,14 @@ export default {
 		// In the below code, both CSHTML and C#+HTML will be create as separate language definitions that reference each
 		// other. However, only CSHTML will be exported via `Prism.languages`.
 
-		const csharpWithHtml = extend('csharp', {});
-		insertBefore(csharpWithHtml, 'string', {
+		const csharpWithHtml = {
 			'html': {
 				pattern: RegExp(tagRegion),
 				greedy: true,
 				inside: 'cshtml',
 			},
-		});
+			...languages.csharp,
+		};
 
 		const cs = {
 			pattern: /\S[\s\S]*/,
