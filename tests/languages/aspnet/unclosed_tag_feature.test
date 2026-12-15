@@ -1,0 +1,34 @@
+<div foo<div>
+<a href=x<b>
+<a x'y>
+<'a>
+<a<b>
+
+----------------------------------------------------
+
+[
+	"<div foo",
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["div"]],
+		["punctuation", ">"]
+	]],
+
+	"\r\n<a href=x",
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["b"]],
+		["punctuation", ">"]
+	]],
+
+	"\r\n<a x'y>\r\n<'a>\r\n<a",
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["b"]],
+		["punctuation", ">"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks that a tag does not match across a "<" outside quotes, or with a quote in its name or an attribute name.

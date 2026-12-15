@@ -154,7 +154,7 @@ export default {
 		tag.inside['tag'].inside['class-name'] = /^[A-Z]\w*(?:\.[A-Z]\w*)*$/;
 		tag.inside['comment'] = javascript['comment'];
 
-		insertBefore(tag.inside, 'attr-name', {
+		insertBefore(tag.inside, 'string', {
 			'spread': {
 				pattern: re(/<SPREAD>/.source),
 				inside: 'jsx',

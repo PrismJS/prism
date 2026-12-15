@@ -25,7 +25,7 @@ export default {
 			'doctype': {
 				// https://www.w3.org/TR/xml/#NT-doctypedecl
 				pattern:
-					/<!DOCTYPE(?:[^>"'[\]]|"[^"]*"|'[^']*')+(?:\[(?:[^<"'\]]|"[^"]*"|'[^']*'|<(?!!--)|<!--(?:[^-]|-(?!->))*-->)*\]\s*)?>/i,
+					/<!DOCTYPE(?:[^<>"'[\]]|"[^"]*"|'[^']*')+(?:\[(?:[^<"'\]]|"[^"]*"|'[^']*'|<(?!!--|!DOCTYPE)|<!--(?:[^-]|-(?!->))*-->)*\]\s*)?>/i,
 				greedy: true,
 				inside: {
 					'internal-subset': {
@@ -48,7 +48,8 @@ export default {
 				greedy: true,
 			},
 			'tag': {
-				pattern: MARKUP_TAG,
+				// DTD declarations quote literals, not attribute values, e.g. `<!ENTITY copy "&#169;">`.
+				pattern: RegExp(MARKUP_TAG.source + '|' + /<!(?:[^<>"']|"[^"]*"|'[^']*')+>/.source),
 				greedy: true,
 				inside: {
 					'tag': {
@@ -75,6 +76,7 @@ export default {
 						},
 					},
 					'punctuation': /^<\/?|\/?>$/,
+					'string': /"[^"]*"|'[^']*'/,
 					'attr-name': {
 						pattern: /[^\s>\/]+/,
 						inside: {
