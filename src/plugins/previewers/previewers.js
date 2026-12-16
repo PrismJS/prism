@@ -429,8 +429,9 @@ const previewers = {
 		},
 		tokens: {
 			'gradient': {
+				// Up to four levels of nested parentheses: `rgba(var(--a, var(--b, #fff)), 1)`
 				pattern:
-					/(?:\b|\B-[a-z]{1,10}-)(?:repeating-)?(?:linear|radial)-gradient\((?:(?:hsl|rgb)a?\(.+?\)|[^\)])+\)/gi,
+					/(?:\b|\B-[a-z]{1,10}-)(?:repeating-)?(?:linear|radial)-gradient\((?:[^()]|\((?:[^()]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))*\))+\)/gi,
 				inside: {
 					'function': /[\w-]+(?=\()/,
 					'punctuation': /[(),]/,

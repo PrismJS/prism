@@ -35,6 +35,15 @@ a
 		});
 	});
 
+	it('should keep a gradient with nested functions in one token', ({ util }) => {
+		util.assert.highlightElement({
+			language: 'css',
+			code: `a {
+	background: linear-gradient(calc(90deg + 10deg), red, blue);
+}`,
+		});
+	});
+
 	it('should add previewer tokens in markup attributes', ({ util }) => {
 		util.assert.highlightElement({
 			language: 'markup',
