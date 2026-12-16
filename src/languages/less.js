@@ -22,7 +22,9 @@ export default {
 				},
 			],
 			'atrule': {
-				pattern: /@[\w-](?:\((?:[^(){}]|\([^(){}]*\))*\)|[^(){};\s]|\s+(?!\s))*?(?=\s*\{)/,
+				pattern:
+					/((?:^|[{;]|\}(?<!@\{[\w-]+\}))\s*)@[\w-](?:\((?:[^(){}]|\([^(){}]*\))*\)|[^(){};\s]|\s+(?!\s))*?(?=\s*\{)/,
+				lookbehind: true,
 				inside: {
 					'punctuation': /[:()]/,
 				},
@@ -30,14 +32,15 @@ export default {
 			// selectors and mixins are considered the same
 			'selector': {
 				pattern:
-					/(?:@\{[\w-]+\}|[^{};\s@])(?:@\{[\w-]+\}|\((?:[^(){}]|\([^(){}]*\))*\)|[^(){};@\s]|\s+(?!\s))*?(?=\s*\{)/,
+					/((?:^|[{;]|\}(?<!@\{[\w-]+\}))\s*)(?:@\{[\w-]+\}|[^{};\s@])(?:@\{[\w-]+\}|\((?:[^(){}]|\([^(){}]*\))*\)|[^(){};@\s]|\s+(?!\s))*?(?=\s*\{)/,
+				lookbehind: true,
 				inside: {
 					// mixin parameters
-					'variable': /@+[\w-]+/,
+					'variable': /(?<!@)@+[\w-]+/,
 				},
 			},
 
-			'property': /(?:@\{[\w-]+\}|[\w-])+(?:\+_?)?(?=\s*:)/,
+			'property': /(?<![-\w]|@\{[\w-]+\})(?:@\{[\w-]+\}|[\w-])+(?:\+_?)?(?=\s*:)/,
 			'operator': /[+\-*\/]/,
 			$insertBefore: {
 				'property': {
@@ -54,7 +57,7 @@ export default {
 						/@@?[\w-]+/,
 					],
 					'mixin-usage': {
-						pattern: /([{;]\s*)[.#](?!\d)[\w-].*?(?=[(;])/,
+						pattern: /([{;]\s*)[.#](?!\d)[\w-][^{}\r\n]*?(?=[(;])/,
 						lookbehind: true,
 						alias: 'function',
 					},

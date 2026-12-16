@@ -11,14 +11,16 @@ export default {
 				lookbehind: true,
 			},
 			'atrule': {
-				pattern: /@[\w-](?:\([^()]+\)|[^()\s]|\s+(?!\s))*?(?=\s+[{;])/,
+				pattern:
+					/((?:^|[{;]|\}(?<!#\{\$[-\w]+\}))\s*)@[\w-](?:\([^()]+\)|#\{\$[-\w]+\}|[^;{}()\s]|\s+(?!\s))*?(?=\s+[{;])/,
+				lookbehind: true,
 				inside: {
 					'rule': /@[\w-]+/,
 					$rest: 'scss',
 				},
 			},
 			// url, compassified
-			'url': /(?:[-a-z]+-)?url(?=\()/i,
+			'url': /(?<![-\w])(?:[-a-z]+-)?url(?=\()/i,
 			// CSS selector regex is not appropriate for Sass
 			// since there can be lot more things (var, @ directive, nesting..)
 			// a selector must start at the end of a property or after a brace (end of other rules or nesting)
@@ -29,7 +31,8 @@ export default {
 			'selector': {
 				// Initial look-ahead is used to prevent matching of blank selectors
 				pattern:
-					/(?=\S)[^@;{}()]?(?:[^@;{}()\s]|\s+(?!\s)|#\{\$[-\w]+\}|:[-\w]+\((?:[^()]|\([^()]*\))*\))+(?=\s*\{(?:\}|\s|[^}][^:{}]*[:{][^}]))/,
+					/((?:^|[{;]|\}(?<!#\{\$[-\w]+\}))\s*)(?=\S)[^@;{}()]?(?:[^@;{}()\s]|\s+(?!\s)|#\{\$[-\w]+\}|:[-\w]+\((?:[^()]|\([^()]*\))*\))+(?=\s*\{(?:\}|\s|[^}][^:{}]*[:{][^}]))/,
+				lookbehind: true,
 				inside: {
 					'parent': {
 						pattern: /&/,
@@ -40,7 +43,7 @@ export default {
 				},
 			},
 			'property': {
-				pattern: /(?:[-\w]|\$[-\w]|#\{\$[-\w]+\})+(?=\s*:)/,
+				pattern: /(?<![-\w$]|#\{\$[-\w]+\})(?:[-\w]|\$[-\w]|#\{\$[-\w]+\})+(?=\s*:)/,
 				inside: {
 					'variable': /\$[-\w]+|#\{\$[-\w]+\}/,
 				},

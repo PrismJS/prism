@@ -1,0 +1,127 @@
+@media @desktop {}
+@media (min-width: @bp) {}
+.a {
+	.nested {}
+	color: red;
+	.after-prop {}
+}
+.a { color: @{c}} .after-interp-block {}
+div {
+	@{a}@{b}: 1;
+	font-weight: bold;
+}
+a{}color: red;
+.box {
+	.bordered();
+	.unterminated {
+		color: blue;
+	}
+}
+.unterminated-selector
+unterminated-property
+@unterminated-atrule
+
+----------------------------------------------------
+
+[
+	["atrule", ["@media @desktop"]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["atrule", [
+		"@media ",
+		["punctuation", "("],
+		"min-width",
+		["punctuation", ":"],
+		" @bp",
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["selector", [".a"]],
+	["punctuation", "{"],
+
+	["selector", [".nested"]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["property", "color"],
+	["punctuation", ":"],
+	" red",
+	["punctuation", ";"],
+
+	["selector", [".after-prop"]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["punctuation", "}"],
+
+	["selector", [".a"]],
+	["punctuation", "{"],
+	["property", "color"],
+	["punctuation", ":"],
+	" @",
+	["punctuation", "{"],
+	"c",
+	["punctuation", "}"],
+	["punctuation", "}"],
+	["selector", [".after-interp-block"]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["selector", ["div"]],
+	["punctuation", "{"],
+
+	["property", "@{a}@{b}"],
+	["punctuation", ":"],
+	" 1",
+	["punctuation", ";"],
+
+	["property", "font-weight"],
+	["punctuation", ":"],
+	" bold",
+	["punctuation", ";"],
+
+	["punctuation", "}"],
+
+	["selector", ["a"]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+	["property", "color"],
+	["punctuation", ":"],
+	" red",
+	["punctuation", ";"],
+
+	["selector", [".box"]],
+	["punctuation", "{"],
+
+	["mixin-usage", ".bordered"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["selector", [".unterminated"]],
+	["punctuation", "{"],
+
+	["property", "color"],
+	["punctuation", ":"],
+	" blue",
+	["punctuation", ";"],
+
+	["punctuation", "}"],
+
+	["punctuation", "}"],
+
+	"\r\n.unterminated",
+	["operator", "-"],
+	"selector\r\nunterminated",
+	["operator", "-"],
+	"property\r\n",
+
+	["variable", "@unterminated-atrule"]
+]
+
+----------------------------------------------------
+
+Checks LESS at-rule, selector, property, and mixin-usage highlighting across block/interpolation boundaries and unterminated inputs (issue #4092).

@@ -1,0 +1,113 @@
+@media #{$media} {}
+@media screen and (min-width: #{$bp}) {}
+div {
+	.nested {
+		color: #{$c};
+	}
+	&:hover {
+		#{$a}#{$b}: 1;
+	}
+}
+div { color: #{$c}} .after-interp-block {}
+a{}color: red;
+background: url('a.png'), image-url('b.png'), foourl('c.png');
+.unterminated-selector
+unterminated-property
+@unterminated-atrule
+
+----------------------------------------------------
+
+[
+	["atrule", [
+		["rule", "@media"],
+		["variable", "#{$media}"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["atrule", [
+		["rule", "@media"],
+		" screen ",
+		["operator", "and"],
+		["punctuation", "("],
+		["property", ["min-width"]],
+		["punctuation", ":"],
+		["variable", "#{$bp}"],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["selector", ["div "]],
+	["punctuation", "{"],
+
+	["selector", [".nested "]],
+	["punctuation", "{"],
+
+	["property", ["color"]],
+	["punctuation", ":"],
+	["variable", "#{$c}"],
+	["punctuation", ";"],
+
+	["punctuation", "}"],
+
+	["selector", [
+		["parent", "&"],
+		":hover "
+	]],
+	["punctuation", "{"],
+
+	["property", [
+		["variable", "#{$a}"],
+		["variable", "#{$b}"]
+	]],
+	["punctuation", ":"],
+	" 1",
+	["punctuation", ";"],
+
+	["punctuation", "}"],
+
+	["punctuation", "}"],
+
+	["selector", ["div "]],
+	["punctuation", "{"],
+	["property", ["color"]],
+	["punctuation", ":"],
+	["variable", "#{$c}"],
+	["punctuation", "}"],
+	["selector", [".after-interp-block "]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["selector", ["a"]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+	["property", ["color"]],
+	["punctuation", ":"],
+	" red",
+	["punctuation", ";"],
+
+	["property", ["background"]],
+	["punctuation", ":"],
+	["url", "url"],
+	["punctuation", "("],
+	["string", "'a.png'"],
+	["punctuation", ")"],
+	["punctuation", ","],
+	["url", "image-url"],
+	["punctuation", "("],
+	["string", "'b.png'"],
+	["punctuation", ")"],
+	["punctuation", ","],
+	["function", "foourl"],
+	["punctuation", "("],
+	["string", "'c.png'"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	"\r\n.unterminated-selector\r\nunterminated-property\r\n@unterminated-atrule"
+]
+
+----------------------------------------------------
+
+Checks SCSS at-rule, selector, property, and url highlighting across block/interpolation boundaries and unterminated inputs (issue #4092).
