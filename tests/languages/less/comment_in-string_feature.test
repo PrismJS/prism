@@ -1,0 +1,21 @@
+@import "./components/*.less";
+a[href^="/*"] { color: red }
+
+----------------------------------------------------
+
+[
+	["variable", "@import"],
+	["string", "\"./components/*.less\""],
+	["punctuation", ";"],
+
+	["selector", ["a[href^=\"/*\"]"]],
+	["punctuation", "{"],
+	["property", "color"],
+	["punctuation", ":"],
+	" red ",
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks that a `/*` inside a string opens no comment.

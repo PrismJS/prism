@@ -14,13 +14,9 @@ export default {
 		 */
 
 		return {
-			'comment': [
-				/\/\*[\s\S]*?\*\//,
-				{
-					pattern: /(^|[^\\])\/\/.*/,
-					lookbehind: true,
-				},
-			],
+			// An unclosed `/*` runs to the end of the code, but not when a quote follows it on its line,
+			// as in `@import "./components/*.less";`, where it is inside a string.
+			'comment': /(?<!\\)(?:\/\*(?:[\s\S]*?\*\/|(?=[^"'\r\n]*(?![^\r\n]))[\s\S]*)|\/\/.*)/,
 			'atrule': {
 				pattern: /@[\w-](?:\((?:[^(){}]|\([^(){}]*\))*\)|[^(){};\s]|\s+(?!\s))*?(?=\s*\{)/,
 				inside: {
