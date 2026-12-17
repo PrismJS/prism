@@ -12,7 +12,8 @@ export default {
 			'comment': /\/\*(?:[\s\S]*?\*\/|(?=[^"')\r\n]*(?![^\r\n]))[\s\S]*)/,
 			'atrule': {
 				pattern: RegExp(
-					'@[\\w-](?:' +
+					/(?=@)(?<=(?:^|[{};]|(?<![\\\r])\n|(?<!\\)\r)\s*)@[\w-]/.source + // an escaped line break is not a line start
+						'(?:' +
 						/[^;{\s"']|\s+(?!\s)/.source +
 						'|' +
 						string.source +
@@ -27,7 +28,7 @@ export default {
 						alias: 'selector',
 						inside: 'css-selector',
 					},
-					'rule': /@[\w-]+/,
+					'rule': /(?<!\\)@[\w-]+/,
 					'keyword': {
 						pattern: /(^|[^\w-])(?:and|not|only|or)(?![\w-])/,
 						lookbehind: true,
