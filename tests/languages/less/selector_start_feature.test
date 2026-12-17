@@ -1,0 +1,19 @@
+.a {
+	.wrapper({
+		b: c;
+	});
+}
+
+----------------------------------------------------
+
+[
+	["selector", [".a"]], ["punctuation", "{"],
+	["mixin-usage", ".wrapper"], ["punctuation", "("], ["punctuation", "{"],
+	["property", "b"], ["punctuation", ":"], " c", ["punctuation", ";"],
+	["punctuation", "}"], ["punctuation", ")"], ["punctuation", ";"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks that a selector starts only where a rule can start, not inside a mixin call.
