@@ -120,6 +120,29 @@ exports[`Previewers should add previewer tokens in markup attributes 1`] = `
 "
 `;
 
+exports[`Previewers should keep a gradient with nested functions in one token 1`] = `
+"<span class=\\"token selector\\">a</span>
+<span class=\\"token punctuation\\">{</span>
+<span class=\\"token property\\">background</span>
+<span class=\\"token punctuation\\">:</span>
+<span class=\\"token gradient\\">
+	<span class=\\"token function\\">linear-gradient</span>
+	<span class=\\"token punctuation\\">(</span>
+	<span class=\\"token function\\">calc</span>
+	<span class=\\"token punctuation\\">(</span>
+	90deg + 10deg
+	<span class=\\"token punctuation\\">)</span>
+	<span class=\\"token punctuation\\">,</span>
+	red
+	<span class=\\"token punctuation\\">,</span>
+	blue
+	<span class=\\"token punctuation\\">)</span>
+</span>
+<span class=\\"token punctuation\\">;</span>
+<span class=\\"token punctuation\\">}</span>
+"
+`;
+
 exports[`Previewers without CSS should add previewer tokens in Stylus 1`] = `
 "<span class=\\"token selector\\">a</span>
 <span class=\\"token property-declaration\\">
