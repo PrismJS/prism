@@ -1,0 +1,13 @@
+#!/usr/bin/env fish
+#!/usr/bin/env fish
+
+----------------------------------------------------
+
+[
+	["shebang", "#!/usr/bin/env fish"],
+	["comment", "#!/usr/bin/env fish"]
+]
+
+----------------------------------------------------
+
+Checks for a shebang. Only the first line of a file can be one.

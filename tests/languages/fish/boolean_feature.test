@@ -1,0 +1,34 @@
+true; false
+while true; end
+set -l flag true; test $x = false
+truest true-ish falsehood
+
+----------------------------------------------------
+
+[
+	["boolean", "true"],
+	["punctuation", ";"],
+	["boolean", "false"],
+
+	["keyword", "while"],
+	["boolean", "true"],
+	["punctuation", ";"],
+	["keyword", "end"],
+
+	["builtin", "set"],
+	["parameter", "-l"],
+	" flag ",
+	["boolean", "true"],
+	["punctuation", ";"],
+	["builtin", "test"],
+	["variable", "$x"],
+	" = ",
+	["boolean", "false"],
+
+	["function", "truest"],
+	" true-ish falsehood"
+]
+
+----------------------------------------------------
+
+Checks for booleans.
