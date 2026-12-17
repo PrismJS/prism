@@ -50,7 +50,10 @@ export default {
 					greedy: true,
 					inside: {
 						'property': [
-							/[^:\s]+(?=\s*:)/,
+							{
+								pattern: /(^|[:\s])[^:\s]+(?=\s*:)/, // the lookbehind avoids rescanning a long run, e.g. a data URI
+								lookbehind: true,
+							},
 							{
 								pattern: /(:)[^:\s]+/,
 								lookbehind: true,
