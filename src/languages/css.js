@@ -65,7 +65,7 @@ export default {
 				},
 			},
 			'string': {
-				pattern: string,
+				pattern: RegExp(/(?=["'])(?<!(?:^|[^\\])(?:\\\\)*\\)/.source + string.source), // `.a\"b` opens no string
 				greedy: true,
 			},
 			'variable': {
