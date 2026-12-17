@@ -57,11 +57,10 @@ export default {
 			},
 			'selector': {
 				pattern: RegExp(
-					'(^|[{}\\s])[^{}\\s](?:[^{};"\'\\s]|\\s+(?![\\s{])|' +
+					'(?=[^{}\\s])(?<=(?:^|[{};])\\s*)(?:[^{};"\'\\s\\\\]|\\\\[^;{}]|\\s+(?![\\s{])|' +
 						string.source +
-						')*(?=\\s*\\{)'
+						')+(?=\\s*\\{)'
 				),
-				lookbehind: true,
 				inside: 'css-selector',
 			},
 			'string': {
