@@ -1,0 +1,27 @@
+@if f($a) == 1 {
+	b: c;
+}
+
+----------------------------------------------------
+
+[
+	["keyword", "@if"],
+	["function", "f"],
+	["punctuation", "("],
+	["variable", "$a"],
+	["punctuation", ")"],
+	["operator", "=="],
+	" 1 ",
+	["punctuation", "{"],
+
+	["property", ["b"]],
+	["punctuation", ":"],
+	" c",
+	["punctuation", ";"],
+
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks that a selector starts only where a rule can start, not inside a condition.
