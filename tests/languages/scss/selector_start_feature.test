@@ -10,6 +10,8 @@
 	b: c;
 }
 @error #{'a'} #{'b: c'};
+@if $a == 1 {}
+@keyframes k { from {} }
 
 ----------------------------------------------------
 
@@ -77,7 +79,24 @@
 		["string", "'b: c'"],
 		["punctuation", "}"]
 	]],
-	["punctuation", ";"]
+	["punctuation", ";"],
+
+	["keyword", "@if"],
+	["variable", "$a"],
+	["operator", "=="],
+	" 1 ",
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["atrule", [
+		["rule", "@keyframes"],
+		" k"
+	]],
+	["punctuation", "{"],
+	["selector", ["from "]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+	["punctuation", "}"]
 ]
 
 ----------------------------------------------------

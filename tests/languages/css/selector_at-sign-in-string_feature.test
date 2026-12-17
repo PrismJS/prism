@@ -1,0 +1,24 @@
+a[title="x;@media y"] { color: red }
+a[data-x="{@a}"] { color: red }
+
+----------------------------------------------------
+
+[
+	["selector", "a[title=\"x;@media y\"]"],
+	["punctuation", "{"],
+	["property", "color"],
+	["punctuation", ":"],
+	" red ",
+	["punctuation", "}"],
+
+	["selector", "a[data-x=\"{@a}\"]"],
+	["punctuation", "{"],
+	["property", "color"],
+	["punctuation", ":"],
+	" red ",
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks that an `@` inside an attribute string starts no at-rule.

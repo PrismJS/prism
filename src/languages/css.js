@@ -10,15 +10,23 @@ export default {
 			// An unclosed `/*` runs to the end of the code, but not when a quote or `)` follows it on its line,
 			// as in `@import "./components/*.css";` or `url(/img/*.png)`, where it is inside a string or a URL.
 			'comment': /\/\*(?:[\s\S]*?\*\/|(?=[^"')\r\n]*(?![^\r\n]))[\s\S]*)/,
+			'selector': {
+				pattern: RegExp(
+					'(?=[^{}\\s@])(?<=(?:^|[{};])\\s*)(?:[^{};"\'\\s\\\\]|\\\\[^;{}]|\\s+(?![\\s{])|' + // before at-rules, so that `a[title="x;@y"]` starts no at-rule inside its string
+						string.source +
+						')+(?=\\s*\\{)'
+				),
+				inside: 'css-selector',
+			},
 			'atrule': {
 				pattern: RegExp(
 					/(?=@)(?<=(?:^|[{};]|(?<![\\\r])\n|(?<!\\)\r)\s*)@[\w-]/.source + // an escaped line break is not a line start
 						'(?:' +
-						/[^;{\s"']|\s+(?!\s)/.source +
+						/[^;{}\s"']|\s+(?!\s)/.source +
 						'|' +
 						string.source +
 						')*?' +
-						/(?:;|(?=\s*\{))/.source
+						/(?:;|(?=\s*[{}])|$)/.source
 				),
 				inside: {
 					'selector-function-argument': {
@@ -55,14 +63,6 @@ export default {
 						alias: 'url',
 					},
 				},
-			},
-			'selector': {
-				pattern: RegExp(
-					'(?=[^{}\\s])(?<=(?:^|[{};])\\s*)(?:[^{};"\'\\s\\\\]|\\\\[^;{}]|\\s+(?![\\s{])|' +
-						string.source +
-						')+(?=\\s*\\{)'
-				),
-				inside: 'css-selector',
 			},
 			'string': {
 				pattern: string,
