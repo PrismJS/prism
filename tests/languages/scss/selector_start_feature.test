@@ -1,6 +1,15 @@
 @if f($a) == 1 {
 	b: c;
 }
+.block {
+	@at-root #{&}__elem {
+		color: red;
+	}
+}
+#{list.$a}::before {
+	b: c;
+}
+@error #{'a'} #{'b: c'};
 
 ----------------------------------------------------
 
@@ -19,7 +28,56 @@
 	" c",
 	["punctuation", ";"],
 
-	["punctuation", "}"]
+	["punctuation", "}"],
+
+	["selector", [".block "]],
+	["punctuation", "{"],
+
+	["atrule", [
+		["rule", "@at-root"],
+		" #",
+		["punctuation", "{"],
+		"&",
+		["punctuation", "}"],
+		"__elem"
+	]],
+	["punctuation", "{"],
+
+	["property", ["color"]],
+	["punctuation", ":"],
+	" red",
+	["punctuation", ";"],
+
+	["punctuation", "}"],
+
+	["punctuation", "}"],
+
+	["selector", [
+		"#{list.",
+		["variable", "$a"],
+		"}::before "
+	]],
+	["punctuation", "{"],
+
+	["property", ["b"]],
+	["punctuation", ":"],
+	" c",
+	["punctuation", ";"],
+
+	["punctuation", "}"],
+
+	["atrule", [
+		["rule", "@error"],
+		" #",
+		["punctuation", "{"],
+		["string", "'a'"],
+		["punctuation", "}"],
+		" #",
+		["punctuation", "{"],
+		["string", "'b: c'"],
+		["punctuation", "}"]
+	]],
+	["punctuation", ";"]
 ]
 
 ----------------------------------------------------

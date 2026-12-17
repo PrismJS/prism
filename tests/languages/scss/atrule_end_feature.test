@@ -1,0 +1,52 @@
+@media screen{a{b:c}}
+@error "x";
+.b { c: d; }
+.a{@media print{b:c}}
+
+----------------------------------------------------
+
+[
+	["atrule", [
+		["rule", "@media"],
+		" screen"
+	]],
+	["punctuation", "{"],
+	["selector", ["a"]],
+	["punctuation", "{"],
+	["property", ["b"]],
+	["punctuation", ":"],
+	"c",
+	["punctuation", "}"],
+	["punctuation", "}"],
+
+	["atrule", [
+		["rule", "@error"],
+		["string", "\"x\""]
+	]],
+	["punctuation", ";"],
+
+	["selector", [".b "]],
+	["punctuation", "{"],
+	["property", ["c"]],
+	["punctuation", ":"],
+	" d",
+	["punctuation", ";"],
+	["punctuation", "}"],
+
+	["selector", [".a"]],
+	["punctuation", "{"],
+	["atrule", [
+		["rule", "@media"],
+		" print"
+	]],
+	["punctuation", "{"],
+	["property", ["b"]],
+	["punctuation", ":"],
+	"c",
+	["punctuation", "}"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks that an at-rule ends at the first semicolon or brace.
