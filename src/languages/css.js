@@ -18,7 +18,6 @@ export default {
 						/(?:;|(?=\s*\{))/.source
 				),
 				inside: {
-					'rule': /^@[\w-]+/,
 					'selector-function-argument': {
 						pattern:
 							/(\bselector\s*\(\s*(?![\s)]))(?:[^()\s]|\s+(?![\s)])|\((?:[^()]|\([^()]*\))*\))+(?=\s*\))/,
@@ -26,6 +25,7 @@ export default {
 						alias: 'selector',
 						inside: 'css-selector',
 					},
+					'rule': /@[\w-]+/,
 					'keyword': {
 						pattern: /(^|[^\w-])(?:and|not|only|or)(?![\w-])/,
 						lookbehind: true,
