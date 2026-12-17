@@ -1,0 +1,30 @@
+@x: each(@list, {
+	a: b;
+});
+
+----------------------------------------------------
+
+[
+	["variable", [
+		"@x",
+		["punctuation", ":"]
+	]],
+	["function", "each"],
+	["punctuation", "("],
+	["variable", "@list"],
+	["punctuation", ","],
+	["punctuation", "{"],
+
+	["property", "a"],
+	["punctuation", ":"],
+	" b",
+	["punctuation", ";"],
+
+	["punctuation", "}"],
+	["punctuation", ")"],
+	["punctuation", ";"]
+]
+
+----------------------------------------------------
+
+Checks that an at-rule starts only where a rule can start, not inside an argument list.
