@@ -24,7 +24,8 @@ export default {
 					lookbehind: true,
 					inside: {
 						'format-spec': {
-							pattern: /(:)[^:(){}]+(?=\}$)/,
+							// Skip slice colons by matching from the start or the last closing bracket.
+							pattern: /((?:^|\])[^\[\]]*:)[^:(){}]+(?=\}$)/,
 							lookbehind: true,
 						},
 						'conversion-option': {
