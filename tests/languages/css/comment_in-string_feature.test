@@ -1,0 +1,44 @@
+@import "./components/*.css";
+a[href^="/*"] { color: red }
+@import url(/css/*.css);
+.b { c: d; }
+
+----------------------------------------------------
+
+[
+	["atrule", [
+		["rule", "@import"],
+		["string", "\"./components/*.css\""],
+		["punctuation", ";"]
+	]],
+
+	["selector", "a[href^=\"/*\"]"],
+	["punctuation", "{"],
+	["property", "color"],
+	["punctuation", ":"],
+	" red ",
+	["punctuation", "}"],
+
+	["atrule", [
+		["rule", "@import"],
+		["url", [
+			["function", "url"],
+			["punctuation", "("],
+			"/css/*.css",
+			["punctuation", ")"]
+		]],
+		["punctuation", ";"]
+	]],
+
+	["selector", ".b"],
+	["punctuation", "{"],
+	["property", "c"],
+	["punctuation", ":"],
+	" d",
+	["punctuation", ";"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks that a `/*` inside a string opens no comment.

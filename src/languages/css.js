@@ -7,7 +7,9 @@ export default {
 			/(?:"(?:\\(?:\r\n|[\s\S])|[^"\\\r\n])*"|'(?:\\(?:\r\n|[\s\S])|[^'\\\r\n])*')/;
 
 		return {
-			'comment': /\/\*[\s\S]*?\*\//,
+			// An unclosed `/*` runs to the end of the code, but not when a quote or `)` follows it on its line,
+			// as in `@import "./components/*.css";` or `url(/img/*.png)`, where it is inside a string or a URL.
+			'comment': /\/\*(?:[\s\S]*?\*\/|(?=[^"')\r\n]*(?![^\r\n]))[\s\S]*)/,
 			'atrule': {
 				pattern: RegExp(
 					'@[\\w-](?:' +
