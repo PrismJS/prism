@@ -1,0 +1,14 @@
+a {}
+/* unclosed
+b {}
+
+----------------------------------------------------
+
+[
+	["selector", ["a "]], ["punctuation", "{"], ["punctuation", "}"],
+	["comment", "/* unclosed\r\nb {}"]
+]
+
+----------------------------------------------------
+
+Checks that an unclosed comment runs to the end of the code.

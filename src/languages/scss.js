@@ -6,10 +6,9 @@ export default {
 	base: css,
 	grammar () {
 		return {
-			'comment': {
-				pattern: /(^|[^\\])(?:\/\*[\s\S]*?\*\/|\/\/.*)/,
-				lookbehind: true,
-			},
+			// An unclosed `/*` runs to the end of the code, but not when a quote or `)` follows it on its line,
+			// as in `@import "./components/*.scss";` or `url(/img/*.png)`, where it is inside a string or a URL.
+			'comment': /(?<!\\)(?:\/\*(?:[\s\S]*?\*\/|(?=[^"')\r\n]*(?![^\r\n]))[\s\S]*)|\/\/.*)/,
 			'atrule': {
 				pattern: /@[\w-](?:\([^()]+\)|[^()\s]|\s+(?!\s))*?(?=\s+[{;])/,
 				inside: {
