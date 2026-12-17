@@ -10,6 +10,16 @@ f'{items[1:]:]>10}'
 
 f'{today:[%Y]}'
 
+f'{text[idx[0]:4]}'
+
+f'{s.lstrip("["):>10}'
+
+f"{s.split('\''):>10}"
+
+f'{d["]"]:>10}'
+
+f'{a[b[c[0]:1]:2]:>10}'
+
 f'{{{4*10}}}'
 
 fr'x={4*10}\n'
@@ -99,6 +109,98 @@ rt'{x}\n'
 			"today",
 			["punctuation", ":"],
 			["format-spec", "[%Y]"],
+			["punctuation", "}"]
+		]],
+		["string", "'"]
+	]],
+
+	["string-interpolation", [
+		["string", "f'"],
+		["interpolation", [
+			["punctuation", "{"],
+			"text",
+			["punctuation", "["],
+			"idx",
+			["punctuation", "["],
+			["number", "0"],
+			["punctuation", "]"],
+			["punctuation", ":"],
+			["number", "4"],
+			["punctuation", "]"],
+			["punctuation", "}"]
+		]],
+		["string", "'"]
+	]],
+
+	["string-interpolation", [
+		["string", "f'"],
+		["interpolation", [
+			["punctuation", "{"],
+			"s",
+			["punctuation", "."],
+			"lstrip",
+			["punctuation", "("],
+			["string", "\"[\""],
+			["punctuation", ")"],
+			["punctuation", ":"],
+			["format-spec", ">10"],
+			["punctuation", "}"]
+		]],
+		["string", "'"]
+	]],
+
+	["string-interpolation", [
+		["string", "f\""],
+		["interpolation", [
+			["punctuation", "{"],
+			"s",
+			["punctuation", "."],
+			"split",
+			["punctuation", "("],
+			["string", "'\\''"],
+			["punctuation", ")"],
+			["punctuation", ":"],
+			["format-spec", ">10"],
+			["punctuation", "}"]
+		]],
+		["string", "\""]
+	]],
+
+	["string-interpolation", [
+		["string", "f'"],
+		["interpolation", [
+			["punctuation", "{"],
+			"d",
+			["punctuation", "["],
+			["string", "\"]\""],
+			["punctuation", "]"],
+			["punctuation", ":"],
+			["format-spec", ">10"],
+			["punctuation", "}"]
+		]],
+		["string", "'"]
+	]],
+
+	["string-interpolation", [
+		["string", "f'"],
+		["interpolation", [
+			["punctuation", "{"],
+			"a",
+			["punctuation", "["],
+			"b",
+			["punctuation", "["],
+			"c",
+			["punctuation", "["],
+			["number", "0"],
+			["punctuation", "]"],
+			["punctuation", ":"],
+			["number", "1"],
+			["punctuation", "]"],
+			["punctuation", ":"],
+			["number", "2"],
+			["punctuation", "]"],
+			["punctuation", ":"],
+			["format-spec", ">10"],
 			["punctuation", "}"]
 		]],
 		["string", "'"]
