@@ -36,8 +36,14 @@ export default {
 					$rest: null,
 				},
 			},
+			// Balanced up to 4 levels: `a(b(c(d(1))))`.
+			// A call holds at most 10 000 groups, a group inside it at most 100, and a group inside that at most 9, so a huge call does not overflow the regex stack.
+			// The test for exponential backtracking cannot check larger caps.
+			// Else up to the first `)`, for calls a string splits: `unit(add(1, 2), 'px')`.
+			// Without the cap of 4 `(`, each call in `f(f(f(…` would highlight all the calls inside it again.
 			'func': {
-				pattern: /[\w-]+\([^)]*\).*/,
+				pattern:
+					/(?<![\w-])[\w-]+\((?:[^()]*(?:\([^()]*(?:\([^()]*(?:\([^()]*\)[^()]*){0,9}\)[^()]*){0,100}\)[^()]*){0,10000}|(?:[^()]*\(){1,3}[^()]*)\)/,
 				inside: {
 					'function': /^[^(]+/,
 					$rest: null,
@@ -137,7 +143,12 @@ export default {
 				},
 			},
 
-			'func': inside.func,
+			// At the top level, a call takes the rest of its line,
+			// so the operators and numbers after it get highlighted: `foo(1) + bar(2) 10px`.
+			'func': {
+				pattern: RegExp(/** @type {GrammarToken} */ (inside['func']).pattern.source + '.*'),
+				inside: /** @type {GrammarToken} */ (inside['func']).inside,
+			},
 			'string': inside.string,
 			'comment': {
 				pattern: /(^|[^\\])(?:\/\*[\s\S]*?\*\/|\/\/.*)/,
