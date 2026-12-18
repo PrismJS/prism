@@ -1,0 +1,51 @@
+function fish_prompt
+function echo-variable --no-scope-shadowing
+function ll --wraps=ls --description 'List files'; ls -l $argv; end
+function __fish.complete+x:y; end
+function -h
+function "quoted name"
+echo function not_a_name
+
+----------------------------------------------------
+
+[
+	["keyword", "function"],
+	["function-name", "fish_prompt"],
+
+	["keyword", "function"],
+	["function-name", "echo-variable"],
+	["parameter", "--no-scope-shadowing"],
+
+	["keyword", "function"],
+	["function-name", "ll"],
+	["parameter", "--wraps"],
+	"=ls ",
+	["parameter", "--description"],
+	["string", ["'List files'"]],
+	["punctuation", ";"],
+	["function", "ls"],
+	["parameter", "-l"],
+	["variable", "$argv"],
+	["punctuation", ";"],
+	["keyword", "end"],
+
+	["keyword", "function"],
+	["function-name", "__fish.complete+x:y"],
+	["punctuation", ";"],
+	["keyword", "end"],
+
+	["keyword", "function"],
+	["parameter", "-h"],
+
+	["keyword", "function"],
+	["string", [
+		["double-quoted", ["\"quoted name\""]]
+	]],
+
+	["builtin", "echo"],
+	" function not_a_name"
+]
+
+----------------------------------------------------
+
+Checks for the names of function definitions.

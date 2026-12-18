@@ -1,0 +1,126 @@
+. file
+: nothing
+[ -f file ]
+_ text
+abbr
+argparse
+bg
+bind
+block
+break
+breakpoint
+builtin -n
+cd
+command -q
+commandline
+complete
+contains
+continue
+count
+disown
+echo
+emit
+eval
+exec -h
+exit
+fg
+fish_indent
+fish_key_reader
+functions
+history
+jobs
+math
+path
+printf
+pwd
+random
+read
+realpath
+return
+set
+set_color
+source
+status
+string
+test
+type
+ulimit
+wait
+
+set -l count 0; set path $status string
+set-x; setx; set.fish; _foo
+
+----------------------------------------------------
+
+[
+	["builtin", "."], " file\r\n",
+	["builtin", ":"], " nothing\r\n",
+	["builtin", "["], ["parameter", "-f"], " file ", ["punctuation", "]"],
+	["builtin", "_"], " text\r\n",
+	["builtin", "abbr"],
+	["builtin", "argparse"],
+	["builtin", "bg"],
+	["builtin", "bind"],
+	["builtin", "block"],
+	["builtin", "break"],
+	["builtin", "breakpoint"],
+	["builtin", "builtin"], ["parameter", "-n"],
+	["builtin", "cd"],
+	["builtin", "command"], ["parameter", "-q"],
+	["builtin", "commandline"],
+	["builtin", "complete"],
+	["builtin", "contains"],
+	["builtin", "continue"],
+	["builtin", "count"],
+	["builtin", "disown"],
+	["builtin", "echo"],
+	["builtin", "emit"],
+	["builtin", "eval"],
+	["builtin", "exec"], ["parameter", "-h"],
+	["builtin", "exit"],
+	["builtin", "fg"],
+	["builtin", "fish_indent"],
+	["builtin", "fish_key_reader"],
+	["builtin", "functions"],
+	["builtin", "history"],
+	["builtin", "jobs"],
+	["builtin", "math"],
+	["builtin", "path"],
+	["builtin", "printf"],
+	["builtin", "pwd"],
+	["builtin", "random"],
+	["builtin", "read"],
+	["builtin", "realpath"],
+	["builtin", "return"],
+	["builtin", "set"],
+	["builtin", "set_color"],
+	["builtin", "source"],
+	["builtin", "status"],
+	["builtin", "string"],
+	["builtin", "test"],
+	["builtin", "type"],
+	["builtin", "ulimit"],
+	["builtin", "wait"],
+
+	["builtin", "set"],
+	["parameter", "-l"],
+	" count ",
+	["number", "0"],
+	["punctuation", ";"],
+	["builtin", "set"],
+	" path ",
+	["variable", "$status"],
+	" string\r\n",
+
+	["function", "set-x"],
+	["punctuation", ";"],
+	["function", "setx"],
+	["punctuation", ";"],
+	["function", "set.fish"],
+	["punctuation", ";"],
+	["function", "_foo"]
+]
+
+----------------------------------------------------
+
+Checks for all builtins. A word is a builtin only where a command can start, and only as a whole word.
