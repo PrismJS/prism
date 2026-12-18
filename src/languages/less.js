@@ -14,15 +14,12 @@ export default {
 		 */
 
 		return {
-			'comment': [
-				/\/\*[\s\S]*?\*\//,
-				{
-					pattern: /(^|[^\\])\/\/.*/,
-					lookbehind: true,
-				},
-			],
+			// An unclosed `/*` runs to the end of the code, but not when a quote follows it on its line,
+			// as in `@import "./components/*.less";`, where it is inside a string.
+			'comment': /(?<!\\)(?:\/\*(?:[\s\S]*?\*\/|(?=[^"'\r\n]*(?![^\r\n]))[\s\S]*)|\/\/.*)/,
 			'atrule': {
-				pattern: /@[\w-](?:\((?:[^(){}]|\([^(){}]*\))*\)|[^(){};\s]|\s+(?!\s))*?(?=\s*\{)/,
+				pattern:
+					/(?=@)(?<=(?:^|[{;]|(?<!@\{[\w-]+)\})\s*)@[\w-](?:\((?:[^(){}]|\([^(){}]*\))*\)|[^(){};\s]|\s+(?!\s))*?(?=\s*\{)/,
 				inside: {
 					'punctuation': /[:()]/,
 				},
@@ -30,14 +27,14 @@ export default {
 			// selectors and mixins are considered the same
 			'selector': {
 				pattern:
-					/(?:@\{[\w-]+\}|[^{};\s@])(?:@\{[\w-]+\}|\((?:[^(){}]|\([^(){}]*\))*\)|[^(){};@\s]|\s+(?!\s))*?(?=\s*\{)/,
+					/(?=\S)(?<=(?:^|[{;]|(?<!@\{[\w-]+)\})\s*)(?:@\{[\w-]+\}|[^{};\s@()])(?:@\{[\w-]+\}|\((?:[^(){}]|\([^(){}]*\))*\)|[^(){};@\s]|\s+(?!\s))*?(?=\s*\{)/,
 				inside: {
 					// mixin parameters
 					'variable': /@+[\w-]+/,
 				},
 			},
 
-			'property': /(?:@\{[\w-]+\}|[\w-])+(?:\+_?)?(?=\s*:)/,
+			'property': /(?<![-\w]|@\{[\w-]+\})(?:@\{[\w-]+\}|[\w-])+(?:\+_?)?(?=\s*:)/,
 			'operator': /[+\-*\/]/,
 			$insertBefore: {
 				'property': {
@@ -54,8 +51,7 @@ export default {
 						/@@?[\w-]+/,
 					],
 					'mixin-usage': {
-						pattern: /([{;]\s*)[.#](?!\d)[\w-].*?(?=[(;])/,
-						lookbehind: true,
+						pattern: /(?=[.#])(?<=[{;]\s*)[.#](?!\d)[\w-][^{}\r\n]*?(?=[(;])/,
 						alias: 'function',
 					},
 				},

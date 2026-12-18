@@ -1,0 +1,85 @@
+@if f($a) == 1 {
+	b: c;
+}
+.block {
+	@at-root #{&}__elem {
+		color: red;
+	}
+}
+#{list.$a}::before {
+	b: c;
+}
+@error #{'a'} #{'b: c'};
+
+----------------------------------------------------
+
+[
+	["keyword", "@if"],
+	["function", "f"],
+	["punctuation", "("],
+	["variable", "$a"],
+	["punctuation", ")"],
+	["operator", "=="],
+	" 1 ",
+	["punctuation", "{"],
+
+	["property", ["b"]],
+	["punctuation", ":"],
+	" c",
+	["punctuation", ";"],
+
+	["punctuation", "}"],
+
+	["selector", [".block "]],
+	["punctuation", "{"],
+
+	["atrule", [
+		["rule", "@at-root"],
+		" #",
+		["punctuation", "{"],
+		"&",
+		["punctuation", "}"],
+		"__elem"
+	]],
+	["punctuation", "{"],
+
+	["property", ["color"]],
+	["punctuation", ":"],
+	" red",
+	["punctuation", ";"],
+
+	["punctuation", "}"],
+
+	["punctuation", "}"],
+
+	["selector", [
+		"#{list.",
+		["variable", "$a"],
+		"}::before "
+	]],
+	["punctuation", "{"],
+
+	["property", ["b"]],
+	["punctuation", ":"],
+	" c",
+	["punctuation", ";"],
+
+	["punctuation", "}"],
+
+	["atrule", [
+		["rule", "@error"],
+		" #",
+		["punctuation", "{"],
+		["string", "'a'"],
+		["punctuation", "}"],
+		" #",
+		["punctuation", "{"],
+		["string", "'b: c'"],
+		["punctuation", "}"]
+	]],
+	["punctuation", ";"]
+]
+
+----------------------------------------------------
+
+Checks that a selector starts only where a rule can start, not inside a condition.

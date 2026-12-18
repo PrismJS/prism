@@ -1,0 +1,15 @@
+@error \";
+
+----------------------------------------------------
+
+[
+	["atrule", [
+		["rule", "@error"],
+		" \\\""
+	]],
+	["punctuation", ";"]
+]
+
+----------------------------------------------------
+
+Checks that an escaped quote does not stop an at-rule.

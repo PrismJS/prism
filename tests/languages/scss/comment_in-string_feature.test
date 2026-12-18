@@ -1,0 +1,33 @@
+@import "./components/*.scss";
+a[href^="/*"] { color: red }
+a { b: url(/img/*.png); }
+
+----------------------------------------------------
+
+[
+	["keyword", "@import"],
+	["string", "\"./components/*.scss\""],
+	["punctuation", ";"],
+
+	["selector", ["a[href^=\"/*\"] "]],
+	["punctuation", "{"],
+	["property", ["color"]],
+	["punctuation", ":"],
+	" red ",
+	["punctuation", "}"],
+
+	["selector", ["a "]],
+	["punctuation", "{"],
+	["property", ["b"]],
+	["punctuation", ":"],
+	["url", "url"],
+	["punctuation", "("],
+	"/img/*.png",
+	["punctuation", ")"],
+	["punctuation", ";"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks that a `/*` inside a string opens no comment.
