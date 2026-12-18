@@ -18,7 +18,8 @@ export default {
 				lookbehind: true,
 			},
 			'url': {
-				pattern: /\burl\((["']?).*?\1\)/i,
+				pattern:
+					/\burl\((?:"[^"\r\n]*"|'[^'\r\n]*'|[^()\r\n]*(?:\([^()\r\n]*\)[^()\r\n]*)*)\)/i,
 				greedy: true,
 			},
 			'string': {
