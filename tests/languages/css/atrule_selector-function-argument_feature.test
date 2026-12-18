@@ -3,6 +3,7 @@
 	 * instead of just being parsed as matching nothing because of Selectors 4
 	 * § Appendix B: https://drafts.csswg.org/selectors-4/#compat */
 }
+@supports selector(a[href$="@2x.png"]) {}
 
 ----------------------------------------------------
 
@@ -16,6 +17,16 @@
 	]],
 	["punctuation", "{"],
 	["comment", "/* style to apply when the `::-webkit-foo` selector is actually supported,\r\n\t * instead of just being parsed as matching nothing because of Selectors 4\r\n\t * § Appendix B: https://drafts.csswg.org/selectors-4/#compat */"],
+	["punctuation", "}"],
+
+	["atrule", [
+		["rule", "@supports"],
+		["function", "selector"],
+		["punctuation", "("],
+		["selector-function-argument", "a[href$=\"@2x.png\"]"],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
 	["punctuation", "}"]
 ]
 

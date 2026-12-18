@@ -1,0 +1,40 @@
+@media screen /* comment */ {}
+@layer x { @layer y }
+@import url("foo.css")
+
+----------------------------------------------------
+
+[
+	["atrule", [
+		["rule", "@media"],
+		" screen "
+	]],
+	["comment", "/* comment */"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["atrule", [
+		["rule", "@layer"],
+		" x"
+	]],
+	["punctuation", "{"],
+	["atrule", [
+		["rule", "@layer"],
+		" y"
+	]],
+	["punctuation", "}"],
+
+	["atrule", [
+		["rule", "@import"],
+		["url", [
+			["function", "url"],
+			["punctuation", "("],
+			["string", "\"foo.css\""],
+			["punctuation", ")"]
+		]]
+	]]
+]
+
+----------------------------------------------------
+
+Checks that an at-rule ends before `}`, a comment or the end of the code.

@@ -1,0 +1,21 @@
+.\@container\/list {}
+@keyframes \@spin {}
+
+----------------------------------------------------
+
+[
+	["selector", ".\\@container\\/list"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["atrule", [
+		["rule", "@keyframes"],
+		" \\@spin"
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks that an at-rule starts only where a statement can start.

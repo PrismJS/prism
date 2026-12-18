@@ -1,0 +1,49 @@
+a { content: "{"; }
+a{color:red;&:hover{color:blue}}
+a { b: url(x); & c {} }
+
+----------------------------------------------------
+
+[
+	["selector", "a"],
+	["punctuation", "{"],
+	["property", "content"],
+	["punctuation", ":"],
+	["string", "\"{\""],
+	["punctuation", ";"],
+	["punctuation", "}"],
+
+	["selector", "a"],
+	["punctuation", "{"],
+	["property", "color"],
+	["punctuation", ":"],
+	"red",
+	["punctuation", ";"],
+	["selector", "&:hover"],
+	["punctuation", "{"],
+	["property", "color"],
+	["punctuation", ":"],
+	"blue",
+	["punctuation", "}"],
+	["punctuation", "}"],
+
+	["selector", "a"],
+	["punctuation", "{"],
+	["property", "b"],
+	["punctuation", ":"],
+	["url", [
+		["function", "url"],
+		["punctuation", "("],
+		"x",
+		["punctuation", ")"]
+	]],
+	["punctuation", ";"],
+	["selector", "& c"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks that a selector starts only where a rule can start: not inside a value, but right after a semicolon.

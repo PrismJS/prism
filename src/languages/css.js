@@ -7,18 +7,28 @@ export default {
 			/(?:"(?:\\(?:\r\n|[\s\S])|[^"\\\r\n])*"|'(?:\\(?:\r\n|[\s\S])|[^'\\\r\n])*')/;
 
 		return {
-			'comment': /\/\*[\s\S]*?\*\//,
+			// An unclosed `/*` runs to the end of the code, but not when a quote or `)` follows it on its line,
+			// as in `@import "./components/*.css";` or `url(/img/*.png)`, where it is inside a string or a URL.
+			'comment': /\/\*(?:[\s\S]*?\*\/|(?=[^"')\r\n]*(?![^\r\n]))[\s\S]*)/,
+			'selector': {
+				pattern: RegExp(
+					'(?=[^{}\\s@])(?<=(?:^|[{};])\\s*)(?:[^{};"\'\\s\\\\]|\\\\[^;{}]|\\s+(?![\\s{])|' + // before at-rules, so that `a[title="x;@y"]` starts no at-rule inside its string
+						string.source +
+						')+(?=\\s*\\{)'
+				),
+				inside: 'css-selector',
+			},
 			'atrule': {
 				pattern: RegExp(
-					'@[\\w-](?:' +
-						/[^;{\s"']|\s+(?!\s)/.source +
+					/(?=@)(?<=(?:^|[{};]|(?<![\\\r])\n|(?<!\\)\r)\s*)@[\w-]/.source + // an escaped line break is not a line start
+						'(?:' +
+						/[^;{}\s"']|\s+(?!\s)/.source +
 						'|' +
 						string.source +
 						')*?' +
-						/(?:;|(?=\s*\{))/.source
+						/(?:;|(?=\s*[{}])|$)/.source
 				),
 				inside: {
-					'rule': /^@[\w-]+/,
 					'selector-function-argument': {
 						pattern:
 							/(\bselector\s*\(\s*(?![\s)]))(?:[^()\s]|\s+(?![\s)])|\((?:[^()]|\([^()]*\))*\))+(?=\s*\))/,
@@ -26,6 +36,7 @@ export default {
 						alias: 'selector',
 						inside: 'css-selector',
 					},
+					'rule': /(?<!\\)@[\w-]+/,
 					'keyword': {
 						pattern: /(^|[^\w-])(?:and|not|only|or)(?![\w-])/,
 						lookbehind: true,
@@ -53,17 +64,8 @@ export default {
 					},
 				},
 			},
-			'selector': {
-				pattern: RegExp(
-					'(^|[{}\\s])[^{}\\s](?:[^{};"\'\\s]|\\s+(?![\\s{])|' +
-						string.source +
-						')*(?=\\s*\\{)'
-				),
-				lookbehind: true,
-				inside: 'css-selector',
-			},
 			'string': {
-				pattern: string,
+				pattern: RegExp(/(?=["'])(?<!(?:^|[^\\])(?:\\\\)*\\)/.source + string.source), // `.a\"b` opens no string
 				greedy: true,
 			},
 			'variable': {

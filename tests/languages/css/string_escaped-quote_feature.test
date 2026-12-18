@@ -1,0 +1,21 @@
+a { b: c\"d; e: "f"; }
+
+----------------------------------------------------
+
+[
+	["selector", "a"],
+	["punctuation", "{"],
+	["property", "b"],
+	["punctuation", ":"],
+	" c\\\"d",
+	["punctuation", ";"],
+	["property", "e"],
+	["punctuation", ":"],
+	["string", "\"f\""],
+	["punctuation", ";"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks that an escaped quote outside a string opens no string.

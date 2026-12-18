@@ -1,0 +1,33 @@
+@import "x.css" supports(at-rule(@layer));
+@supports at-rule(@container) {}
+
+----------------------------------------------------
+
+[
+	["atrule", [
+		["rule", "@import"],
+		["string", "\"x.css\""],
+		["function", "supports"],
+		["punctuation", "("],
+		["function", "at-rule"],
+		["punctuation", "("],
+		["rule", "@layer"],
+		["punctuation", ")"],
+		["punctuation", ")"],
+		["punctuation", ";"]
+	]],
+
+	["atrule", [
+		["rule", "@supports"],
+		["function", "at-rule"],
+		["punctuation", "("],
+		["rule", "@container"],
+		["punctuation", ")"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks that an at-keyword inside an at-rule prelude is a rule and does not start a nested at-rule.
