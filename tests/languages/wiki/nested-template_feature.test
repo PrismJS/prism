@@ -1,0 +1,16 @@
+{{a|{{b}}
+{{Template1|{{Template2|arg1}}|{{Template2}}}}
+{{Template1|arg1|arg2}}
+
+----------------------------------------------------
+
+[
+	"{{a|",
+	["variable", "{{b}}"],
+	["variable", "{{Template1|{{Template2|arg1}}|{{Template2}}}}"],
+	["variable", "{{Template1|arg1|arg2}}"]
+]
+
+----------------------------------------------------
+
+Checks that templates can contain other templates.
