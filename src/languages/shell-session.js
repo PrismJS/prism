@@ -35,7 +35,7 @@ export default {
 							/[/~.][^\0-\x1F$#%*?"<>@:;|]*/.source) +
 						')?' +
 						// shell symbol
-						/[$#%](?=\s)/.source +
+						/[$#%>](?=\s)/.source +
 						// bash command
 						/(?:[^\\\r\n \t'"<$]|[ \t](?:(?!#)|#.*$)|\\(?:[^\r]|\r\n?)|\$(?!')|<(?!<)|<<str>>)+/.source.replace(
 							/<<str>>/g,
@@ -49,7 +49,7 @@ export default {
 						// foo@bar:~/files$ exit
 						// foo@bar$ exit
 						// ~/files$ exit
-						pattern: /^[^#$%]+/,
+						pattern: /^[^#$%>]+/,
 						alias: 'punctuation',
 						inside: {
 							'user': /^[^\s@:$#%*!/\\]+@[^\r\n@:$#%*!/\\]+/,
@@ -58,13 +58,13 @@ export default {
 						},
 					},
 					'bash': {
-						pattern: /(^[$#%]\s*)\S[\s\S]*/,
+						pattern: /(^[$#%>]\s*)\S[\s\S]*/,
 						lookbehind: true,
 						alias: 'language-bash',
 						inside: 'bash',
 					},
 					'shell-symbol': {
-						pattern: /^[$#%]/,
+						pattern: /^[$#%>]/,
 						alias: 'important',
 					},
 				},
