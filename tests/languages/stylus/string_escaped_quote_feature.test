@@ -1,0 +1,13 @@
+a
+  content \"a\" "b"
+
+----------------------------------------------------
+
+[
+	["selector", ["a"]],
+	["property-declaration", [
+		["property", ["content"]],
+		" \\\"a\\\" ",
+		["string", "\"b\""]
+	]]
+]

@@ -6,6 +6,9 @@ border-radius(n)
 form input[type=button]
   border-radius(5px)
   color foo()
+  width max(length(list), 2) - 1
+
+foo(1) + bar(2) 10px
 
 ----------------------------------------------------
 
@@ -43,6 +46,39 @@ form input[type=button]
 			["punctuation", "("],
 			["punctuation", ")"]
 		]]
+	]],
+	["property-declaration", [
+		["property", ["width"]],
+		["func", [
+			["function", "max"],
+			["punctuation", "("],
+			["func", [
+				["function", "length"],
+				["punctuation", "("],
+				"list",
+				["punctuation", ")"]
+			]],
+			["punctuation", ","],
+			["number", "2"],
+			["punctuation", ")"]
+		]],
+		["operator", "-"],
+		["number", "1"]
+	]],
+	["func", [
+		["function", "foo"],
+		["punctuation", "("],
+		["number", "1"],
+		["punctuation", ")"],
+		["operator", "+"],
+		["func", [
+			["function", "bar"],
+			["punctuation", "("],
+			["number", "2"],
+			["punctuation", ")"]
+		]],
+		["number", "10"],
+		["unit", "px"]
 	]]
 ]
 
