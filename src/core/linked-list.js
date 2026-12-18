@@ -56,6 +56,7 @@ export class LinkedList {
 
 	/**
 	 * Removes `count` nodes after the given node. The given node will not be removed.
+	 * A removed node gets `prev = null`, so code that keeps one can tell that it left the list.
 	 *
 	 * @param {LinkedListHeadNode<T> | LinkedListMiddleNode<T>} node
 	 * @param {number} count
@@ -64,6 +65,7 @@ export class LinkedList {
 		let next = node.next;
 		let i = 0;
 		for (; i < count && next.next !== null; i++) {
+			next.prev = /** @type {any} */ (null);
 			next = next.next;
 		}
 		node.next = next;
