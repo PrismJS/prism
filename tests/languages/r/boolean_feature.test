@@ -1,11 +1,13 @@
 TRUE
 FALSE
+a.TRUE FALSE.b α.TRUE αTRUE TRUE١ TRUE_1
 
 ----------------------------------------------------
 
 [
 	["boolean", "TRUE"],
-	["boolean", "FALSE"]
+	["boolean", "FALSE"],
+	"\r\na.TRUE FALSE.b α.TRUE αTRUE TRUE١ TRUE_1"
 ]
 
 ----------------------------------------------------
