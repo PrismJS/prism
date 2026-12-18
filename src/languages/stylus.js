@@ -16,6 +16,13 @@ export default {
 		const string =
 			/"[^"\\\r\n]*(?:\\[\s\S][^"\\\r\n]*)*"|'[^'\\\r\n]*(?:\\[\s\S][^'\\\r\n]*)*'|"(?![^"\\\r\n]*(?:\\[\s\S][^"\\\r\n]*)*")|'(?![^'\\\r\n]*(?:\\[\s\S][^'\\\r\n]*)*')/
 				.source;
+		// Quotes pair up inside a comment too, as the greedy `string` pairs them: in `/*"*/ f() "`, the call is in a string.
+		const closedComment =
+			/\/\*[^*"'\\\r\n]*(?:(?:\\[^*\r\n]|\\(?=\*)|\*(?!\/)|<<str>>)[^*"'\\\r\n]*)*\*\//.source.replace(
+				'<<str>>',
+				string
+			);
+		const special = /(?:["'\\]|\/[*/])/.source;
 
 		const inside = /** @type {Grammar} */ ({
 			// The prefix skips strings, so `'x/*'` does not start a comment.
@@ -158,8 +165,25 @@ export default {
 
 			// At the top level, a call takes the rest of its line,
 			// so the operators and numbers after it get highlighted: `foo(1) + bar(2) 10px`.
+			// The prefix skips strings and comments, so a call never starts inside one: `"a()" b(1)`.
+			// A line with no quote, `\` or comment needs no such walk: `a x/y b(1)`.
+			// The walk takes at most 10 000 steps, each a string, a comment, a `\` escape or a `/`, so a huge line does not overflow the regex stack.
 			'func': {
-				pattern: RegExp(/** @type {GrammarToken} */ (inside['func']).pattern.source + '.*'),
+				pattern: RegExp(
+					'(^(?![^\\r\\n]*?' +
+						special +
+						')[^\\r\\n]*?|^(?=[^\\r\\n]*?' +
+						special +
+						')(?:[^"\'\\\\\\r\\n/]*(?:' +
+						string +
+						'|\\\\.|\\/(?![*/])|' +
+						closedComment +
+						')){0,10000}?[^"\'\\\\\\r\\n/]*?)' +
+						/** @type {GrammarToken} */ (inside['func']).pattern.source +
+						'.*',
+					'm'
+				),
+				lookbehind: true,
 				inside: /** @type {GrammarToken} */ (inside['func']).inside,
 			},
 			'string': inside.string,
