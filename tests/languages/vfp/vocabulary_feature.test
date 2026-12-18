@@ -1,0 +1,70 @@
+? IIF(.T., "si", "no")
+? iCase(.F., 1, .T., 2, 3)
+? PEMSTATUS(THISFORM, "Caption", 5)
+? TYPE("m.valor")
+? SET("DATE")
+WHEN m.activo
+THISFORM.When()
+THISFORM.IIF()
+lcIIF = "IIF WHEN PEMSTATUS"
+&& ICASE WHEN
+
+----------------------------------------------------
+
+[
+	"? ",
+	["builtin", "IIF"],
+	["punctuation", "("],
+	["boolean", ".T."],
+	["punctuation", ","],
+	["string", ["\"si\""]],
+	["punctuation", ","],
+	["string", ["\"no\""]],
+	["punctuation", ")"],
+	"\r\n? ",
+	["builtin", "iCase"],
+	["punctuation", "("],
+	["boolean", ".F."],
+	["punctuation", ","],
+	["number", "1"],
+	["punctuation", ","],
+	["boolean", ".T."],
+	["punctuation", ","],
+	["number", "2"],
+	["punctuation", ","],
+	["number", "3"],
+	["punctuation", ")"],
+	"\r\n? ",
+	["builtin", "PEMSTATUS"],
+	["punctuation", "("],
+	["object", "THISFORM"],
+	["punctuation", ","],
+	["string", ["\"Caption\""]],
+	["punctuation", ","],
+	["number", "5"],
+	["punctuation", ")"],
+	"\r\n? ",
+	["builtin", "TYPE"],
+	["punctuation", "("],
+	["string", ["\"m.valor\""]],
+	["punctuation", ")"],
+	"\r\n? ",
+	["builtin", "SET"],
+	["punctuation", "("],
+	["string", ["\"DATE\""]],
+	["punctuation", ")"],
+	["keyword", "WHEN"],
+	["variable", "m.activo"],
+	["object", "THISFORM"],
+	["member", ".When"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["object", "THISFORM"],
+	["member", ".IIF"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	"\r\nlcIIF ",
+	["operator", "="],
+	["string", ["\"IIF WHEN PEMSTATUS\""]],
+	["comment", "&& ICASE WHEN"]
+]

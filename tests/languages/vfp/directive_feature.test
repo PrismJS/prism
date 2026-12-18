@@ -1,0 +1,23 @@
+#IFNDEF CRLF
+  #DEFINE CRLF CHR(13) + CHR(10) && Carriage return & line feed
+#ENDIF
+
+----------------------------------------------------
+
+[
+	["directive", ["#", ["keyword", "IFNDEF"]]],
+	" CRLF\r\n",
+	["directive", ["  #", ["keyword", "DEFINE"]]],
+	" CRLF ",
+	["builtin", "CHR"],
+	["punctuation", "("],
+	["number", "13"],
+	["punctuation", ")"],
+	["operator", "+"],
+	["builtin", "CHR"],
+	["punctuation", "("],
+	["number", "10"],
+	["punctuation", ")"],
+	["comment", "&& Carriage return & line feed"],
+	["directive", ["#", ["keyword", "ENDIF"]]]
+]
