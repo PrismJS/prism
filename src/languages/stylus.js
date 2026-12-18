@@ -35,7 +35,8 @@ export default {
 				greedy: true,
 			},
 			'string': {
-				pattern: /("|')(?:(?!\1)[^\\\r\n]|\\(?:\r\n|[\s\S]))*\1/,
+				pattern:
+					/(?=["'])(?<!(?:^|[^\\])(?:\\\\)*\\)("|')(?:(?!\1)[^\\\r\n]|\\(?:\r\n|[\s\S]))*\1/, // `\"` is not a quote
 				greedy: true,
 			},
 			'interpolation': {
