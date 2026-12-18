@@ -2,6 +2,19 @@
 // Outside strings and comments, a non-ASCII character in Python is either whitespace or part of a name.
 const notInName = /(?![^\x00-\x7F\s])(?<![^\x00-\x7F\s]\w+)/.source;
 
+// Parts of an f-string interpolation whose colons, such as the one in a slice, do not start a format specifier.
+const string =
+	/'''(?:[^'\\]|\\[\s\S]|'(?!''))*'''|'(?!'')(?:[^'\\]|\\[\s\S])*'|"""(?:[^"\\]|\\[\s\S]|"(?!""))*"""|"(?!"")(?:[^"\\]|\\[\s\S])*"/
+		.source;
+// A comment runs to the end of its line. Without the lookahead, a run of `#` could be split among several comments
+// in exponentially many ways.
+const comment = /#[^\r\n]*(?=[\r\n])/.source;
+let brackets = /[^\s\S]/.source;
+for (let i = 0; i < 8; i++) {
+	// Brackets nest; this supports 8 levels.
+	brackets = `[[({](?:[^[\\](){}'"#]|${string}|${comment}|${brackets})*[\\])}]`;
+}
+
 /** @type {import('../types.d.ts').LanguageProto<'python'>} */
 export default {
 	id: 'python',
@@ -24,13 +37,21 @@ export default {
 					lookbehind: true,
 					inside: {
 						'format-spec': {
-							pattern: /(:)[^:(){}]+(?=\}$)/,
+							// It starts at the first colon outside strings, comments and brackets.
+							pattern: RegExp(
+								`^(\\{(?:[^[\\](){}'"#:]|${string}|${comment}|${brackets})*:)[^{}]+(?=\\}$)`
+							),
 							lookbehind: true,
 						},
 						'conversion-option': {
 							pattern: /![sra](?=[:}]$)/,
 							alias: 'punctuation',
 						},
+						// Named here so that Python's strings are matched before its comments: the `#` in `{'#':>3}` must not
+						// start a comment that swallows the format specifier. `$rest` fills in the tokens.
+						'string-interpolation': undefined,
+						'triple-quoted-string': undefined,
+						'string': undefined,
 						$rest: 'python',
 					},
 				},
