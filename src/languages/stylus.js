@@ -26,7 +26,7 @@ export default {
 				greedy: true,
 			},
 			'interpolation': {
-				pattern: /\{[^\r\n}:]+\}/,
+				pattern: /\{[^\r\n{}:]+\}/,
 				alias: 'variable',
 				inside: {
 					'delimiter': {
@@ -113,7 +113,7 @@ export default {
 			// It cannot have indented content unless it ended with a semicolon
 			'property-declaration': {
 				pattern:
-					/((?:^|\{)([ \t]*))(?:[\w-]|\{[^}\r\n]+\})+(?:\s*:\s*|[ \t]+)(?!\s)[^{\r\n]*(?:;|[^{\r\n,]$(?!(?:\r?\n|\r)(?:\{|\2[ \t])))/m,
+					/((?:^|\{)([ \t]*))(?:[\w-]|\{[^{}\r\n]+\})+(?:\s*:\s*|[ \t]+)(?!\s)[^{\r\n]*(?:;|[^{\r\n,]$(?!(?:\r?\n|\r)(?:\{|\2[ \t])))/m,
 				lookbehind: true,
 				inside: {
 					'property': {
@@ -131,7 +131,7 @@ export default {
 			// It must end with a comma or an accolade or have indented content.
 			'selector': {
 				pattern:
-					/(^[ \t]*)(?:(?=\S)(?:[^{}\r\n:()]|::?[\w-]+(?:\([^)\r\n]*\)|(?![\w-]))|\{[^}\r\n]+\})+)(?:(?:\r?\n|\r)(?:\1(?:(?=\S)(?:[^{}\r\n:()]|::?[\w-]+(?:\([^)\r\n]*\)|(?![\w-]))|\{[^}\r\n]+\})+)))*(?:,$|\{|(?=(?:\r?\n|\r)(?:\{|\1[ \t])))/m,
+					/(^[ \t]*)(?:(?=\S)(?:[^{}\r\n:()]|::?[\w-]+(?:\([^)\r\n]*\)|(?![\w-]))|\{[^{}\r\n]+\})+)(?:(?:\r?\n|\r)(?:\1(?:(?=\S)(?:[^{}\r\n:()]|::?[\w-]+(?:\([^)\r\n]*\)|(?![\w-]))|\{[^{}\r\n]+\})+)))*(?:,$|\{|(?=(?:\r?\n|\r)(?:\{|\1[ \t])))/m,
 				lookbehind: true,
 				inside: {
 					'interpolation': inside.interpolation,
