@@ -130,9 +130,11 @@ export default {
 			// A selector can contain parentheses only as part of a pseudo-element
 			// It can span multiple lines.
 			// It must end with a comma or an accolade or have indented content.
+			// It starts only at the first of several lines with the same indent: `a\nb\nc`.
+			// A later line matches only when the first one does, so trying it again rescans the rest of the run.
 			'selector': {
 				pattern:
-					/(^[ \t]*)(?:(?=\S)(?:[^{}\r\n:()]|::?[\w-]+(?:\([^)\r\n]*\)|(?![\w-]))|\{[^{}\r\n]+\})+)(?:(?:\r?\n|\r)(?:\1(?:(?=\S)(?:[^{}\r\n:()]|::?[\w-]+(?:\([^)\r\n]*\)|(?![\w-]))|\{[^{}\r\n]+\})+)))*(?:,$|\{|(?=(?:\r?\n|\r)(?:\{|\1[ \t])))/m,
+					/(^[ \t]*)(?=\S)(?<!^\1(?=\S)(?:[^{}\r\n:()]|::?[\w-]+(?:\([^)\r\n]*\)|(?![\w-]))|\{[^{}\r\n]+\})+(?:\r?\n|\r)\1)(?:(?:[^{}\r\n:()]|::?[\w-]+(?:\([^)\r\n]*\)|(?![\w-]))|\{[^{}\r\n]+\})+)(?:(?:\r?\n|\r)(?:\1(?:(?=\S)(?:[^{}\r\n:()]|::?[\w-]+(?:\([^)\r\n]*\)|(?![\w-]))|\{[^{}\r\n]+\})+)))*(?:,$|\{|(?=(?:\r?\n|\r)(?:\{|\1[ \t])))/m,
 				lookbehind: true,
 				inside: {
 					'interpolation': inside.interpolation,
