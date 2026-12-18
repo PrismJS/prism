@@ -1,4 +1,5 @@
 import { getTextContent, Token } from '../core/classes/token.js';
+import registry from '../registry.js';
 import { withoutTokenize } from '../util/language-util.js';
 import javascript from './javascript.js';
 import markup from './markup.js';
@@ -113,7 +114,7 @@ function walkTokens (tokens) {
 }
 
 /** @type {import('../types.d.ts').LanguageProto<'jsx'>} */
-export default {
+const Self = {
 	id: 'jsx',
 	base: markup,
 	require: javascript,
@@ -191,6 +192,10 @@ export default {
 		};
 	},
 };
+
+export default Self;
+
+registry.add(Self);
 
 /**
  * @typedef {import('../types.d.ts').Grammar} Grammar

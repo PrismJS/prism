@@ -1,3 +1,4 @@
+import registry from '../registry.js';
 import sql from './sql.js';
 
 // BoxLang script (`.bx` classes and `.bxs` scripts).
@@ -185,7 +186,7 @@ export function sqlBody (extend) {
 }
 
 /** @type {import('../types.d.ts').LanguageProto<'boxlang'>} */
-export default {
+const Self = {
 	id: 'boxlang',
 	alias: ['bx', 'bxs'],
 	require: sql,
@@ -499,3 +500,7 @@ export default {
 		};
 	},
 };
+
+export default Self;
+
+registry.add(Self);

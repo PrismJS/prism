@@ -1,5 +1,7 @@
+import registry from '../registry.js';
+
 /** @type {import('../types.d.ts').LanguageProto<'perl'>} */
-export default {
+const Self = {
 	id: 'perl',
 	grammar () {
 		// Quote-like operator names are plain names, not operators, in
@@ -195,3 +197,7 @@ export default {
 		};
 	},
 };
+
+export default Self;
+
+registry.add(Self);
