@@ -12,9 +12,21 @@ export default {
 			lookbehind: true,
 		};
 
+		// A string, or a lone quote that the greedy `string` skips: `it's`.
+		const string =
+			/"[^"\\\r\n]*(?:\\[\s\S][^"\\\r\n]*)*"|'[^'\\\r\n]*(?:\\[\s\S][^'\\\r\n]*)*'|"(?![^"\\\r\n]*(?:\\[\s\S][^"\\\r\n]*)*")|'(?![^'\\\r\n]*(?:\\[\s\S][^'\\\r\n]*)*')/
+				.source;
+
 		const inside = /** @type {Grammar} */ ({
+			// The prefix skips strings, so `'x/*'` does not start a comment.
+			// It loops once per quote or `\`, not per character, and at most 10 000 times, so a huge line does not overflow the regex stack.
 			'comment': {
-				pattern: /(^|[^\\])(?:\/\*[\s\S]*?\*\/|\/\/.*)/,
+				pattern: RegExp(
+					'(^(?:[^"\'\\\\]*(?:' +
+						string +
+						'|\\\\[\\s\\S])){0,10000}?[^"\'\\\\]*?)' +
+						/(?:\/\*[\s\S]*?(?:\*\/|$)|\/\/.*)/.source
+				),
 				lookbehind: true,
 			},
 			'url': {
@@ -137,8 +149,8 @@ export default {
 					/(^[ \t]*)(?=\S)(?<!^\1(?=\S)(?:[^{}\r\n:()]|::?[\w-]+(?:\([^)\r\n]*\)|(?![\w-]))|\{[^{}\r\n]+\})+(?:\r?\n|\r)\1)(?:(?:[^{}\r\n:()]|::?[\w-]+(?:\([^)\r\n]*\)|(?![\w-]))|\{[^{}\r\n]+\})+)(?:(?:\r?\n|\r)(?:\1(?:(?=\S)(?:[^{}\r\n:()]|::?[\w-]+(?:\([^)\r\n]*\)|(?![\w-]))|\{[^{}\r\n]+\})+)))*(?:,$|\{|(?=(?:\r?\n|\r)(?:\{|\1[ \t])))/m,
 				lookbehind: true,
 				inside: {
+					'comment': inside.comment, // before `interpolation`, so the comment prefix sees whole strings: `[a='{b}'] /* it's */`
 					'interpolation': inside.interpolation,
-					'comment': inside.comment,
 					'punctuation': /[{},]/,
 				},
 			},
@@ -151,7 +163,7 @@ export default {
 			},
 			'string': inside.string,
 			'comment': {
-				pattern: /(^|[^\\])(?:\/\*[\s\S]*?\*\/|\/\/.*)/,
+				pattern: /(^|[^\\])(?:\/\*[\s\S]*?(?:\*\/|$)|\/\/.*)/,
 				lookbehind: true,
 				greedy: true,
 			},

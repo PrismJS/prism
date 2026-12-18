@@ -1,0 +1,22 @@
+a
+  width 1px /* no end
+  src 'x/*', 'http://y';
+
+----------------------------------------------------
+
+[
+	["selector", ["a"]],
+	["property-declaration", [
+		["property", ["width"]],
+		["number", "1"],
+		["unit", "px"],
+		["comment", "/* no end"]
+	]],
+	["property-declaration", [
+		["property", ["src"]],
+		["string", "'x/*'"],
+		["punctuation", ","],
+		["string", "'http://y'"],
+		["punctuation", ";"]
+	]]
+]

@@ -4,13 +4,40 @@ bar */
 //
 // foobar
 
+a[href='//'] b
+	color red
+
+[a='{b}'] c /* it's */
+	color red
+
 ----------------------------------------------------
 
 [
 	["comment", "/**/"],
 	["comment", "/* foo\r\nbar */"],
 	["comment", "//"],
-	["comment", "// foobar"]
+	["comment", "// foobar"],
+
+	["selector", ["a[href='//'] b"]],
+	["property-declaration", [
+		["property", ["color"]],
+		["color", "red"]
+	]],
+
+	["selector", [
+		"[a='",
+		["interpolation", [
+			["delimiter", "{"],
+			"b",
+			["delimiter", "}"]
+		]],
+		"'] c ",
+		["comment", "/* it's */"]
+	]],
+	["property-declaration", [
+		["property", ["color"]],
+		["color", "red"]
+	]]
 ]
 
 ----------------------------------------------------
