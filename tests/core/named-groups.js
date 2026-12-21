@@ -70,6 +70,33 @@ describe('Named groups', () => {
 			expected: [['a', [['name', 'ab'], '!']]],
 		});
 	});
+
+	it('should pass the named groups to a function in `inside`', () => {
+		testTokens({
+			grammar: {
+				'block': {
+					pattern: /(?<lang>\w+)\{(?<code>\w+)\}/,
+					inside: {
+						'code': (/** @type {Record<string, string>} */ { lang }) => ({
+							[lang]: /\w+/,
+						}),
+					},
+				},
+			},
+			code: 'css{a}',
+			expected: [['block', [['lang', 'css'], '{', ['code', [['css', 'a']]], '}']]],
+		});
+	});
+
+	it('should keep the flags of the pattern', () => {
+		testTokens({
+			grammar: {
+				'a': /<(?<name>[a-z]+)>/i,
+			},
+			code: '<B>',
+			expected: [['a', ['<', ['name', 'B'], '>']]],
+		});
+	});
 });
 
 /** @import { Grammar } from '../../src/types.d.ts'; */
