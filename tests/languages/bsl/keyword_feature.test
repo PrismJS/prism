@@ -12,6 +12,8 @@ if elseif procedure endprocedure then
 val export endif
 in each true false to
 do enddo execute
+продолжить перейти добавитьобработчик удалитьобработчик асинх ждать
+elsif continue goto addhandler removehandler async await
 ----------------------------------------------------
 
 [	
@@ -29,9 +31,14 @@ do enddo execute
 	["keyword", "if"], ["keyword", "elseif"], ["keyword", "procedure"], ["keyword", "endprocedure"], ["keyword", "then"],
 	["keyword", "val"], ["keyword", "export"], ["keyword", "endif"],
 	["keyword", "in"], ["keyword", "each"], ["keyword", "true"], ["keyword", "false"], ["keyword", "to"],
-	["keyword", "do"], ["keyword", "enddo"], ["keyword", "execute"]
+	["keyword", "do"], ["keyword", "enddo"], ["keyword", "execute"],
+
+	["keyword", "продолжить"], ["keyword", "перейти"], ["keyword", "добавитьобработчик"],
+	["keyword", "удалитьобработчик"], ["keyword", "асинх"], ["keyword", "ждать"],
+	["keyword", "elsif"], ["keyword", "continue"], ["keyword", "goto"],
+	["keyword", "addhandler"], ["keyword", "removehandler"], ["keyword", "async"], ["keyword", "await"]
 ]
 
 ----------------------------------------------------
 
-Checks for all keywords.
+Checks for all keywords, among them those of asynchronous code and of event handlers.
