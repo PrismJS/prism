@@ -3,19 +3,19 @@
 ----------------------------------------------------
 
 [
-	["query", [
+	["string", [["query", [
 		"\"",
 		["keyword", "ВЫБРАТЬ"], ["boolean", "ИСТИНА"], ["punctuation", ","], ["boolean", "ЛОЖЬ"],
 		["punctuation", ","], ["constant", "НЕОПРЕДЕЛЕНО"], ["punctuation", ","], ["constant", "NULL"],
 		["punctuation", ","], ["number", "1.5"],
 		"\""
-	]],
-	["query", [
+	]]]],
+	["string", [["query", [
 		"\"",
 		["keyword", "SELECT"], ["boolean", "TRUE"], ["punctuation", ","], ["boolean", "FALSE"],
 		["punctuation", ","], ["constant", "UNDEFINED"], ["punctuation", ","], ["constant", "NULL"],
 		"\""
-	]]
+	]]]]
 ]
 
 ----------------------------------------------------

@@ -5,7 +5,7 @@
 ----------------------------------------------------
 
 [
-	["query", [
+	["string", [["query", [
 		"\"",
 		["keyword", "ВЫБРАТЬ"], " Т", ["punctuation", "."], "Дата ", ["keyword", "КАК"], " Дата", ["punctuation", ","],
 		["keyword", "ВЫРАЗИТЬ"], ["punctuation", "("], "Т", ["punctuation", "."], "А ", ["keyword", "КАК"],
@@ -13,15 +13,15 @@
 		["keyword", "КАК"], " Строка", ["punctuation", ","],
 		["builtin", "ТИП"], ["punctuation", "("], ["class-name", "Булево"], ["punctuation", ")"],
 		"\""
-	]],
-	["query", [
+	]]]],
+	["string", [["query", [
 		"\"",
 		["keyword", "ВЫБРАТЬ"], ["keyword", "ВЫРАЗИТЬ"], ["punctuation", "("], "Т", ["punctuation", "."], "Б ",
 		["keyword", "КАК"], ["class-name", "Булево"], "\r\n|", ["punctuation", ")"], ["punctuation", ","],
 		["builtin", "ЕСТЬNULL"], "\r\n|", ["punctuation", "("], "Т", ["punctuation", "."], "В",
 		["punctuation", ","], ["number", "0"], ["punctuation", ")"],
 		"\""
-	]]
+	]]]]
 ]
 
 ----------------------------------------------------

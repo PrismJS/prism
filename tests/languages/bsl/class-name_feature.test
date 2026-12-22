@@ -9,10 +9,10 @@ New Array()
 [
 	["keyword", "Новый"], ["class-name", "Массив"],
 	["keyword", "Новый"], ["class-name", "Структура"],
-	["punctuation", "("], ["string", "\"Ключ\""], ["punctuation", ","], ["number", "1"], ["punctuation", ")"],
+	["punctuation", "("], ["string", ["\"Ключ\""]], ["punctuation", ","], ["number", "1"], ["punctuation", ")"],
 	["keyword", "New"], ["class-name", "Array"], ["punctuation", "("], ["punctuation", ")"],
 	["keyword", "новый"], ["class-name", "ТаблицаЗначений"], ["punctuation", ";"],
-	["keyword", "Новый"], ["punctuation", "("], ["string", "\"Массив\""], ["punctuation", ")"],
+	["keyword", "Новый"], ["punctuation", "("], ["string", ["\"Массив\""]], ["punctuation", ")"],
 	"\r\nПеременнаяНовый Массив"
 ]
 

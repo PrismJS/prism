@@ -7,12 +7,12 @@
 	"Запрос", ["punctuation", "."], ["function", "Выполнить"], ["punctuation", "("], ["punctuation", ")"], ["punctuation", ";"],
 	"\r\nА", ["punctuation", "."], "Новый ", ["operator", "="], " Б", ["punctuation", "."], "Истина ",
 	["operator", "И"], " В", ["punctuation", "."], "Неопределено", ["punctuation", ";"],
-	["query", [
+	["string", [["query", [
 		"\"",
 		["keyword", "ВЫБРАТЬ"], " Т", ["punctuation", "."], "Период", ["punctuation", "."], "Конец ",
 		["keyword", "КАК"], " КонецПериода", ["punctuation", ","], " Т", ["punctuation", "."], "И ",
 		["keyword", "ИЗ"], " Т\""
-	]]
+	]]]]
 ]
 
 ----------------------------------------------------

@@ -15,7 +15,7 @@ StrStartsWith(А, Б)
 ----------------------------------------------------
 
 [
-	["builtin", "Сообщить"], ["punctuation", "("], ["string", "\"Привет\""], ["punctuation", ")"], ["punctuation", ";"],
+	["builtin", "Сообщить"], ["punctuation", "("], ["string", ["\"Привет\""]], ["punctuation", ")"], ["punctuation", ";"],
 	["builtin", "СтрДлина"], ["punctuation", "("], "Строка", ["punctuation", ")"],
 	["builtin", "Message"], ["punctuation", "("], "Text", ["punctuation", ")"],
 	["builtin", "ТекущаяДата"], ["punctuation", "("], ["punctuation", ")"],
@@ -26,9 +26,9 @@ StrStartsWith(А, Б)
 	["function", "МояСтрДлина"], ["punctuation", "("], ["number", "1"], ["punctuation", ")"],
 	"\r\nОбъект", ["punctuation", "."], ["function", "Сообщить"], ["punctuation", "("], ["punctuation", ")"],
 	["builtin", "ТипЗнч"], ["punctuation", "("], "А", ["punctuation", ")"], ["operator", "="],
-	["builtin", "Тип"], ["punctuation", "("], ["string", "\"Число\""], ["punctuation", ")"],
+	["builtin", "Тип"], ["punctuation", "("], ["string", ["\"Число\""]], ["punctuation", ")"],
 	["builtin", "Строка"], ["punctuation", "("], ["number", "1"], ["punctuation", ")"], ["operator", "+"],
-	["builtin", "Number"], ["punctuation", "("], ["string", "\"2\""], ["punctuation", ")"], ["operator", "+"],
+	["builtin", "Number"], ["punctuation", "("], ["string", ["\"2\""]], ["punctuation", ")"], ["operator", "+"],
 	["builtin", "Булево"], ["punctuation", "("], ["number", "0"], ["punctuation", ")"], ["operator", "+"],
 	["builtin", "Date"], ["punctuation", "("], ["number", "2024"], ["punctuation", ","], ["number", "1"], ["punctuation", ","], ["number", "1"], ["punctuation", ")"],
 	["builtin", "СоединитьБуферыДвоичныхДанных"], ["punctuation", "("], "Буферы", ["punctuation", ")"],

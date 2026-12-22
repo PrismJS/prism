@@ -400,23 +400,25 @@ export default {
 
 		return {
 			'comment': /\/\/.*/,
-			// A string that holds a query, highlighted in the query language. Greedy, as is a
-			// string, so that // in it starts no comment of the code around it.
-			'query': {
-				pattern: RegExp(
-					`"(?=[\\s|]*(?:выбрать|select)(?![${letter}]))(?:[^"]|"")*"(?!")`,
-					'i'
-				),
-				greedy: true,
-				alias: 'string',
-				inside: query,
-			},
 			'string': [
 				// Строки
 				// Strings
 				{
 					pattern: /"(?:[^"]|"")*"(?!")/,
 					greedy: true,
+					// A query is looked for only inside a string, from its start. As a token of
+					// its own, greedy too, it went on looking for the next query through the
+					// rest of the text each time a string took back what a comment had taken,
+					// as it does for each // in a string.
+					inside: {
+						'query': {
+							pattern: RegExp(
+								`^"(?=[\\s|]*(?:выбрать|select)(?![${letter}]))[\\s\\S]+`,
+								'i'
+							),
+							inside: query,
+						},
+					},
 				},
 				// Дата и время
 				// Date & time

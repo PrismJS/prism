@@ -14,7 +14,7 @@ Procedure Test()
 	["keyword", "Функция"], ["function", "Сумма"], ["punctuation", "("],
 	"А", ["punctuation", ","], " Б", ["punctuation", ")"],
 	["keyword", "Procedure"], ["function", "Test"], ["punctuation", "("], ["punctuation", ")"],
-	["function", "ОбработатьДанные"], ["punctuation", "("], ["string", "\"Привет\""], ["punctuation", ")"], ["punctuation", ";"],
+	["function", "ОбработатьДанные"], ["punctuation", "("], ["string", ["\"Привет\""]], ["punctuation", ")"], ["punctuation", ";"],
 	"\r\nОбъект", ["punctuation", "."], ["function", "Записать"], ["punctuation", "("], ["punctuation", ")"], ["punctuation", ";"],
 	["function", "ВычислитьДлину"], ["punctuation", "("], "Строка", ["punctuation", ")"],
 	["keyword", "Если"], ["punctuation", "("], "А", ["punctuation", ")"], ["keyword", "Тогда"],

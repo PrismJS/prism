@@ -12,7 +12,7 @@ Var D;
 	["variable", "Б"], ["operator", "="], ["number", "2"],
 	["keyword", "Перем"], ["variable", "В"], ["keyword", "Экспорт"], ["punctuation", ";"],
 	["keyword", "Var"], ["variable", "D"], ["punctuation", ";"],
-	"\r\nЗапрос", ["punctuation", "."], "Текст ", ["operator", "="], ["string", "\"\""], ["punctuation", ";"],
+	"\r\nЗапрос", ["punctuation", "."], "Текст ", ["operator", "="], ["string", ["\"\""]], ["punctuation", ";"],
 	["keyword", "Если"], " А ", ["operator", "="], ["number", "1"], ["keyword", "Тогда"]
 ]
 

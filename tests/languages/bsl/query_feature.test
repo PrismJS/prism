@@ -13,7 +13,7 @@
 
 [
 	"Запрос", ["punctuation", "."], "Текст ", ["operator", "="],
-	["query", [
+	["string", [["query", [
 		"\"",
 		["keyword", "ВЫБРАТЬ"], ["keyword", "ПЕРВЫЕ"], ["number", "10"],
 		"\r\n|\tТовары", ["punctuation", "."], "Ссылка ", ["keyword", "КАК"], " Ссылка", ["punctuation", ","],
@@ -26,9 +26,9 @@
 		"\r\n|", ["keyword", "УПОРЯДОЧИТЬ ПО"],
 		"\r\n|\tЦена ", ["keyword", "УБЫВ"],
 		"\""
-	]],
+	]]]],
 	["punctuation", ";"],
-	["builtin", "Сообщить"], ["punctuation", "("], ["string", "\"Готово: выбрать\""], ["punctuation", ")"], ["punctuation", ";"]
+	["builtin", "Сообщить"], ["punctuation", "("], ["string", ["\"Готово: выбрать\""]], ["punctuation", ")"], ["punctuation", ";"]
 ]
 
 ----------------------------------------------------

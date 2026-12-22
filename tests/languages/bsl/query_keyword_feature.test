@@ -8,30 +8,30 @@
 ----------------------------------------------------
 
 [
-	["query", [
+	["string", [["query", [
 		"\"",
 		["keyword", "SELECT"], " A ", ["keyword", "FROM"], " T ", ["keyword", "GROUP BY GROUPING SETS"],
 		["punctuation", "("], ["punctuation", "("], "A", ["punctuation", ")"], ["punctuation", ")"],
 		["keyword", "INDEX BY SETS"],
 		["punctuation", "("], ["punctuation", "("], "A", ["punctuation", ")"], ["punctuation", ")"],
 		"\""
-	]],
-	["query", [
+	]]]],
+	["string", [["query", [
 		"\"",
 		["keyword", "ВЫБРАТЬ"], " А ", ["keyword", "ИЗ"], " Т ", ["keyword", "СГРУППИРОВАТЬ ПО ГРУППИРУЮЩИМ НАБОРАМ"],
 		["punctuation", "("], ["punctuation", "("], "А", ["punctuation", ")"], ["punctuation", ")"],
 		["keyword", "ИНДЕКСИРОВАТЬ ПО НАБОРАМ"],
 		["punctuation", "("], ["punctuation", "("], "А", ["punctuation", ")"], ["punctuation", ")"],
 		"\""
-	]],
-	["query", [
+	]]]],
+	["string", [["query", [
 		"\"",
 		["keyword", "ВЫБРАТЬ"], " Т", ["punctuation", "."], "Ссылка ", ["keyword", "КАК"], "\r\n|Ссылка ",
 		["keyword", "ИЗ"], " Т ", ["keyword", "ЛЕВОЕ\r\n|СОЕДИНЕНИЕ"], " Б ", ["keyword", "ПО"], " Т", ["punctuation", "."], "А ",
 		["operator", "ЕСТЬ НЕ\r\n|NULL"], ["keyword", "ИНДЕКСИРОВАТЬ\r\n|ПО НАБОРАМ"],
 		["punctuation", "("], ["punctuation", "("], "А", ["punctuation", ")"], ["punctuation", ")"],
 		"\""
-	]]
+	]]]]
 ]
 
 ----------------------------------------------------

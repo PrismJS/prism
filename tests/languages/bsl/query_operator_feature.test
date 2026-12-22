@@ -11,7 +11,7 @@
 ----------------------------------------------------
 
 [
-	["query", [
+	["string", [["query", [
 		"\"",
 		["keyword", "ВЫБРАТЬ"],
 		"\r\n|\t", ["keyword", "ВЫБОР"], ["keyword", "КОГДА"], " Т", ["punctuation", "."], "Поле ",
@@ -28,13 +28,13 @@
 		["punctuation", "("], ["variable", "&Группа"], ["punctuation", ")"],
 		"\r\n|\t", ["operator", "И"], " Т", ["punctuation", "."], "Вид ", ["operator", "<>"], ["number", "1"],
 		"\""
-	]],
-	["query", [
+	]]]],
+	["string", [["query", [
 		"\"",
 		["keyword", "SELECT"], ["operator", "*"], ["keyword", "FROM"], " T ", ["keyword", "LEFT OUTER JOIN"],
 		" D ", ["keyword", "WHERE"], " T", ["punctuation", "."], "Ref ", ["operator", "REFS"],
 		" Catalog", ["punctuation", "."], "Items\""
-	]]
+	]]]]
 ]
 
 ----------------------------------------------------
