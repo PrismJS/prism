@@ -1,0 +1,54 @@
+* comentario
+  * otro comentario
+lcText = "&& no es comentario" && comentario
+lcText = 'texto'
+lcText = [texto <<m.nombre>>]
+lcText = "Hola <<m.nombre>>"
+lnValue = 2 * 3
+lcBroken = "sin cerrar
+lcNext = "correcto"
+
+----------------------------------------------------
+
+[
+	["comment", "* comentario"],
+
+	["comment", "  * otro comentario"],
+
+	"\r\nlcText ",
+	["operator", "="],
+	["string", ["\"&& no es comentario\""]],
+	["comment", "&& comentario"],
+
+	"\r\nlcText ",
+	["operator", "="],
+	["string", ["'texto'"]],
+
+	"\r\nlcText ",
+	["operator", "="],
+	["string", [
+		"[texto ",
+		["textmerge", "<<m.nombre>>"],
+		"]"
+	]],
+
+	"\r\nlcText ",
+	["operator", "="],
+	["string", [
+		"\"Hola ",
+		["textmerge", "<<m.nombre>>"],
+		"\""
+	]],
+
+	"\r\nlnValue ",
+	["operator", "="],
+	["number", "2"],
+	["operator", "*"],
+	["number", "3"],
+
+	"\r\nlcBroken ",
+	["operator", "="],
+	" \"sin cerrar\r\nlcNext ",
+	["operator", "="],
+	["string", ["\"correcto\""]]
+]

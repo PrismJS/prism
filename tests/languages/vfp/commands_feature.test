@@ -1,0 +1,43 @@
+SELECT ALLTRIM(nombre) FROM clientes WHERE activo = .T.
+USE clientes
+lcTable = &nombre
+lcTable = &(nombre)
+laValues[1] = [texto]
+THISFORM.Refresh()
+
+----------------------------------------------------
+
+[
+	["command", "SELECT"],
+	["builtin", "ALLTRIM"],
+	["punctuation", "("],
+	"nombre",
+	["punctuation", ")"],
+	["sql", "FROM"],
+	" clientes ",
+	["sql", "WHERE"],
+	" activo ",
+	["operator", "="],
+	["boolean", ".T."],
+
+	["command", "USE"],
+	" clientes\r\nlcTable ",
+	["operator", "="],
+	["macro", "&nombre"],
+
+	"\r\nlcTable ",
+	["operator", "="],
+	["macro", "&(nombre)"],
+
+	"\r\nlaValues",
+	["punctuation", "["],
+	["number", "1"],
+	["punctuation", "]"],
+	["operator", "="],
+	["string", ["[texto]"]],
+
+	["object", "THISFORM"],
+	["member", ".Refresh"],
+	["punctuation", "("],
+	["punctuation", ")"]
+]
