@@ -14,12 +14,13 @@ export default {
 			'\\w\\u0400-\\u0484\\u0487-\\u052f\\u1d2b\\u1d78\\u2de0-\\u2dff\\ua640-\\ua69f\\ufe2e\\ufe2f';
 
 		/**
-		 * A pattern for the given words, matching any of them only as a whole word, in any case.
+		 * A pattern for the given words, matching any of them only as a whole word, in any case,
+		 * and not after a dot, where a word is the name of a member, whatever word it is.
 		 *
 		 * @param {string} words
 		 */
 		const wholeWords = words => ({
-			pattern: RegExp(`(^|[^${letter}])(?:${words})(?![${letter}])`, 'i'),
+			pattern: RegExp(`(^|[^.${letter}])(?:${words})(?![${letter}])`, 'i'),
 			lookbehind: true,
 		});
 
@@ -438,10 +439,17 @@ export default {
 				},
 			],
 			// A procedure or function, where it is declared or called: a name before (
-			'function': {
-				pattern: RegExp(`(^|[^${letter}])${name}(?=\\s*\\()`, 'i'),
-				lookbehind: true,
-			},
+			'function': [
+				// A method, after a dot, which may have the name of a keyword, as Выполнить
+				{
+					pattern: RegExp(`(\\.\\s*)(?!\\d)[${letter}]+(?=\\s*\\()`),
+					lookbehind: true,
+				},
+				{
+					pattern: RegExp(`(^|[^${letter}])${name}(?=\\s*\\()`, 'i'),
+					lookbehind: true,
+				},
+			],
 			'number': {
 				pattern: RegExp(
 					`(^(?=\\d)|[^${letter}])(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:E[+-]?\\d+)?`,
