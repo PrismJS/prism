@@ -295,24 +295,28 @@ export default {
 		const notMember = `(^|[^.${letter}])`;
 
 		// The query language, after 1c-syntax as well. Words of more than one, such as
-		// УПОРЯДОЧИТЬ ПО, are one keyword.
+		// УПОРЯДОЧИТЬ ПО, are one keyword, also where they are on lines of their own: what
+		// is between them may hold the | a line of the string starts with.
+		const gap = '[\\s|]+';
 		const queryKeywords = [
 			'выбрать|select|разрешенные|allowed|различные|distinct|первые|top|как|as',
 			'пустаятаблица|emptytable|поместить|into|уничтожить|drop|из|from|где|where',
-			'(?:левое|правое|полное)\\s+(?:внешнее\\s+)?соединение|(?:внутреннее\\s+)?соединение',
-			'(?:left|right|full)\\s+(?:outer\\s+)?join|(?:inner\\s+)?join',
-			'сгруппировать\\s+по(?:\\s+группирующим\\s+наборам)?|group\\s+by(?:\\s+grouping\\s+sets)?',
-			'имеющие|having|объединить(?:\\s+все)?|union(?:\\s+all)?|упорядочить\\s+по|order\\s+by',
-			'автоупорядочивание|autoorder|итоги|totals|по(?:\\s+общие)?|by(?:\\s+overall)?',
-			'(?:только\\s+)?иерархия|(?:only\\s+)?hierarchy|периодами|periods',
-			'индексировать(?:\\s+по(?:\\s+наборам)?)?|index(?:\\s+by(?:\\s+sets)?)?',
-			'выразить|cast|возр|asc|убыв|desc|для\\s+изменения|for\\s+update(?:\\s+of)?',
+			`(?:левое|правое|полное)${gap}(?:внешнее${gap})?соединение|(?:внутреннее${gap})?соединение`,
+			`(?:left|right|full)${gap}(?:outer${gap})?join|(?:inner${gap})?join`,
+			`сгруппировать${gap}по(?:${gap}группирующим${gap}наборам)?`,
+			`group${gap}by(?:${gap}grouping${gap}sets)?`,
+			`имеющие|having|объединить(?:${gap}все)?|union(?:${gap}all)?`,
+			`упорядочить${gap}по|order${gap}by`,
+			`автоупорядочивание|autoorder|итоги|totals|по(?:${gap}общие)?|by(?:${gap}overall)?`,
+			`(?:только${gap})?иерархия|(?:only${gap})?hierarchy|периодами|periods`,
+			`индексировать(?:${gap}по(?:${gap}наборам)?)?|index(?:${gap}by(?:${gap}sets)?)?`,
+			`выразить|cast|возр|asc|убыв|desc|для${gap}изменения|for${gap}update(?:${gap}of)?`,
 			'спецсимвол|escape|сгруппированопо|groupedby',
 			'выбор|case|когда|when|тогда|then|иначе|else|конец|end',
 		].join('|');
 		const queryOperators = [
-			'не|not|и|and|или|or|в\\s+иерархии|in\\s+hierarchy|в|in|между|between',
-			'есть(?:\\s+не)?\\s+null|is(?:\\s+not)?\\s+null|подобно|like',
+			`не|not|и|and|или|or|в${gap}иерархии|in${gap}hierarchy|в|in|между|between`,
+			`есть(?:${gap}не)?${gap}null|is(?:${gap}not)?${gap}null|подобно|like`,
 		].join('|');
 		const queryFunctions = [
 			'значение|value|датавремя|datetime|тип|type',
@@ -353,7 +357,7 @@ export default {
 				// ССЫЛКА, which is also the name of a field, as in Товары.Ссылка КАК Ссылка
 				{
 					pattern: RegExp(
-						`(^|[^.${letter}])(?<!(?:как|as)\\s+)(?:ссылка|refs)(?![${letter}])`,
+						`(^|[^.${letter}])(?<!(?:как|as)${gap})(?:ссылка|refs)(?![${letter}])`,
 						'i'
 					),
 					lookbehind: true,
