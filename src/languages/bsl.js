@@ -328,9 +328,17 @@ export default {
 		].join('|');
 
 		const query = {
-			// within the string, which spells a quote "" and goes on across lines after |
-			'comment': /\/\/(?:""|[^"\r\n])*/,
-			'string': /""[^"]*""/,
+			// within the string, which spells a quote "" and goes on across lines after |.
+			// Comments and strings are greedy both, so that whichever starts first wins: // in a
+			// string is no comment, and "" in a comment is no string.
+			'comment': {
+				pattern: /\/\/(?:""|[^"\r\n])*/,
+				greedy: true,
+			},
+			'string': {
+				pattern: /""[^"]*""/,
+				greedy: true,
+			},
 			'variable': RegExp(`&[${letter}]+`),
 			// before the keywords, so that КАК is still there for ССЫЛКА to see
 			'operator': [
