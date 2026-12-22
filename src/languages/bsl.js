@@ -38,15 +38,27 @@ export default {
 					pattern: /'(?:[^'\r\n\\]|\\.)*'/,
 				},
 			],
+			'boolean': [
+				// RU
+				wholeWords('истина|ложь'),
+				// EN
+				/\b(?:false|true)\b/i,
+			],
+			'constant': [
+				// RU
+				wholeWords('неопределено'),
+				// EN
+				/\b(?:null|undefined)\b/i,
+			],
 			'keyword': [
 				// RU
 				wholeWords(
-					'пока|для|новый|прервать|попытка|исключение|вызватьисключение|иначе|конецпопытки|неопределено|функция|перем|возврат|конецфункции|если|иначеесли|процедура|конецпроцедуры|тогда|знач|экспорт|конецесли|из|каждого|истина|ложь|по|цикл|конеццикла|выполнить|продолжить|перейти|добавитьобработчик|удалитьобработчик|асинх|ждать'
+					'пока|для|новый|прервать|попытка|исключение|вызватьисключение|иначе|конецпопытки|функция|перем|возврат|конецфункции|если|иначеесли|процедура|конецпроцедуры|тогда|знач|экспорт|конецесли|из|каждого|по|цикл|конеццикла|выполнить|продолжить|перейти|добавитьобработчик|удалитьобработчик|асинх|ждать'
 				),
 				{
 					// EN
 					pattern:
-						/\b(?:addhandler|async|await|break|continue|do|each|else|elseif|elsif|enddo|endfunction|endif|endprocedure|endtry|except|execute|export|false|for|function|goto|if|in|new|null|procedure|raise|removehandler|return|then|to|true|try|undefined|val|var|while)\b/i,
+						/\b(?:addhandler|async|await|break|continue|do|each|else|elseif|elsif|enddo|endfunction|endif|endprocedure|endtry|except|execute|export|for|function|goto|if|in|new|procedure|raise|removehandler|return|then|to|try|val|var|while)\b/i,
 				},
 			],
 			'number': {

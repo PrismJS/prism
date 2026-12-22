@@ -1,0 +1,18 @@
+Истина Ложь
+истина ЛОЖЬ
+True False
+true FALSE
+Истинаа ЛожьИстина
+----------------------------------------------------
+
+[
+	["boolean", "Истина"], ["boolean", "Ложь"],
+	["boolean", "истина"], ["boolean", "ЛОЖЬ"],
+	["boolean", "True"], ["boolean", "False"],
+	["boolean", "true"], ["boolean", "FALSE"],
+	"\r\nИстинаа ЛожьИстина"
+]
+
+----------------------------------------------------
+
+Checks for boolean literals in any case, and that they are whole words.

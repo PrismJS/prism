@@ -1,0 +1,14 @@
+Неопределено НЕОПРЕДЕЛЕНО
+Undefined NULL null
+НеопределеноЗначение
+----------------------------------------------------
+
+[
+	["constant", "Неопределено"], ["constant", "НЕОПРЕДЕЛЕНО"],
+	["constant", "Undefined"], ["constant", "NULL"], ["constant", "null"],
+	"\r\nНеопределеноЗначение"
+]
+
+----------------------------------------------------
+
+Checks for Undefined and NULL in any case, and that they are whole words.
