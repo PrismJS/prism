@@ -154,8 +154,7 @@ export default {
 		};
 
 		const inlineValue = {
-			pattern: RegExp(/(^|[^@])/.source + inlineCs),
-			lookbehind: true,
+			pattern: RegExp(/(?<!@)/.source + inlineCs),
 			greedy: true,
 			alias: 'variable',
 			inside: {
@@ -188,7 +187,7 @@ export default {
 
 					'block': {
 						pattern: RegExp(
-							/(^|[^@])@/.source +
+							/(?<!@)@/.source +
 								'(?:' +
 								[
 									// @{ ... }
@@ -234,7 +233,6 @@ export default {
 								].join('|') +
 								')'
 						),
-						lookbehind: true,
 						greedy: true,
 						inside: {
 							'keyword': /^@\w*/,
