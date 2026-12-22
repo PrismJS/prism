@@ -54,6 +54,10 @@ export default {
 			'КонецМинуты|EndOfMinute|КонецНедели|EndOfWeek|КонецЧаса|EndOfHour|НеделяГода',
 			'WeekOfYear|ДеньГода|DayOfYear|ДеньНедели|WeekDay|ТекущаяДата|CurrentDate',
 			'ДобавитьМесяц|AddMonth',
+			// Функции работы со значениями типа Тип
+			'Тип|Type|ТипЗнч|TypeOf',
+			// Функции преобразования значений
+			'Булево|Boolean|Число|Number|Строка|String|Дата|Date',
 			// Процедуры и функции интерактивной работы
 			'ПоказатьВопрос|ShowQueryBox|Вопрос|DoQueryBox|ПоказатьПредупреждение|ShowMessageBox',
 			'Предупреждение|DoMessageBox|Сообщить|Message|ОчиститьСообщения|ClearMessages',
@@ -228,6 +232,8 @@ export default {
 			// Процедуры и функции работы со стандартным интерфейсом OData
 			'УстановитьСоставСтандартногоИнтерфейсаOData|SetStandardODataInterfaceContent',
 			'ПолучитьСоставСтандартногоИнтерфейсаOData|GetStandardODataInterfaceContent',
+			// Процедуры и функции работы с двоичными данными
+			'СоединитьБуферыДвоичныхДанных|ConcatBinaryDataBuffers',
 			// Прочие процедуры и функции
 			'Мин|Min|Макс|Max|ОписаниеОшибки|ErrorDescription|Вычислить|Eval|ИнформацияОбОшибке',
 			'ErrorInfo|Base64Значение|Base64Value|Base64Строка|Base64String',
