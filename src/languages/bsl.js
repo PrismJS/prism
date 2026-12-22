@@ -72,6 +72,11 @@ export default {
 					pattern: RegExp(`\\b(?:${keywordsEN})\\b`, 'i'),
 				},
 			],
+			// A procedure or function, where it is declared or called: a name before (
+			'function': {
+				pattern: RegExp(`(^|[^${letter}])${name}(?=\\s*\\()`, 'i'),
+				lookbehind: true,
+			},
 			'number': {
 				pattern: RegExp(
 					`(^(?=\\d)|[^${letter}])(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:E[+-]?\\d+)?`,

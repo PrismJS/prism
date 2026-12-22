@@ -1,0 +1,24 @@
+Процедура Тест(Знач Парам) Экспорт
+Функция Сумма(А, Б)
+Procedure Test()
+Сообщить("Привет");
+Объект.Записать();
+СтрДлина (Строка)
+Если (А) Тогда
+----------------------------------------------------
+
+[
+	["keyword", "Процедура"], ["function", "Тест"], ["punctuation", "("],
+	["keyword", "Знач"], " Парам", ["punctuation", ")"], ["keyword", "Экспорт"],
+	["keyword", "Функция"], ["function", "Сумма"], ["punctuation", "("],
+	"А", ["punctuation", ","], " Б", ["punctuation", ")"],
+	["keyword", "Procedure"], ["function", "Test"], ["punctuation", "("], ["punctuation", ")"],
+	["function", "Сообщить"], ["punctuation", "("], ["string", "\"Привет\""], ["punctuation", ")"], ["punctuation", ";"],
+	"\r\nОбъект", ["punctuation", "."], ["function", "Записать"], ["punctuation", "("], ["punctuation", ")"], ["punctuation", ";"],
+	["function", "СтрДлина"], ["punctuation", "("], "Строка", ["punctuation", ")"],
+	["keyword", "Если"], ["punctuation", "("], "А", ["punctuation", ")"], ["keyword", "Тогда"]
+]
+
+----------------------------------------------------
+
+Checks for the names of procedures and functions, where they are declared and where they are called.
