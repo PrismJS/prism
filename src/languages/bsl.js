@@ -294,6 +294,11 @@ export default {
 		// The global context is not a member of another object: a name after . is not in it.
 		const notMember = `(^|[^.${letter}])`;
 
+		// A word called, before (, ahead. Checked before a long list of names, it spares the
+		// engine from trying every name of the list on every word that is not called.
+		const called = `(?=[${letter}]+\\s*\\()`;
+		const calledInQuery = `(?=[${letter}]+[\\s|]*\\()`;
+
 		// The query language, after 1c-syntax as well. Words of more than one, such as
 		// УПОРЯДОЧИТЬ ПО, are one keyword, also where they are on lines of their own: what
 		// is between them may hold the | a line of the string starts with.
@@ -370,8 +375,11 @@ export default {
 			// The parenthesis after a function or a type may be on the next line of the string,
 			// after the | it starts with.
 			'builtin': {
-				// eslint-disable-next-line regexp/sort-alternatives -- queryFunctions kept in groups
-				pattern: RegExp(`${notMember}(?:${queryFunctions})(?=[\\s|]*\\()`, 'i'),
+				pattern: RegExp(
+					// eslint-disable-next-line regexp/sort-alternatives -- queryFunctions kept in groups
+					`${notMember}${calledInQuery}(?:${queryFunctions})(?=[\\s|]*\\()`,
+					'i'
+				),
 				lookbehind: true,
 			},
 			// A type, which stands before or after a parenthesis, as in ВЫРАЗИТЬ(А КАК Число) or
@@ -452,7 +460,7 @@ export default {
 				// The procedures and functions of the global context, where they are called
 				{
 					// eslint-disable-next-line regexp/sort-alternatives -- globalFunctions kept in the groups of 1c-syntax
-					pattern: RegExp(`${notMember}(?:${globalFunctions})(?=\\s*\\()`, 'i'),
+					pattern: RegExp(`${notMember}${called}(?:${globalFunctions})(?=\\s*\\()`, 'i'),
 					lookbehind: true,
 				},
 				// The other properties of the global context
@@ -469,7 +477,7 @@ export default {
 					lookbehind: true,
 				},
 				{
-					pattern: RegExp(`(^|[^${letter}])${name}(?=\\s*\\()`, 'i'),
+					pattern: RegExp(`(^|[^${letter}])${called}${name}(?=\\s*\\()`, 'i'),
 					lookbehind: true,
 				},
 			],
