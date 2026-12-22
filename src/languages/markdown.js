@@ -290,11 +290,12 @@ export default {
 				// [example](http://example.com "Optional title")
 				// [example][id]
 				// [example] [id]
-				pattern: createInline(
-					/!?\[(?:(?!\])<inner>)+\](?:\([^\s)]+(?:[\t ]+"(?:\\.|[^"\\])*")?\)|[ \t]?\[(?:(?!\])<inner>)+\])/
-						.source
+				pattern: RegExp(
+					/(?<=(?<!\\)(?:\\\\)*)!?\[(?:(?!\])<inner>)+\](?:\([^\s)]+(?:[\t ]+"(?:\\.|[^"\\])*")?\)|[ \t]?\[(?:(?!\])<inner>)+\])/.source.replace(
+						/<inner>/g,
+						() => inner
+					)
 				),
-				lookbehind: true,
 				greedy: true,
 				inside: {
 					'operator': /^!/,
