@@ -28,8 +28,10 @@ export default {
 		const keywordsEN =
 			'addhandler|async|await|break|continue|do|each|else|elseif|elsif|enddo|endfunction|endif|endprocedure|endtry|except|execute|export|for|function|goto|if|in|new|procedure|raise|removehandler|return|then|to|try|val|var|while';
 
-		// A name, which is no keyword
-		const name = `(?!(?:${keywordsRU}|${keywordsEN})(?![${letter}]))(?!\\d)[${letter}]+`;
+		const operators = 'и|или|не|and|not|or';
+
+		// A name, which is no keyword and no operator
+		const name = `(?!(?:${keywordsRU}|${keywordsEN}|${operators})(?![${letter}]))(?!\\d)[${letter}]+`;
 
 		// The global context, as the TextMate grammar of https://github.com/1c-syntax/1c-syntax
 		// (MIT) lists it. Its procedures and functions, highlighted where they are called:

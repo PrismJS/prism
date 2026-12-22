@@ -5,6 +5,7 @@ Procedure Test()
 Объект.Записать();
 ВычислитьДлину (Строка)
 Если (А) Тогда
+Если Не (А) И (Б) ИЛИ Not (В) Тогда
 ----------------------------------------------------
 
 [
@@ -16,9 +17,12 @@ Procedure Test()
 	["function", "ОбработатьДанные"], ["punctuation", "("], ["string", "\"Привет\""], ["punctuation", ")"], ["punctuation", ";"],
 	"\r\nОбъект", ["punctuation", "."], ["function", "Записать"], ["punctuation", "("], ["punctuation", ")"], ["punctuation", ";"],
 	["function", "ВычислитьДлину"], ["punctuation", "("], "Строка", ["punctuation", ")"],
-	["keyword", "Если"], ["punctuation", "("], "А", ["punctuation", ")"], ["keyword", "Тогда"]
+	["keyword", "Если"], ["punctuation", "("], "А", ["punctuation", ")"], ["keyword", "Тогда"],
+	["keyword", "Если"], ["operator", "Не"], ["punctuation", "("], "А", ["punctuation", ")"],
+	["operator", "И"], ["punctuation", "("], "Б", ["punctuation", ")"],
+	["operator", "ИЛИ"], ["operator", "Not"], ["punctuation", "("], "В", ["punctuation", ")"], ["keyword", "Тогда"]
 ]
 
 ----------------------------------------------------
 
-Checks for the names of procedures and functions, where they are declared and where they are called.
+Checks for the names of procedures and functions, where they are declared and where they are called. A keyword or an operator before ( is none.
