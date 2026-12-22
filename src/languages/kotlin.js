@@ -17,13 +17,29 @@ export default {
 			},
 		};
 
+		const annotation = {
+			pattern: /\B@(?:\w+:)?(?:[A-Z]\w*|\[[^\]]+\])/,
+			alias: 'builtin',
+		};
+
+		const keyword = {
+			// The lookbehind prevents wrong highlighting of e.g. kotlin.properties.get
+			pattern:
+				/(^|[^.])\b(?:abstract|actual|annotation|as|break|by|catch|class|companion|const|constructor|continue|crossinline|data|do|dynamic|else|enum|expect|external|final|finally|for|fun|get|if|import|in|infix|init|inline|inner|interface|internal|is|lateinit|noinline|null|object|open|operator|out|override|package|private|protected|public|reified|return|sealed|set|super|suspend|tailrec|this|throw|to|try|typealias|val|var|vararg|when|where|while)\b/,
+			lookbehind: true,
+		};
+
+		// Type arguments can hold function types, so brackets nest and the `>` of `->` closes nothing
+		let typeArguments = /[\w\s,.?*:&@]|->/.source;
+		for (let i = 0; i < 3; i++) {
+			typeArguments = /[\w\s,.?*:&@]|->|<(?:<self>)*>|\((?:<self>)*\)/.source.replace(
+				/<self>/g,
+				() => typeArguments
+			);
+		}
+
 		return {
-			'keyword': {
-				// The lookbehind prevents wrong highlighting of e.g. kotlin.properties.get
-				pattern:
-					/(^|[^.])\b(?:abstract|actual|annotation|as|break|by|catch|class|companion|const|constructor|continue|crossinline|data|do|dynamic|else|enum|expect|external|final|finally|for|fun|get|if|import|in|infix|init|inline|inner|interface|internal|is|lateinit|noinline|null|object|open|operator|out|override|package|private|protected|public|reified|return|sealed|set|super|suspend|tailrec|this|throw|to|try|typealias|val|var|vararg|when|where|while)\b/,
-				lookbehind: true,
-			},
+			'keyword': keyword,
 			'function': [
 				{
 					pattern: /(?:`[^\r\n`]+`|\b\w+)(?=\s*\()/,
@@ -76,10 +92,23 @@ export default {
 					},
 				},
 				'keyword': {
-					'annotation': {
-						pattern: /\B@(?:\w+:)?(?:[A-Z]\w*|\[[^\]]+\])/,
-						alias: 'builtin',
+					'generics': {
+						// `<` has to touch the name before it, so that `a < b` stays a comparison
+						pattern: RegExp(
+							/(\b[a-z_]\w*|\b(?:fun|va[lr])\s+)/.source +
+								`<(?:${typeArguments})*>(?![\\w>])`,
+							'i'
+						),
+						lookbehind: true,
+						inside: {
+							'annotation': annotation,
+							'keyword': keyword,
+							'class-name': /\b[A-Z]\w*/,
+							'operator': /->|[?*&]/,
+							'punctuation': /[<>(),.:]/,
+						},
 					},
+					'annotation': annotation,
 				},
 				'function': {
 					'label': {
