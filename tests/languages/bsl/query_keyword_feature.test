@@ -1,0 +1,26 @@
+"SELECT A FROM T GROUP BY GROUPING SETS ((A)) INDEX BY SETS ((A))"
+"ВЫБРАТЬ А ИЗ Т СГРУППИРОВАТЬ ПО ГРУППИРУЮЩИМ НАБОРАМ ((А)) ИНДЕКСИРОВАТЬ ПО НАБОРАМ ((А))"
+----------------------------------------------------
+
+[
+	["query", [
+		"\"",
+		["keyword", "SELECT"], " A ", ["keyword", "FROM"], " T ", ["keyword", "GROUP BY GROUPING SETS"],
+		["punctuation", "("], ["punctuation", "("], "A", ["punctuation", ")"], ["punctuation", ")"],
+		["keyword", "INDEX BY SETS"],
+		["punctuation", "("], ["punctuation", "("], "A", ["punctuation", ")"], ["punctuation", ")"],
+		"\""
+	]],
+	["query", [
+		"\"",
+		["keyword", "ВЫБРАТЬ"], " А ", ["keyword", "ИЗ"], " Т ", ["keyword", "СГРУППИРОВАТЬ ПО ГРУППИРУЮЩИМ НАБОРАМ"],
+		["punctuation", "("], ["punctuation", "("], "А", ["punctuation", ")"], ["punctuation", ")"],
+		["keyword", "ИНДЕКСИРОВАТЬ ПО НАБОРАМ"],
+		["punctuation", "("], ["punctuation", "("], "А", ["punctuation", ")"], ["punctuation", ")"],
+		"\""
+	]]
+]
+
+----------------------------------------------------
+
+Checks for the keywords of a query that are made of more than one word and group or index by sets, in English and in Russian.
