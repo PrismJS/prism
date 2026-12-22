@@ -7,6 +7,22 @@ export default {
 		// 1C:Enterprise
 		// https://github.com/Diversus23/
 		//
+
+		// The characters a word is made of: \w and the Cyrillic letters. A keyword written in
+		// Russian is one only as a whole word, which \b cannot tell, as it knows ASCII alone.
+		const letter =
+			'\\w\\u0400-\\u0484\\u0487-\\u052f\\u1d2b\\u1d78\\u2de0-\\u2dff\\ua640-\\ua69f\\ufe2e\\ufe2f';
+
+		/**
+		 * A pattern for the given words, matching any of them only as a whole word, in any case.
+		 *
+		 * @param {string} words
+		 */
+		const wholeWords = words => ({
+			pattern: RegExp(`(^|[^${letter}])(?:${words})(?![${letter}])`, 'i'),
+			lookbehind: true,
+		});
+
 		return {
 			'comment': /\/\/.*/,
 			'string': [
@@ -23,12 +39,10 @@ export default {
 				},
 			],
 			'keyword': [
-				{
-					// RU
-					pattern:
-						/(^|[^\w\u0400-\u0484\u0487-\u052f\u1d2b\u1d78\u2de0-\u2dff\ua640-\ua69f\ufe2e\ufe2f])(?:пока|для|новый|прервать|попытка|исключение|вызватьисключение|иначе|конецпопытки|неопределено|функция|перем|возврат|конецфункции|если|иначеесли|процедура|конецпроцедуры|тогда|знач|экспорт|конецесли|из|каждого|истина|ложь|по|цикл|конеццикла|выполнить|продолжить|перейти|добавитьобработчик|удалитьобработчик|асинх|ждать)(?![\w\u0400-\u0484\u0487-\u052f\u1d2b\u1d78\u2de0-\u2dff\ua640-\ua69f\ufe2e\ufe2f])/i,
-					lookbehind: true,
-				},
+				// RU
+				wholeWords(
+					'пока|для|новый|прервать|попытка|исключение|вызватьисключение|иначе|конецпопытки|неопределено|функция|перем|возврат|конецфункции|если|иначеесли|процедура|конецпроцедуры|тогда|знач|экспорт|конецесли|из|каждого|истина|ложь|по|цикл|конеццикла|выполнить|продолжить|перейти|добавитьобработчик|удалитьобработчик|асинх|ждать'
+				),
 				{
 					// EN
 					pattern:
@@ -36,18 +50,16 @@ export default {
 				},
 			],
 			'number': {
-				pattern:
-					/(^(?=\d)|[^\w\u0400-\u0484\u0487-\u052f\u1d2b\u1d78\u2de0-\u2dff\ua640-\ua69f\ufe2e\ufe2f])(?:\d+(?:\.\d*)?|\.\d+)(?:E[+-]?\d+)?/i,
+				pattern: RegExp(
+					`(^(?=\\d)|[^${letter}])(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:E[+-]?\\d+)?`,
+					'i'
+				),
 				lookbehind: true,
 			},
 			'operator': [
 				/[<>+\-*/]=?|[%=]/,
 				// RU
-				{
-					pattern:
-						/(^|[^\w\u0400-\u0484\u0487-\u052f\u1d2b\u1d78\u2de0-\u2dff\ua640-\ua69f\ufe2e\ufe2f])(?:и|или|не)(?![\w\u0400-\u0484\u0487-\u052f\u1d2b\u1d78\u2de0-\u2dff\ua640-\ua69f\ufe2e\ufe2f])/i,
-					lookbehind: true,
-				},
+				wholeWords('и|или|не'),
 				// EN
 				{
 					pattern: /\b(?:and|not|or)\b/i,
