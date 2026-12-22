@@ -363,16 +363,18 @@ export default {
 			'keyword': wholeWords(queryKeywords),
 			'boolean': wholeWords('истина|ложь|true|false'),
 			'constant': wholeWords('неопределено|undefined|null'),
+			// The parenthesis after a function or a type may be on the next line of the string,
+			// after the | it starts with.
 			'builtin': {
 				// eslint-disable-next-line regexp/sort-alternatives -- queryFunctions kept in groups
-				pattern: RegExp(`${notMember}(?:${queryFunctions})(?=\\s*\\()`, 'i'),
+				pattern: RegExp(`${notMember}(?:${queryFunctions})(?=[\\s|]*\\()`, 'i'),
 				lookbehind: true,
 			},
 			// A type, which stands before or after a parenthesis, as in ВЫРАЗИТЬ(А КАК Число) or
 			// ТИП(Строка). An alias may have the name of a type too, as in КАК Дата, and is none.
 			'class-name': {
 				pattern: RegExp(
-					`${notMember}(?:число|number|строка|string|дата|date|булево|boolean)(?=\\s*[()])`,
+					`${notMember}(?:число|number|строка|string|дата|date|булево|boolean)(?=[\\s|]*[()])`,
 					'i'
 				),
 				lookbehind: true,
