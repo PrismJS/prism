@@ -285,8 +285,98 @@ export default {
 		// The global context is not a member of another object: a name after . is not in it.
 		const notMember = `(^|[^.${letter}])`;
 
+		// The query language, after 1c-syntax as well. Words of more than one, such as
+		// УПОРЯДОЧИТЬ ПО, are one keyword.
+		const queryKeywords = [
+			'выбрать|select|разрешенные|allowed|различные|distinct|первые|top|как|as',
+			'пустаятаблица|emptytable|поместить|into|уничтожить|drop|из|from|где|where',
+			'(?:левое|правое|полное)\\s+(?:внешнее\\s+)?соединение|(?:внутреннее\\s+)?соединение',
+			'(?:left|right|full)\\s+(?:outer\\s+)?join|(?:inner\\s+)?join',
+			'сгруппировать\\s+по(?:\\s+группирующим\\s+наборам)?|group\\s+by(?:\\s+grouping\\s+set)?',
+			'имеющие|having|объединить(?:\\s+все)?|union(?:\\s+all)?|упорядочить\\s+по|order\\s+by',
+			'автоупорядочивание|autoorder|итоги|totals|по(?:\\s+общие)?|by(?:\\s+overall)?',
+			'(?:только\\s+)?иерархия|(?:only\\s+)?hierarchy|периодами|periods|индексировать|index',
+			'выразить|cast|возр|asc|убыв|desc|для\\s+изменения|for\\s+update(?:\\s+of)?',
+			'спецсимвол|escape|сгруппированопо|groupedby',
+			'выбор|case|когда|when|тогда|then|иначе|else|конец|end',
+		].join('|');
+		const queryOperators = [
+			'не|not|и|and|или|or|в\\s+иерархии|in\\s+hierarchy|в|in|между|between',
+			'есть(?:\\s+не)?\\s+null|is(?:\\s+not)?\\s+null|подобно|like',
+		].join('|');
+		const queryFunctions = [
+			'значение|value|датавремя|datetime|тип|type',
+			// Строки / Strings
+			'подстрока|substring|нрег|lower|врег|upper|лев|left|прав|right|длинастроки|stringlength',
+			'стрнайти|strfind|стрзаменить|strreplace|сокрлп|trimall|сокрл|triml|сокрп|trimr',
+			// Даты / Dates
+			'год|year|квартал|quarter|месяц|month|деньгода|dayofyear|день|day|неделя|week',
+			'деньнедели|weekday|час|hour|минута|minute|секунда|second|началопериода|beginofperiod',
+			'конецпериода|endofperiod|добавитькдате|dateadd|разностьдат|datediff|полугодие|halfyear',
+			'декада|tendays',
+			// Числа / Numbers
+			'acos|cos|asin|sin|atan|tan|exp|pow|log10|log|цел|int|окр|round|sqrt',
+			// Агрегатные / Aggregates
+			'сумма|sum|среднее|avg|минимум|min|максимум|max|количество|count',
+			// Прочие / Others
+			'естьnull|isnull|представлениессылки|refpresentation|представление|presentation',
+			'типзначения|valuetype|автономерзаписи|recordautonumber|размерхранимыхданных',
+			'storeddatasize|уникальныйидентификатор|uuid',
+		].join('|');
+
+		const query = {
+			// within the string, which spells a quote "" and goes on across lines after |
+			'comment': /\/\/(?:""|[^"\r\n])*/,
+			'string': /""[^"]*""/,
+			'variable': RegExp(`&[${letter}]+`),
+			// before the keywords, so that КАК is still there for ССЫЛКА to see
+			'operator': [
+				wholeWords(queryOperators),
+				// ССЫЛКА, which is also the name of a field, as in Товары.Ссылка КАК Ссылка
+				{
+					pattern: RegExp(
+						`(^|[^.${letter}])(?<!(?:как|as)\\s+)(?:ссылка|refs)(?![${letter}])`,
+						'i'
+					),
+					lookbehind: true,
+				},
+				/<>|<=|>=|[<>=+\-*/%]/,
+			],
+			'keyword': wholeWords(queryKeywords),
+			'boolean': wholeWords('истина|ложь|true|false'),
+			'constant': wholeWords('неопределено|undefined|null'),
+			'builtin': {
+				// eslint-disable-next-line regexp/sort-alternatives -- queryFunctions kept in groups
+				pattern: RegExp(`${notMember}(?:${queryFunctions})(?=\\s*\\()`, 'i'),
+				lookbehind: true,
+			},
+			'class-name': {
+				pattern: RegExp(
+					`${notMember}(?:число|number|строка|string|дата|date|булево|boolean)(?![${letter}])`,
+					'i'
+				),
+				lookbehind: true,
+			},
+			'number': {
+				pattern: RegExp(`${notMember}\\d+(?:\\.\\d+)?(?![${letter}])`),
+				lookbehind: true,
+			},
+			'punctuation': /[(),.;]/,
+		};
+
 		return {
 			'comment': /\/\/.*/,
+			// A string that holds a query, highlighted in the query language. Greedy, as is a
+			// string, so that // in it starts no comment of the code around it.
+			'query': {
+				pattern: RegExp(
+					`"(?=[\\s|]*(?:выбрать|select)(?![${letter}]))(?:[^"]|"")*"(?!")`,
+					'i'
+				),
+				greedy: true,
+				alias: 'string',
+				inside: query,
+			},
 			'string': [
 				// Строки
 				// Strings

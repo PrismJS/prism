@@ -1,0 +1,42 @@
+"ВЫБРАТЬ
+|	ВЫБОР КОГДА Т.Поле ЕСТЬ NULL ТОГДА ИСТИНА ИНАЧЕ ЛОЖЬ КОНЕЦ,
+|	ВЫРАЗИТЬ(Т.Код КАК Число)
+|ИЗ Т КАК Т
+|	ЛЕВОЕ ВНЕШНЕЕ СОЕДИНЕНИЕ Д КАК Д
+|	ВНУТРЕННЕЕ СОЕДИНЕНИЕ Е КАК Е
+|ГДЕ Т.Владелец ССЫЛКА Справочник.Товары
+|	И Т.Группа В ИЕРАРХИИ (&Группа)
+|	И Т.Вид <> 1"
+"SELECT * FROM T LEFT OUTER JOIN D WHERE T.Ref REFS Catalog.Items"
+----------------------------------------------------
+
+[
+	["query", [
+		"\"",
+		["keyword", "ВЫБРАТЬ"],
+		"\r\n|\t", ["keyword", "ВЫБОР"], ["keyword", "КОГДА"], " Т", ["punctuation", "."], "Поле ",
+		["operator", "ЕСТЬ NULL"], ["keyword", "ТОГДА"], ["boolean", "ИСТИНА"], ["keyword", "ИНАЧЕ"],
+		["boolean", "ЛОЖЬ"], ["keyword", "КОНЕЦ"], ["punctuation", ","],
+		"\r\n|\t", ["keyword", "ВЫРАЗИТЬ"], ["punctuation", "("], "Т", ["punctuation", "."], "Код ",
+		["keyword", "КАК"], ["class-name", "Число"], ["punctuation", ")"],
+		"\r\n|", ["keyword", "ИЗ"], " Т ", ["keyword", "КАК"], " Т\r\n|\t",
+		["keyword", "ЛЕВОЕ ВНЕШНЕЕ СОЕДИНЕНИЕ"], " Д ", ["keyword", "КАК"], " Д\r\n|\t",
+		["keyword", "ВНУТРЕННЕЕ СОЕДИНЕНИЕ"], " Е ", ["keyword", "КАК"], " Е\r\n|",
+		["keyword", "ГДЕ"], " Т", ["punctuation", "."], "Владелец ", ["operator", "ССЫЛКА"],
+		" Справочник", ["punctuation", "."], "Товары\r\n|\t",
+		["operator", "И"], " Т", ["punctuation", "."], "Группа ", ["operator", "В ИЕРАРХИИ"],
+		["punctuation", "("], ["variable", "&Группа"], ["punctuation", ")"],
+		"\r\n|\t", ["operator", "И"], " Т", ["punctuation", "."], "Вид ", ["operator", "<>"], ["number", "1"],
+		"\""
+	]],
+	["query", [
+		"\"",
+		["keyword", "SELECT"], ["operator", "*"], ["keyword", "FROM"], " T ", ["keyword", "LEFT OUTER JOIN"],
+		" D ", ["keyword", "WHERE"], " T", ["punctuation", "."], "Ref ", ["operator", "REFS"],
+		" Catalog", ["punctuation", "."], "Items\""
+	]]
+]
+
+----------------------------------------------------
+
+Checks for the operators and joins of a query: ССЫЛКА as an operator, joins of more than one word in Russian and English, ЕСТЬ NULL, В ИЕРАРХИИ, <> and a type in ВЫРАЗИТЬ.
