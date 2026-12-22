@@ -419,26 +419,11 @@ export default {
 					lookbehind: true,
 				},
 			],
-			'boolean': [
-				// RU
-				wholeWords('истина|ложь'),
-				// EN
-				/\b(?:false|true)\b/i,
-			],
-			'constant': [
-				// RU
-				wholeWords('неопределено'),
-				// EN
-				/\b(?:null|undefined)\b/i,
-			],
-			'keyword': [
-				// RU
-				wholeWords(keywordsRU),
-				{
-					// EN
-					pattern: RegExp(`\\b(?:${keywordsEN})\\b`, 'i'),
-				},
-			],
+			// The words below, in Russian and in English alike, are whole words: \b would take
+			// Null in ЕстьNull for one, as it sees no word in the Cyrillic letters before it.
+			'boolean': wholeWords('истина|ложь|false|true'),
+			'constant': wholeWords('неопределено|null|undefined'),
+			'keyword': wholeWords(`${keywordsRU}|${keywordsEN}`),
 			'builtin': [
 				// The procedures and functions of the global context, where they are called
 				{
@@ -464,15 +449,7 @@ export default {
 				),
 				lookbehind: true,
 			},
-			'operator': [
-				/[<>+\-*/]=?|[%=]/,
-				// RU
-				wholeWords('и|или|не'),
-				// EN
-				{
-					pattern: /\b(?:and|not|or)\b/i,
-				},
-			],
+			'operator': [/[<>+\-*/]=?|[%=]/, wholeWords(operators)],
 			'punctuation': /\(\.|\.\)|[()\[\]:;,.]/,
 			'directive': [
 				// Теги препроцессора вида &Клиент, &Сервер, ...

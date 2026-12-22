@@ -14,6 +14,7 @@ in each to
 do enddo execute
 продолжить перейти добавитьобработчик удалитьобработчик асинх ждать
 elsif continue goto addhandler removehandler async await
+ОбъектNew ЕслиIf ТогдаThen
 ----------------------------------------------------
 
 [
@@ -36,9 +37,10 @@ elsif continue goto addhandler removehandler async await
 	["keyword", "продолжить"], ["keyword", "перейти"], ["keyword", "добавитьобработчик"],
 	["keyword", "удалитьобработчик"], ["keyword", "асинх"], ["keyword", "ждать"],
 	["keyword", "elsif"], ["keyword", "continue"], ["keyword", "goto"],
-	["keyword", "addhandler"], ["keyword", "removehandler"], ["keyword", "async"], ["keyword", "await"]
+	["keyword", "addhandler"], ["keyword", "removehandler"], ["keyword", "async"], ["keyword", "await"],
+	"\r\nОбъектNew ЕслиIf ТогдаThen"
 ]
 
 ----------------------------------------------------
 
-Checks for all keywords, among them those of asynchronous code and of event handlers. Boolean literals, Undefined and NULL have tests of their own.
+Checks for all keywords, among them those of asynchronous code and of event handlers, and that they are whole words, English ones next to Cyrillic letters too. Boolean literals, Undefined and NULL have tests of their own.
