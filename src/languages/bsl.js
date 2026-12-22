@@ -390,6 +390,20 @@ export default {
 					pattern: /'(?:[^'\r\n\\]|\\.)*'/,
 				},
 			],
+			// A variable, as 1c-syntax finds one. Right after the strings, while no other token
+			// has cut a line into pieces, so that ^ is still the start of a line.
+			'variable': [
+				// The name a statement assigns to: at the start of a line or after ;, before =
+				{
+					pattern: RegExp(`((?:^|;)[ \\t]*)${name}(?=[ \\t]*=)`, 'im'),
+					lookbehind: true,
+				},
+				// The name after Перем and Var
+				{
+					pattern: RegExp(`((?:^|[^${letter}])(?:перем|var)\\s+)${name}`, 'i'),
+					lookbehind: true,
+				},
+			],
 			// The type a new object is made of. Новый and New stay outside the match, to be
 			// highlighted as keywords.
 			'class-name': [
