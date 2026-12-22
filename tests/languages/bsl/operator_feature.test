@@ -2,16 +2,17 @@
 + - * /
 % =
 and or not и или не
+ЭтоAnd NotЗначение
 ----------------------------------------------------
 
 [	
 	["operator", "<"], ["operator", "<="], ["operator", ">"], ["operator", ">="],
 	["operator", "+"], ["operator", "-"], ["operator", "*"], ["operator", "/"],
 	["operator", "%"], ["operator", "="],	
-	["operator", "and"], ["operator", "or"], ["operator", "not"], ["operator", "и"], ["operator", "или"], ["operator", "не"]
-	
+	["operator", "and"], ["operator", "or"], ["operator", "not"], ["operator", "и"], ["operator", "или"], ["operator", "не"],
+	"\r\nЭтоAnd NotЗначение"
 ]
 
 ----------------------------------------------------
 
-Checks for operators.
+Checks for operators, and that those spelled as words are whole words, English ones next to Cyrillic letters too.

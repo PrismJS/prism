@@ -1,0 +1,21 @@
+А = 1;
+	Результат = Новый Массив; Б = 2
+Перем В Экспорт;
+Var D;
+Запрос.Текст = "";
+Если А = 1 Тогда
+----------------------------------------------------
+
+[
+	["variable", "А"], ["operator", "="], ["number", "1"], ["punctuation", ";"],
+	["variable", "Результат"], ["operator", "="], ["keyword", "Новый"], ["class-name", "Массив"], ["punctuation", ";"],
+	["variable", "Б"], ["operator", "="], ["number", "2"],
+	["keyword", "Перем"], ["variable", "В"], ["keyword", "Экспорт"], ["punctuation", ";"],
+	["keyword", "Var"], ["variable", "D"], ["punctuation", ";"],
+	"\r\nЗапрос", ["punctuation", "."], "Текст ", ["operator", "="], ["string", ["\"\""]], ["punctuation", ";"],
+	["keyword", "Если"], " А ", ["operator", "="], ["number", "1"], ["keyword", "Тогда"]
+]
+
+----------------------------------------------------
+
+Checks for variables: the name a statement assigns to, at the start of a line or after ;, and the name after Перем and Var. A property, as in Запрос.Текст, is no variable, nor is a name compared in a condition.

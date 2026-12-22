@@ -1,0 +1,29 @@
+"ВЫБРАТЬ Т.Дата КАК Дата, ВЫРАЗИТЬ(Т.А КАК Строка(10)) КАК Строка, ТИП(Булево)"
+"ВЫБРАТЬ ВЫРАЗИТЬ(Т.Б КАК Булево
+|), ЕСТЬNULL
+|(Т.В, 0)"
+----------------------------------------------------
+
+[
+	["string", [["query", [
+		"\"",
+		["keyword", "ВЫБРАТЬ"], " Т", ["punctuation", "."], "Дата ", ["keyword", "КАК"], " Дата", ["punctuation", ","],
+		["keyword", "ВЫРАЗИТЬ"], ["punctuation", "("], "Т", ["punctuation", "."], "А ", ["keyword", "КАК"],
+		["class-name", "Строка"], ["punctuation", "("], ["number", "10"], ["punctuation", ")"], ["punctuation", ")"],
+		["keyword", "КАК"], " Строка", ["punctuation", ","],
+		["builtin", "ТИП"], ["punctuation", "("], ["class-name", "Булево"], ["punctuation", ")"],
+		"\""
+	]]]],
+	["string", [["query", [
+		"\"",
+		["keyword", "ВЫБРАТЬ"], ["keyword", "ВЫРАЗИТЬ"], ["punctuation", "("], "Т", ["punctuation", "."], "Б ",
+		["keyword", "КАК"], ["class-name", "Булево"], "\r\n|", ["punctuation", ")"], ["punctuation", ","],
+		["builtin", "ЕСТЬNULL"], "\r\n|", ["punctuation", "("], "Т", ["punctuation", "."], "В",
+		["punctuation", ","], ["number", "0"], ["punctuation", ")"],
+		"\""
+	]]]]
+]
+
+----------------------------------------------------
+
+Checks for the types of a query, which stand before or after a parenthesis, as in ВЫРАЗИТЬ and ТИП, and for its functions, before a parenthesis, also where the parenthesis is on the next line of the string, after |. An alias with the name of a type, as КАК Дата, is none.

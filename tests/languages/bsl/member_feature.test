@@ -1,0 +1,20 @@
+Запрос.Выполнить();
+А.Новый = Б.Истина И В.Неопределено;
+"ВЫБРАТЬ Т.Период.Конец КАК КонецПериода, Т.И ИЗ Т"
+----------------------------------------------------
+
+[
+	"Запрос", ["punctuation", "."], ["function", "Выполнить"], ["punctuation", "("], ["punctuation", ")"], ["punctuation", ";"],
+	"\r\nА", ["punctuation", "."], "Новый ", ["operator", "="], " Б", ["punctuation", "."], "Истина ",
+	["operator", "И"], " В", ["punctuation", "."], "Неопределено", ["punctuation", ";"],
+	["string", [["query", [
+		"\"",
+		["keyword", "ВЫБРАТЬ"], " Т", ["punctuation", "."], "Период", ["punctuation", "."], "Конец ",
+		["keyword", "КАК"], " КонецПериода", ["punctuation", ","], " Т", ["punctuation", "."], "И ",
+		["keyword", "ИЗ"], " Т\""
+	]]]]
+]
+
+----------------------------------------------------
+
+Checks that a word after a dot is the name of a member, whatever word it is: a method called, as Выполнить, is a function, and a property is no keyword, literal or operator, in code and in queries alike.

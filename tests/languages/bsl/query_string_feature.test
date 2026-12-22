@@ -1,0 +1,16 @@
+"ВЫБРАТЬ * ГДЕ Т.А ПОДОБНО ""http://a%"" И Т.Б = 1 // ""не строка"""
+----------------------------------------------------
+
+[
+	["string", [["query", [
+		"\"",
+		["keyword", "ВЫБРАТЬ"], ["operator", "*"], ["keyword", "ГДЕ"], " Т", ["punctuation", "."], "А ",
+		["operator", "ПОДОБНО"], ["string", "\"\"http://a%\"\""], ["operator", "И"], " Т", ["punctuation", "."], "Б ",
+		["operator", "="], ["number", "1"], ["comment", "// \"\"не строка\"\""],
+		"\""
+	]]]]
+]
+
+----------------------------------------------------
+
+Checks for strings and comments in a query: // in a string starts no comment, and "" in a comment starts no string.

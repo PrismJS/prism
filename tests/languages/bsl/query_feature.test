@@ -1,0 +1,36 @@
+Запрос.Текст = "ВЫБРАТЬ ПЕРВЫЕ 10
+|	Товары.Ссылка КАК Ссылка,
+|	ЕСТЬNULL(Товары.Цена, 0) КАК Цена // цена
+|ИЗ
+|	Справочник.Товары КАК Товары
+|ГДЕ
+|	Товары.Наименование ПОДОБНО ""%чай%""
+|	И Товары.Дата > &Дата
+|УПОРЯДОЧИТЬ ПО
+|	Цена УБЫВ";
+Сообщить("Готово: выбрать");
+----------------------------------------------------
+
+[
+	"Запрос", ["punctuation", "."], "Текст ", ["operator", "="],
+	["string", [["query", [
+		"\"",
+		["keyword", "ВЫБРАТЬ"], ["keyword", "ПЕРВЫЕ"], ["number", "10"],
+		"\r\n|\tТовары", ["punctuation", "."], "Ссылка ", ["keyword", "КАК"], " Ссылка", ["punctuation", ","],
+		"\r\n|\t", ["builtin", "ЕСТЬNULL"], ["punctuation", "("], "Товары", ["punctuation", "."], "Цена",
+		["punctuation", ","], ["number", "0"], ["punctuation", ")"], ["keyword", "КАК"], " Цена ", ["comment", "// цена"],
+		"\r\n|", ["keyword", "ИЗ"],
+		"\r\n|\tСправочник", ["punctuation", "."], "Товары ", ["keyword", "КАК"], " Товары\r\n|", ["keyword", "ГДЕ"],
+		"\r\n|\tТовары", ["punctuation", "."], "Наименование ", ["operator", "ПОДОБНО"], ["string", "\"\"%чай%\"\""],
+		"\r\n|\t", ["operator", "И"], " Товары", ["punctuation", "."], "Дата ", ["operator", ">"], ["variable", "&Дата"],
+		"\r\n|", ["keyword", "УПОРЯДОЧИТЬ ПО"],
+		"\r\n|\tЦена ", ["keyword", "УБЫВ"],
+		"\""
+	]]]],
+	["punctuation", ";"],
+	["builtin", "Сообщить"], ["punctuation", "("], ["string", ["\"Готово: выбрать\""]], ["punctuation", ")"], ["punctuation", ";"]
+]
+
+----------------------------------------------------
+
+Checks for a query in a string: its keywords, among them those of more than one word, operators, functions, parameters, numbers, comments and quoted strings. A field such as Товары.Дата is no type. A string that does not start with a query is a string.

@@ -1,0 +1,23 @@
+"ВЫБРАТЬ ИСТИНА, ЛОЖЬ, НЕОПРЕДЕЛЕНО, NULL, 1.5"
+"SELECT TRUE, FALSE, UNDEFINED, NULL"
+----------------------------------------------------
+
+[
+	["string", [["query", [
+		"\"",
+		["keyword", "ВЫБРАТЬ"], ["boolean", "ИСТИНА"], ["punctuation", ","], ["boolean", "ЛОЖЬ"],
+		["punctuation", ","], ["constant", "НЕОПРЕДЕЛЕНО"], ["punctuation", ","], ["constant", "NULL"],
+		["punctuation", ","], ["number", "1.5"],
+		"\""
+	]]]],
+	["string", [["query", [
+		"\"",
+		["keyword", "SELECT"], ["boolean", "TRUE"], ["punctuation", ","], ["boolean", "FALSE"],
+		["punctuation", ","], ["constant", "UNDEFINED"], ["punctuation", ","], ["constant", "NULL"],
+		"\""
+	]]]]
+]
+
+----------------------------------------------------
+
+Checks for the literals of a query: Boolean literals, Undefined, NULL and numbers.
