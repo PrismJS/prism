@@ -20,8 +20,7 @@ export default {
 					},
 				},
 				{
-					pattern: /(^|[^\\:])\/\/.*/,
-					lookbehind: true,
+					pattern: /(?<![\\:])\/\/.*/,
 					greedy: true,
 				},
 			],
