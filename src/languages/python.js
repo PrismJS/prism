@@ -8,8 +8,7 @@ export default {
 	alias: 'py',
 	grammar: {
 		'comment': {
-			pattern: /(^|[^\\])#.*/,
-			lookbehind: true,
+			pattern: /(?<!\\)#.*/,
 			greedy: true,
 		},
 		'string-interpolation': {
