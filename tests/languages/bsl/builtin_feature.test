@@ -11,6 +11,7 @@ Documents.Invoice
 ТипЗнч(А) = Тип("Число")
 Строка(1) + Number("2") + Булево(0) + Date(2024, 1, 1)
 СоединитьБуферыДвоичныхДанных(Буферы)
+StrStartsWith(А, Б)
 ----------------------------------------------------
 
 [
@@ -30,7 +31,8 @@ Documents.Invoice
 	["builtin", "Number"], ["punctuation", "("], ["string", "\"2\""], ["punctuation", ")"], ["operator", "+"],
 	["builtin", "Булево"], ["punctuation", "("], ["number", "0"], ["punctuation", ")"], ["operator", "+"],
 	["builtin", "Date"], ["punctuation", "("], ["number", "2024"], ["punctuation", ","], ["number", "1"], ["punctuation", ","], ["number", "1"], ["punctuation", ")"],
-	["builtin", "СоединитьБуферыДвоичныхДанных"], ["punctuation", "("], "Буферы", ["punctuation", ")"]
+	["builtin", "СоединитьБуферыДвоичныхДанных"], ["punctuation", "("], "Буферы", ["punctuation", ")"],
+	["builtin", "StrStartsWith"], ["punctuation", "("], "А", ["punctuation", ","], " Б", ["punctuation", ")"]
 ]
 
 ----------------------------------------------------

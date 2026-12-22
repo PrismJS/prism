@@ -42,7 +42,7 @@ export default {
 			'СтрНайти|StrFind|ВРег|Upper|НРег|Lower|ТРег|Title|Символ|Char|КодСимвола|CharCode',
 			'ПустаяСтрока|IsBlankString|СтрЗаменить|StrReplace|СтрЧислоСтрок|StrLineCount',
 			'СтрПолучитьСтроку|StrGetLine|СтрЧислоВхождений|StrOccurrenceCount|СтрСравнить',
-			'StrCompare|СтрНачинаетсяС|StrStartWith|СтрЗаканчиваетсяНа|StrEndsWith|СтрРазделить',
+			'StrCompare|СтрНачинаетсяС|StrStartsWith|СтрЗаканчиваетсяНа|StrEndsWith|СтрРазделить',
 			'StrSplit|СтрСоединить|StrConcat',
 			// Функции работы со значениями типа Число
 			'Цел|Int|Окр|Round|ACos|ASin|ATan|Cos|Exp|Log|Log10|Pow|Sin|Sqrt|Tan',
