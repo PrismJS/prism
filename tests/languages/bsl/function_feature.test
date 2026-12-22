@@ -1,9 +1,9 @@
 Процедура Тест(Знач Парам) Экспорт
 Функция Сумма(А, Б)
 Procedure Test()
-Сообщить("Привет");
+ОбработатьДанные("Привет");
 Объект.Записать();
-СтрДлина (Строка)
+ВычислитьДлину (Строка)
 Если (А) Тогда
 ----------------------------------------------------
 
@@ -13,9 +13,9 @@ Procedure Test()
 	["keyword", "Функция"], ["function", "Сумма"], ["punctuation", "("],
 	"А", ["punctuation", ","], " Б", ["punctuation", ")"],
 	["keyword", "Procedure"], ["function", "Test"], ["punctuation", "("], ["punctuation", ")"],
-	["function", "Сообщить"], ["punctuation", "("], ["string", "\"Привет\""], ["punctuation", ")"], ["punctuation", ";"],
+	["function", "ОбработатьДанные"], ["punctuation", "("], ["string", "\"Привет\""], ["punctuation", ")"], ["punctuation", ";"],
 	"\r\nОбъект", ["punctuation", "."], ["function", "Записать"], ["punctuation", "("], ["punctuation", ")"], ["punctuation", ";"],
-	["function", "СтрДлина"], ["punctuation", "("], "Строка", ["punctuation", ")"],
+	["function", "ВычислитьДлину"], ["punctuation", "("], "Строка", ["punctuation", ")"],
 	["keyword", "Если"], ["punctuation", "("], "А", ["punctuation", ")"], ["keyword", "Тогда"]
 ]
 

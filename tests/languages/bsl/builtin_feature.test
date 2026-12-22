@@ -1,0 +1,28 @@
+Сообщить("Привет");
+СтрДлина(Строка)
+Message(Text)
+ТекущаяДата ()
+РабочаяДата
+Справочники.Номенклатура
+Documents.Invoice
+ПараметрыСеанса.Пользователь
+МояСтрДлина(1)
+Объект.Сообщить()
+----------------------------------------------------
+
+[
+	["builtin", "Сообщить"], ["punctuation", "("], ["string", "\"Привет\""], ["punctuation", ")"], ["punctuation", ";"],
+	["builtin", "СтрДлина"], ["punctuation", "("], "Строка", ["punctuation", ")"],
+	["builtin", "Message"], ["punctuation", "("], "Text", ["punctuation", ")"],
+	["builtin", "ТекущаяДата"], ["punctuation", "("], ["punctuation", ")"],
+	["builtin", "РабочаяДата"],
+	["class-name", "Справочники"], ["punctuation", "."], "Номенклатура\r\n",
+	["class-name", "Documents"], ["punctuation", "."], "Invoice\r\n",
+	["class-name", "ПараметрыСеанса"], ["punctuation", "."], "Пользователь\r\n",
+	["function", "МояСтрДлина"], ["punctuation", "("], ["number", "1"], ["punctuation", ")"],
+	"\r\nОбъект", ["punctuation", "."], ["function", "Сообщить"], ["punctuation", "("], ["punctuation", ")"]
+]
+
+----------------------------------------------------
+
+Checks for the global context: its procedures and functions where they are called, its properties, and the objects it holds, such as Справочники. A method of another object is no part of it, whatever its name.
