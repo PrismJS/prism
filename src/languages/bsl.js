@@ -23,6 +23,14 @@ export default {
 			lookbehind: true,
 		});
 
+		const keywordsRU =
+			'пока|для|новый|прервать|попытка|исключение|вызватьисключение|иначе|конецпопытки|функция|перем|возврат|конецфункции|если|иначеесли|процедура|конецпроцедуры|тогда|знач|экспорт|конецесли|из|каждого|по|цикл|конеццикла|выполнить|продолжить|перейти|добавитьобработчик|удалитьобработчик|асинх|ждать';
+		const keywordsEN =
+			'addhandler|async|await|break|continue|do|each|else|elseif|elsif|enddo|endfunction|endif|endprocedure|endtry|except|execute|export|for|function|goto|if|in|new|procedure|raise|removehandler|return|then|to|try|val|var|while';
+
+		// A name, which is no keyword
+		const name = `(?!(?:${keywordsRU}|${keywordsEN})(?![${letter}]))(?!\\d)[${letter}]+`;
+
 		return {
 			'comment': /\/\/.*/,
 			'string': [
@@ -38,6 +46,12 @@ export default {
 					pattern: /'(?:[^'\r\n\\]|\\.)*'/,
 				},
 			],
+			// The type a new object is made of. Новый and New stay outside the match, to be
+			// highlighted as keywords.
+			'class-name': {
+				pattern: RegExp(`((?:^|[^${letter}])(?:новый|new)\\s+)${name}`, 'i'),
+				lookbehind: true,
+			},
 			'boolean': [
 				// RU
 				wholeWords('истина|ложь'),
@@ -52,13 +66,10 @@ export default {
 			],
 			'keyword': [
 				// RU
-				wholeWords(
-					'пока|для|новый|прервать|попытка|исключение|вызватьисключение|иначе|конецпопытки|функция|перем|возврат|конецфункции|если|иначеесли|процедура|конецпроцедуры|тогда|знач|экспорт|конецесли|из|каждого|по|цикл|конеццикла|выполнить|продолжить|перейти|добавитьобработчик|удалитьобработчик|асинх|ждать'
-				),
+				wholeWords(keywordsRU),
 				{
 					// EN
-					pattern:
-						/\b(?:addhandler|async|await|break|continue|do|each|else|elseif|elsif|enddo|endfunction|endif|endprocedure|endtry|except|execute|export|for|function|goto|if|in|new|procedure|raise|removehandler|return|then|to|try|val|var|while)\b/i,
+					pattern: RegExp(`\\b(?:${keywordsEN})\\b`, 'i'),
 				},
 			],
 			'number': {
