@@ -38,12 +38,11 @@ function walkTokens (tokens) {
 				const firstChild = token.content[0];
 				if (typeof firstChild === 'object' && firstChild.content === '</') {
 					// Closing tag
-					if (
-						openedTags.length > 0 &&
-						openedTags[openedTags.length - 1].tagName === tagName
-					) {
-						// Pop matching opening tag
-						openedTags.pop();
+					const index = openedTags.map(tag => tag.tagName).lastIndexOf(tagName);
+					if (index !== -1) {
+						// Pop the matching opening tag and the tags inside it. The closing tag of one of them
+						// can be in a string: `</b><i>` in `<p><b>Don't</b><i>Can't</i></p>`
+						openedTags.length = index;
 					}
 				}
 				else {
