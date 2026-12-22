@@ -10,11 +10,28 @@ a[href='//'] b
 [a='{b}'] c /* it's */
 	color red
 
+/*
+ * foo
+ */
+foo = 1
+
+obj = {
+	/*
+	 * foo
+	 */
+	a: 1,
+	b: 2
+}
+
+a
+/* foo */
+	color red
+
 ----------------------------------------------------
 
 [
 	["comment", "/**/"],
-	["comment", "/* foo\r\nbar */"],
+	["multiline-comment", "/* foo\r\nbar */"],
 	["comment", "//"],
 	["comment", "// foobar"],
 
@@ -33,6 +50,37 @@ a[href='//'] b
 		]],
 		"'] c ",
 		["comment", "/* it's */"]
+	]],
+	["property-declaration", [
+		["property", ["color"]],
+		["color", "red"]
+	]],
+
+	["multiline-comment", "/*\r\n * foo\r\n */"],
+	["variable-declaration", [
+		["variable", "foo"],
+		["operator", "="],
+		["number", "1"]
+	]],
+
+	["variable-declaration", [
+		["variable", "obj"],
+		["operator", "="],
+		["punctuation", "{"],
+		["comment", "/*\r\n\t * foo\r\n\t */"],
+		"\r\n\ta",
+		["punctuation", ":"],
+		["number", "1"],
+		["punctuation", ","],
+		"\r\n\tb",
+		["punctuation", ":"],
+		["number", "2"],
+		["punctuation", "}"]
+	]],
+
+	["selector", [
+		"a\r\n",
+		["comment", "/* foo */"]
 	]],
 	["property-declaration", [
 		["property", ["color"]],
