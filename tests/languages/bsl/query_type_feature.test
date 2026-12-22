@@ -1,0 +1,18 @@
+"ВЫБРАТЬ Т.Дата КАК Дата, ВЫРАЗИТЬ(Т.А КАК Строка(10)) КАК Строка, ТИП(Булево)"
+----------------------------------------------------
+
+[
+	["query", [
+		"\"",
+		["keyword", "ВЫБРАТЬ"], " Т", ["punctuation", "."], "Дата ", ["keyword", "КАК"], " Дата", ["punctuation", ","],
+		["keyword", "ВЫРАЗИТЬ"], ["punctuation", "("], "Т", ["punctuation", "."], "А ", ["keyword", "КАК"],
+		["class-name", "Строка"], ["punctuation", "("], ["number", "10"], ["punctuation", ")"], ["punctuation", ")"],
+		["keyword", "КАК"], " Строка", ["punctuation", ","],
+		["builtin", "ТИП"], ["punctuation", "("], ["class-name", "Булево"], ["punctuation", ")"],
+		"\""
+	]]
+]
+
+----------------------------------------------------
+
+Checks for the types of a query, which stand before or after a parenthesis, as in ВЫРАЗИТЬ and ТИП. An alias with the name of a type, as КАК Дата, is none.

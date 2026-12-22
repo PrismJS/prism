@@ -361,9 +361,11 @@ export default {
 				pattern: RegExp(`${notMember}(?:${queryFunctions})(?=\\s*\\()`, 'i'),
 				lookbehind: true,
 			},
+			// A type, which stands before or after a parenthesis, as in ВЫРАЗИТЬ(А КАК Число) or
+			// ТИП(Строка). An alias may have the name of a type too, as in КАК Дата, and is none.
 			'class-name': {
 				pattern: RegExp(
-					`${notMember}(?:число|number|строка|string|дата|date|булево|boolean)(?![${letter}])`,
+					`${notMember}(?:число|number|строка|string|дата|date|булево|boolean)(?=\\s*[()])`,
 					'i'
 				),
 				lookbehind: true,
