@@ -54,6 +54,9 @@ $ref = new \ReflectionFunction(#[A1] #[A2] function () { });
 #[DeprecationReason('reason: <https://some-website/reason?>')]
 function main() {}
 
+#[\Foo\Bar]
+function bar() {}
+
 ----------------------------------------------------
 
 [
@@ -372,6 +375,26 @@ function main() {}
 
 	["keyword", "function"],
 	["function-definition", "main"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["attribute", [
+		["delimiter", "#["],
+		["attribute-content", [
+			["attribute-class-name", [
+				["punctuation", "\\"],
+				"Foo",
+				["punctuation", "\\"],
+				"Bar"
+			]]
+		]],
+		["delimiter", "]"]
+	]],
+
+	["keyword", "function"],
+	["function-definition", "bar"],
 	["punctuation", "("],
 	["punctuation", ")"],
 	["punctuation", "{"],

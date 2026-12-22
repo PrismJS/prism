@@ -329,7 +329,7 @@ export default {
 									lookbehind: true,
 								},
 								{
-									pattern: /([^:]|^)(?:\\?\b[a-z_]\w*)+/i,
+									pattern: /(^|[^:])(?:\\?\b[a-z_]\w*)+/i,
 									alias: ['class-name', 'class-name-fully-qualified'],
 									greedy: true,
 									lookbehind: true,
