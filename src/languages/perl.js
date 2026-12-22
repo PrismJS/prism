@@ -20,8 +20,7 @@ export default {
 					greedy: true,
 				},
 				{
-					pattern: /(^|[^\\$])#.*/,
-					lookbehind: true,
+					pattern: /(?<![\\$])#.*/,
 					greedy: true,
 				},
 			],
