@@ -79,7 +79,6 @@ export const config = {
 			files: [
 				'https://raw.githubusercontent.com/git/git/master/remote.h',
 				'https://raw.githubusercontent.com/git/git/master/remote.c',
-				'https://raw.githubusercontent.com/git/git/master/mergesort.c',
 				'https://raw.githubusercontent.com/git/git/master/mergesort.h',
 			],
 		},
@@ -92,8 +91,8 @@ export const config = {
 		},
 		'rust': {
 			files: [
-				'https://raw.githubusercontent.com/rust-lang/regex/master/src/utf8.rs',
-				'https://raw.githubusercontent.com/rust-lang/regex/master/src/compile.rs',
+				'https://raw.githubusercontent.com/rust-lang/regex/master/regex-syntax/src/utf8.rs',
+				'https://raw.githubusercontent.com/rust-lang/regex/master/regex-automata/src/nfa/thompson/compiler.rs',
 				'https://raw.githubusercontent.com/rust-lang/regex/master/src/lib.rs',
 			],
 		},
