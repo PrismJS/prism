@@ -2,7 +2,10 @@
 export default {
 	id: 'llvm',
 	grammar: {
-		'comment': /;.*/,
+		'comment': {
+			pattern: /;.*|\/\*[\s\S]*?\*\//,
+			greedy: true,
+		},
 		'string': {
 			pattern: /"[^"]*"/,
 			greedy: true,
