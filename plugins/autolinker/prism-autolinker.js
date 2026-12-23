@@ -8,6 +8,10 @@
 	var email = /\b\S+@[\w.]+[a-z]{2}/;
 	var linkMd = /\[([^\]]+)\]\(([^)]+)\)/;
 
+	// The targets a Markdown link may have: relative URLs and the kinds of URLs that are linked on their own.
+	// Anything else, like `javascript:`, could run scripts.
+	var safeHref = /^(?:[a-z]{3,7}:\/\/|tel:|mailto:|[^:/?#]*(?:[/?#]|$))/i;
+
 	// Tokens that may contain URLs and emails
 	var candidates = ['comment', 'url', 'attr-value', 'string'];
 
@@ -50,8 +54,6 @@
 
 	Prism.hooks.add('wrap', function (env) {
 		if (/-link$/.test(env.type)) {
-			env.tag = 'a';
-
 			var href = env.content;
 
 			if (env.type == 'email-link' && href.indexOf('mailto:') != 0) {
@@ -61,15 +63,24 @@
 				var match = env.content.match(linkMd);
 
 				href = match[2];
+				if (!safeHref.test(href)) {
+					return;
+				}
 				env.content = match[1];
 			}
 
+			env.tag = 'a';
 			env.attributes.href = href;
 
-			// Silently catch any error thrown by decodeURIComponent (#1186)
-			try {
-				env.content = decodeURIComponent(env.content);
-			} catch (e) { /* noop */ }
+			// The content is already HTML-encoded, so decoding ASCII characters could turn it back into markup
+			env.content = env.content.replace(/(?:%[89a-f][\da-f])+/gi, function (bytes) {
+				// Silently catch any error thrown by decodeURIComponent (#1186)
+				try {
+					return decodeURIComponent(bytes);
+				} catch (e) {
+					return bytes;
+				}
+			});
 		}
 	});
 
