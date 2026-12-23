@@ -1,0 +1,22 @@
+css`color: ${x as string}`
+
+----------------------------------------------------
+
+[
+	"css",
+	["template-string", [
+		["template-punctuation", "`"],
+		["css", [
+			["property", "color"],
+			["punctuation", ":"],
+			["interpolation", [
+				["interpolation-punctuation", "${"],
+				"x ",
+				["keyword", "as"],
+				["builtin", "string"],
+				["interpolation-punctuation", "}"]
+			]]
+		]],
+		["template-punctuation", "`"]
+	]]
+]

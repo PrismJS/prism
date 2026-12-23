@@ -41,7 +41,7 @@ export default {
 						pattern: /(^|[^\w-])(?:and|not|only|or)(?![\w-])/,
 						lookbehind: true,
 					},
-					$rest: 'css',
+					$rest: '$self',
 				},
 			},
 			'url': {

@@ -245,6 +245,7 @@ export default class Language extends EventTarget {
 	 */
 	set resolvedGrammar (grammar) {
 		this.readyState = 3;
+		this.registry.grammars.add(grammar);
 		Object.defineProperty(this, 'resolvedGrammar', { value: grammar, writable: true });
 	}
 }

@@ -2,33 +2,43 @@ import { camelToKebabCase } from '../../shared/util.js';
 import singleton from '../prism.js';
 
 /**
+ * Inline grammars inherit the enclosing language. A language id starts a new
+ * scope, even if it is embedded several levels below the outer language.
+ *
  * @this {Prism}
- * @param {Grammar | string | Function | null | undefined} reference
- * @returns {Grammar | Function | undefined}
+ * @param {GrammarRef} reference
+ * @param {Grammar} self
+ * @returns {{ grammar: Grammar, self: Grammar } | undefined}
  */
-export function resolve (reference) {
+export function resolve (reference, self) {
 	const prism = this ?? singleton;
-	let ret = reference ?? undefined;
 
-	if (typeof ret === 'string') {
-		ret = prism.languageRegistry.getLanguage(ret)?.resolvedGrammar;
+	if (typeof reference === 'function') {
+		reference = reference.call(prism);
+	}
+	if (reference === '$self') {
+		return { grammar: self, self };
+	}
+	if (typeof reference === 'string') {
+		reference = prism.languageRegistry.getLanguage(reference)?.resolvedGrammar;
+	}
+	if (!reference) {
+		return;
 	}
 
-	if (typeof ret === 'function' && ret.length === 0) {
-		// Function with no arguments, resolve eagerly
-		ret = ret.call(prism);
+	// A language can also be embedded by its grammar object (e.g. languages.javascript).
+	if (prism.languageRegistry.grammars.has(reference)) {
+		self = reference;
 	}
 
-	if (typeof ret === 'object' && ret.$rest) {
-		const restGrammar = resolve.call(prism, ret.$rest) ?? {};
-		if (typeof restGrammar === 'object') {
-			ret = { ...ret, ...restGrammar };
-		}
-
-		delete ret.$rest;
+	if (reference.$rest) {
+		const rest = resolve.call(prism, reference.$rest, self);
+		const grammar = { ...reference, ...rest?.grammar };
+		delete grammar.$rest;
+		return { grammar, self: rest?.self ?? self };
 	}
 
-	return /** @type {Grammar | undefined} */ (ret);
+	return { grammar: reference, self };
 }
 
 /**
@@ -77,5 +87,5 @@ export function tokenizeByNamedGroups (match) {
 
 /**
  * @import { Prism } from '../prism.js';
- * @import { Grammar, LanguageRegistry } from '../../types.d.ts';
+ * @import { Grammar, GrammarRef } from '../../types.d.ts';
  */

@@ -5,6 +5,7 @@ import {
 	splitTokenStream,
 	tokenMatches,
 } from '../../util/token-stream.js';
+import { tokenize } from './tokenize.js';
 import { resolve } from './util.js';
 
 /** The name of the container of the unmatched text in a selector. */
@@ -31,18 +32,19 @@ const TEXT = ':text';
  * @param {string} text
  * @param {Grammar} grammar A grammar with `$inner`
  * @param {Prism} prism
+ * @param {Grammar} self
  * @returns {TokenStream}
  */
-export function embed (text, grammar, prism) {
+export function embed (text, grammar, prism, self) {
 	// Don't recurse into ourselves
 	const { $inner, $tokenize, ...tokens } = grammar;
 	void $tokenize;
 
-	const outer = prism.tokenize(text, tokens);
+	const outer = tokenize.call(prism, text, tokens, self);
 	const { language, select } = normalizeInner($inner);
 	const selectors = select.map(parseSelector);
 
-	const inner = /** @type {Grammar | undefined} */ (resolve.call(prism, language));
+	const inner = resolve.call(prism, language, self)?.grammar;
 	if (!inner) {
 		return outer;
 	}

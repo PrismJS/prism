@@ -99,7 +99,7 @@ export default {
 					'generic': {
 						pattern: /<[\s\S]+/,
 						alias: 'class-name',
-						inside: 'cpp',
+						inside: '$self',
 					},
 				},
 			},

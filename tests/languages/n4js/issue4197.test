@@ -1,0 +1,17 @@
+function f(url: string){}
+
+----------------------------------------------------
+
+[
+	["keyword", "function"],
+	["function", "f"],
+	["punctuation", "("],
+	["parameter", [
+		["literal-property", "url"],
+		["operator", ":"],
+		["keyword", "string"]
+	]],
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"]
+]
