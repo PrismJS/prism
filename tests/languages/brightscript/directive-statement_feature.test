@@ -7,6 +7,11 @@
 #else
 #end if
 
+#If FeatureA
+#Else
+#End If
+#Error Stop here
+
 #error Your device cannot support this feature.
 
 ----------------------------------------------------
@@ -54,6 +59,23 @@
 	]],
 	["directive-statement", [
 		["directive", "#end if"]
+	]],
+
+	["directive-statement", [
+		["directive", "#If"],
+		["expression", [
+			" FeatureA"
+		]]
+	]],
+	["directive-statement", [
+		["directive", "#Else"]
+	]],
+	["directive-statement", [
+		["directive", "#End If"]
+	]],
+	["directive-statement", [
+		["directive", "#Error"],
+		["error-message", " Stop here"]
 	]],
 
 	["directive-statement", [

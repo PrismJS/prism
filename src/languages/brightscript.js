@@ -9,11 +9,11 @@ export default {
 			alias: 'property',
 			inside: {
 				'error-message': {
-					pattern: /(^#error).+/,
+					pattern: /(^#error).+/i,
 					lookbehind: true,
 				},
 				'directive': {
-					pattern: /^#(?:const|else(?:[\t ]+if)?|end[\t ]+if|error|if)/,
+					pattern: /^#(?:const|else(?:[\t ]+if)?|end[\t ]+if|error|if)/i,
 					alias: 'keyword',
 				},
 				'expression': {
