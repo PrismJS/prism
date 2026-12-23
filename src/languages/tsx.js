@@ -28,10 +28,9 @@ export default {
 				// Discussion: https://github.com/PrismJS/prism/issues/2594#issuecomment-710666928
 				'tag': {
 					pattern: RegExp(
-						/(^|[^\w$]|(?=<\/))/.source + '(?:' + tag.pattern.source + ')',
+						/(?:(?<![\w$])|(?=<\/))/.source + '(?:' + tag.pattern.source + ')',
 						tag.pattern.flags
 					),
-					lookbehind: true,
 				},
 			},
 		};

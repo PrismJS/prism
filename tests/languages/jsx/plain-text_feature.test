@@ -6,6 +6,9 @@
 	foobar for {i == 0 ? 42 : 0}}
 </div>
 
+var y = <p><b>Don't</b><i>Can't</i></p>;
+var z = 1;
+
 ----------------------------------------------------
 
 [
@@ -41,7 +44,39 @@
 		["punctuation", "</"],
 		["tag", ["div"]],
 		["punctuation", ">"]
-	]]
+	]],
+
+	["keyword", "var"],
+	" y ",
+	["operator", "="],
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["p"]],
+		["punctuation", ">"]
+	]],
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["b"]],
+		["punctuation", ">"]
+	]],
+	["plain-text", "Don't</b><i>Can't"],
+	["tag", [
+		["punctuation", "</"],
+		["tag", ["i"]],
+		["punctuation", ">"]
+	]],
+	["tag", [
+		["punctuation", "</"],
+		["tag", ["p"]],
+		["punctuation", ">"]
+	]],
+	["punctuation", ";"],
+
+	["keyword", "var"],
+	" z ",
+	["operator", "="],
+	["number", "1"],
+	["punctuation", ";"]
 ]
 
 ----------------------------------------------------
