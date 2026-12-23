@@ -25,6 +25,11 @@ export function lazy (supplier) {
  * @returns {string}
  */
 export function htmlEncode (text) {
+	// Most tokens have nothing to encode. The check needs every character that is replaced below
+	if (!/[&<\u00a0]/.test(text)) {
+		return text;
+	}
+
 	return text
 		.replace(/&/g, '&amp;')
 		.replace(/</g, '&lt;')
