@@ -5,15 +5,14 @@ export default {
 		'comment': {
 			// Nested comments are supported up to 2 levels
 			pattern:
-				/(^|[^\\:])(?:\/\/.*|\/\*(?:[^/*]|\/(?!\*)|\*(?!\/)|\/\*(?:[^*]|\*(?!\/))*\*\/)*\*\/)/,
-			lookbehind: true,
+				/(?<![\\:])(?:\/\/.*|\/\*(?:[^/*]|\/(?!\*)|\*(?!\/)|\/\*(?:[^*]|\*(?!\/))*\*\/)*\*\/)/,
 			greedy: true,
 		},
 		'string-literal': [
 			// https://docs.swift.org/swift-book/LanguageGuide/StringsAndCharacters.html
 			{
 				pattern: RegExp(
-					/(^|[^"#])/.source +
+					/(?<!["#])/.source +
 						'(?:' +
 						// single-line string
 						/"(?:\\(?:\((?:[^()]|\([^()]*\))*\)|\r\n|[^(])|[^\\\r\n"])*"/.source +
@@ -23,7 +22,6 @@ export default {
 						')' +
 						/(?!["#])/.source
 				),
-				lookbehind: true,
 				greedy: true,
 				inside: {
 					'interpolation': {
@@ -41,7 +39,7 @@ export default {
 			},
 			{
 				pattern: RegExp(
-					/(^|[^"#])(#+)/.source +
+					/(?<!["#])(#+)/.source +
 						'(?:' +
 						// single-line string
 						/"(?:\\(?:#+\((?:[^()]|\([^()]*\))*\)|\r\n|[^#])|[^\\\r\n])*?"/.source +
@@ -49,9 +47,8 @@ export default {
 						// multi-line string
 						/"""(?:\\(?:#+\((?:[^()]|\([^()]*\))*\)|[^#])|[^\\])*?"""/.source +
 						')' +
-						'\\2'
+						'\\1'
 				),
-				lookbehind: true,
 				greedy: true,
 				inside: {
 					'interpolation': {
