@@ -24,6 +24,8 @@
 
 @Html.Raw("<span>Hello World</span>")
 
+<p>@user.Name@user.Id</p>
+
 ----------------------------------------------------
 
 [
@@ -298,5 +300,32 @@
 			["string", "\"<span>Hello World</span>\""],
 			["punctuation", ")"]
 		]]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["p"]],
+		["punctuation", ">"]
+	]],
+	["value", [
+		["keyword", "@"],
+		["csharp", [
+			"user",
+			["punctuation", "."],
+			"Name"
+		]]
+	]],
+	["value", [
+		["keyword", "@"],
+		["csharp", [
+			"user",
+			["punctuation", "."],
+			"Id"
+		]]
+	]],
+	["tag", [
+		["punctuation", "</"],
+		["tag", ["p"]],
+		["punctuation", ">"]
 	]]
 ]
