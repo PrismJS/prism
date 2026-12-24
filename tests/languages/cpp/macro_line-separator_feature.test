@@ -1,0 +1,17 @@
+#a x #b y
+
+----------------------------------------------------
+
+[
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "a"],
+		["expression", ["x"]],
+		" #",
+		["expression", ["b y"]]
+	]]
+]
+
+----------------------------------------------------
+
+Checks that an expression in a macro ends at a line separator (U+2028).

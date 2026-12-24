@@ -1,0 +1,40 @@
+#define S(x) "a" #x
+#define T(x) \
+  #x
+
+----------------------------------------------------
+
+[
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "define"],
+		["macro-name", "S"],
+		["expression", [
+			["punctuation", "("],
+			"x",
+			["punctuation", ")"]
+		]],
+		["string", "\"a\""],
+		" #",
+		["expression", ["x"]]
+	]],
+
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "define"],
+		["macro-name", "T"],
+		["expression", [
+			["punctuation", "("],
+			"x",
+			["punctuation", ")"]
+		]],
+		["punctuation", "\\"],
+
+		"\r\n  #",
+		["expression", ["x"]]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for the stringify operator, which does not start another macro.

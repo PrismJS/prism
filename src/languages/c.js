@@ -77,7 +77,8 @@ export default {
 						'directive-hash': /^#/,
 						'punctuation': /##|\\(?=[\r\n])/,
 						'expression': {
-							pattern: /\S[\s\S]*/,
+							// Not `#`, because `#x` in a macro is the stringify operator
+							pattern: /[^\s#].*/,
 							inside: 'c',
 						},
 					},
