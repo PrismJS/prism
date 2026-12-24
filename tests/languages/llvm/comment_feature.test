@@ -1,0 +1,32 @@
+; line comment
+/**/
+/* block comment */
+/* multi
+line ; comment */
+/* "not a string" */
+"/* not a comment */"
+; /* not a block comment
+call void @f() /* inline */ ; trailing
+
+----------------------------------------------------
+
+[
+	["comment", "; line comment"],
+	["comment", "/**/"],
+	["comment", "/* block comment */"],
+	["comment", "/* multi\r\nline ; comment */"],
+	["comment", "/* \"not a string\" */"],
+	["string", "\"/* not a comment */\""],
+	["comment", "; /* not a block comment"],
+	["keyword", "call"],
+	["type", "void"],
+	["variable", "@f"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["comment", "/* inline */"],
+	["comment", "; trailing"]
+]
+
+----------------------------------------------------
+
+Checks for line comments and C-style block comments, which the LLVM assembly lexer also accepts.
