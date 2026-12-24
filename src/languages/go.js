@@ -14,8 +14,7 @@ export default {
 
 		return {
 			'string': {
-				pattern: /(^|[^\\])"(?:\\.|[^"\\\r\n])*"|`[^`]*`/,
-				lookbehind: true,
+				pattern: /"(?:\\.|[^"\\\r\n])*"|`[^`]*`/,
 				greedy: true,
 			},
 			'keyword': RegExp(keywords.source + notInName),

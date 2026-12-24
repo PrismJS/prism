@@ -12,8 +12,7 @@ export default {
 				greedy: true,
 			},
 			'string': {
-				pattern: /(^|[^\\])"(?:\\.|[^\\"\r\n])*"|`[^`]*`/,
-				lookbehind: true,
+				pattern: /"(?:\\.|[^\\"\r\n])*"|`[^`]*`/,
 				greedy: true,
 			},
 
