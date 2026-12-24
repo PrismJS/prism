@@ -20,7 +20,7 @@
 	["directive-statement", [
 		["directive", "#const"],
 		["expression", [
-			" someFlag ",
+			"someFlag ",
 			["operator", "="],
 			["boolean", "true"]
 		]]
@@ -28,7 +28,7 @@
 	["directive-statement", [
 		["directive", "#const"],
 		["expression", [
-			" anotherFlag ",
+			"anotherFlag ",
 			["operator", "="],
 			["boolean", "false"]
 		]]
@@ -36,7 +36,7 @@
 	["directive-statement", [
 		["directive", "#const"],
 		["expression", [
-			" someOtherFlag ",
+			"someOtherFlag ",
 			["operator", "="],
 			" someFlag"
 		]]
@@ -44,15 +44,11 @@
 
 	["directive-statement", [
 		["directive", "#if"],
-		["expression", [
-			" FeatureA"
-		]]
+		["expression", ["FeatureA"]]
 	]],
 	["directive-statement", [
 		["directive", "#else if"],
-		["expression", [
-			" FeatureB"
-		]]
+		["expression", ["FeatureB"]]
 	]],
 	["directive-statement", [
 		["directive", "#else"]
@@ -63,9 +59,7 @@
 
 	["directive-statement", [
 		["directive", "#If"],
-		["expression", [
-			" FeatureA"
-		]]
+		["expression", ["FeatureA"]]
 	]],
 	["directive-statement", [
 		["directive", "#Else"]

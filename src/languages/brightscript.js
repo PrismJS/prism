@@ -17,7 +17,8 @@ export default {
 					alias: 'keyword',
 				},
 				'expression': {
-					pattern: /[\s\S]+/,
+					// Not another directive
+					pattern: /[^\s#].*/,
 					inside: 'brightscript',
 				},
 			},
