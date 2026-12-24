@@ -11,7 +11,8 @@ export default {
 				greedy: true,
 				inside: {
 					'gap': {
-						pattern: /^(gap>).+(?:(?:\r(?:\n|(?!\n))|\n)>.*)*/,
+						// Not another prompt
+						pattern: /^(gap>)(?!gap>).+(?:(?:\r(?:\n|(?!\n))|\n)>.*)*/,
 						lookbehind: true,
 						inside: 'gap',
 					},

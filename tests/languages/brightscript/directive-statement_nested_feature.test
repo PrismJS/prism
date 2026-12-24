@@ -1,0 +1,20 @@
+#if #if #if true
+
+----------------------------------------------------
+
+[
+	["directive-statement", [
+		["directive", "#if"],
+		" #",
+		["expression", [
+			["keyword", "if"],
+			" #",
+			["keyword", "if"],
+			["boolean", "true"]
+		]]
+	]]
+]
+
+----------------------------------------------------
+
+Checks that a directive does not contain another one.

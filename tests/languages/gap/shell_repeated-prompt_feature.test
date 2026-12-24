@@ -1,0 +1,16 @@
+gap>gap>gap> 1;
+
+----------------------------------------------------
+
+[
+	["shell", [
+		["punctuation", "gap>"],
+		["punctuation", "gap>"],
+		["punctuation", "gap>"],
+		" 1;"
+	]]
+]
+
+----------------------------------------------------
+
+Checks that a prompt does not contain another one.
