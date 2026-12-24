@@ -20,6 +20,11 @@ $quote = @'
 "
 '@
 if ($parts) { "done" }
+$q = '"'
+# e.g., "a" becomes b
+$s = @"
+# text
+"@
 
 ----------------------------------------------------
 
@@ -85,7 +90,17 @@ if ($parts) { "done" }
 	["punctuation", ")"],
 	["punctuation", "{"],
 	["string", ["\"done\""]],
-	["punctuation", "}"]
+	["punctuation", "}"],
+
+	["variable", "$q"],
+	" = ",
+	["string", "'\"'"],
+
+	["comment", "# e.g., \"a\" becomes b"],
+
+	["variable", "$s"],
+	" = ",
+	["string", ["@\"\r\n# text\r\n\"@"]]
 ]
 
 ----------------------------------------------------
