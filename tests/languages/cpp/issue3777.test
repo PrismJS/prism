@@ -1,0 +1,91 @@
+#define MILLION 1'000'000
+#define MASK 0xFF'FF'00'00u
+#define FLAGS 0b1010'0101
+#define CHARGE 1.602'176'565e-19
+#define SCALE(x) ((x) * 1'000 + '0')
+#if __cplusplus >= 2020'02L
+#define QUOTED "1'000" '1' u8'2' // 1'000
+#define ONE 1
+
+----------------------------------------------------
+
+[
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "define"],
+		["macro-name", "MILLION"],
+		["number", "1'000'000"]
+	]],
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "define"],
+		["macro-name", "MASK"],
+		["number", "0xFF'FF'00'00u"]
+	]],
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "define"],
+		["macro-name", "FLAGS"],
+		["number", "0b1010'0101"]
+	]],
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "define"],
+		["macro-name", "CHARGE"],
+		["number", "1.602'176'565e-19"]
+	]],
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "define"],
+		["macro-name", "SCALE"],
+		["expression", [
+			["punctuation", "("],
+			"x",
+			["punctuation", ")"],
+			["punctuation", "("],
+			["punctuation", "("],
+			"x",
+			["punctuation", ")"],
+			["operator", "*"]
+		]],
+		["number", "1'000"],
+		["expression", [
+			["operator", "+"]
+		]],
+		["string", "'0'"],
+		["expression", [
+			["punctuation", ")"]
+		]]
+	]],
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "if"],
+		["expression", [
+			"__cplusplus ",
+			["operator", ">="]
+		]],
+		["number", "2020'02L"]
+	]],
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "define"],
+		["macro-name", "QUOTED"],
+		["string", "\"1'000\""],
+		["string", "'1'"],
+		["expression", ["u8"]],
+		["string", "'2'"],
+		["comment", "// 1'000"]
+	]],
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "define"],
+		["macro-name", "ONE"],
+		["expression", [
+			["number", "1"]
+		]]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for digit separators in macros. See #3777 for more details.
