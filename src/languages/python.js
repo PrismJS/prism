@@ -1,9 +1,11 @@
+import registry from '../registry.js';
+
 // `\b` treats non-ASCII letters as word boundaries, so without this `forêt` would contain the keyword `for`.
 // Outside strings and comments, a non-ASCII character in Python is either whitespace or part of a name.
 const notInName = /(?![^\x00-\x7F\s])(?<![^\x00-\x7F\s]\w+)/.source;
 
 /** @type {import('../types.d.ts').LanguageProto<'python'>} */
-export default {
+const Self = {
 	id: 'python',
 	alias: 'py',
 	grammar: {
@@ -79,3 +81,7 @@ export default {
 		'punctuation': /[{}[\];(),.:]/,
 	},
 };
+
+export default Self;
+
+registry.add(Self);

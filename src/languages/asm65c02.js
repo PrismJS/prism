@@ -1,7 +1,8 @@
+import registry from '../registry.js';
 import asm6502 from './asm6502.js';
 
 /** @type {import('../types.d.ts').LanguageProto<'asm65c02'>} */
-export default {
+const Self = {
 	id: 'asm65c02',
 	base: asm6502,
 	grammar ({ base }) {
@@ -21,3 +22,7 @@ export default {
 		};
 	},
 };
+
+export default Self;
+
+registry.add(Self);

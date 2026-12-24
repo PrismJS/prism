@@ -1,5 +1,7 @@
+import registry from '../registry.js';
+
 /** @type {import('../types.d.ts').LanguageProto<'lean'>} */
-export default {
+const Self = {
 	id: 'lean',
 	optional: 'markdown',
 	grammar () {
@@ -135,3 +137,7 @@ export default {
 		};
 	},
 };
+
+export default Self;
+
+registry.add(Self);
