@@ -1,0 +1,17 @@
+a.b /* c */ {}
+
+----------------------------------------------------
+
+[
+	["selector", [
+		"a",
+		["class", ".b"],
+		["comment", "/* c */"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks that a selector with comments is still highlighted inside.
