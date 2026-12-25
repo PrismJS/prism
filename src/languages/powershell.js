@@ -6,16 +6,10 @@ export default {
 		const variable = /\$\w+\b/;
 
 		return {
-			'comment': [
-				{
-					pattern: /(?<!`)<#[\s\S]*?#>/,
-					greedy: true,
-				},
-				{
-					pattern: /(?<!`)#.*/,
-					greedy: true,
-				},
-			],
+			'comment': {
+				pattern: /(?<!`)(?:<#[\s\S]*?#>|#.*)/,
+				greedy: true,
+			},
 			'string': [
 				{
 					// The first alternative is a here-string. Trying both at once keeps `"user@"` from starting one.
