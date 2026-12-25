@@ -39,6 +39,8 @@ export default {
 				},
 			],
 			'keyword': keywords,
+			'number':
+				/\b0x[\da-f_]+\b|(?:\b\d[\d_]*(?:\.\d[\d_]*)?|\B\.\d[\d_]*)(?:e[+-]?\d[\d_]*)?/i,
 			'operator':
 				/\bis!|\b(?:as|is)\b|\+\+|--|&&|\|\||<<=?|>>=?|~(?:\/=?)?|[+\-*\/%&^|=!<>]=?|\?/,
 			$insertBefore: {

@@ -1,0 +1,39 @@
+42
+1_000_000
+3.141_592
+.5
+1e10
+1.5e-3
+1_000e+1_0
+
+0xBadFace
+0XFF_FF
+0xFF__FF
+
+1.toString()
+
+----------------------------------------------------
+
+[
+	["number", "42"],
+	["number", "1_000_000"],
+	["number", "3.141_592"],
+	["number", ".5"],
+	["number", "1e10"],
+	["number", "1.5e-3"],
+	["number", "1_000e+1_0"],
+
+	["number", "0xBadFace"],
+	["number", "0XFF_FF"],
+	["number", "0xFF__FF"],
+
+	["number", "1"],
+	["punctuation", "."],
+	["function", "toString"],
+	["punctuation", "("],
+	["punctuation", ")"]
+]
+
+----------------------------------------------------
+
+Checks for decimal and hexadecimal numbers.
