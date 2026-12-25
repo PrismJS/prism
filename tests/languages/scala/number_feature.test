@@ -26,7 +26,7 @@
 	["number", "0xBadFace"],
 	["number", "0xFFL"],
 	["number", "0xFF_FF"],
-	["number", "0xFF"], ["punctuation", "."], "abs\n\n",
+	["number", "0xFF"], ["punctuation", "."], "abs\r\n\r\n",
 
 	["number", "42"],
 	["number", "1_000_000"],
@@ -38,7 +38,7 @@
 	["number", "0.1E8"],
 	["number", "42d"],
 	["number", "0777L"],
-	["number", "5"], ["punctuation", "."], "days\n",
+	["number", "5"], ["punctuation", "."], "days\r\n",
 	["number", "1e30f"]
 ]
 
