@@ -1,4 +1,3 @@
-import { LinkedList } from '../linked-list.js';
 import singleton from '../prism.js';
 import { embed } from './embed.js';
 import { _matchGrammar } from './match.js';
@@ -37,19 +36,7 @@ export function tokenize (text, grammar) {
 		return embed(text, grammar, prism);
 	}
 
-	const tokenList = new LinkedList();
-	tokenList.addAfter(tokenList.head, text);
-
-	_matchGrammar.call(
-		prism,
-		text,
-		tokenList,
-		/** @type {GrammarTokens} */ (grammar),
-		tokenList.head,
-		0
-	);
-
-	return tokenList.toArray();
+	return _matchGrammar.call(prism, text, /** @type {GrammarTokens} */ (grammar));
 }
 
 /**
