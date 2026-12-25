@@ -94,3 +94,19 @@ exports[`Autolinker Markdown link needs a URL target 1`] = `
 "<span class=\\"token comment\\">// Calls handlers[name](event)</span>
 "
 `;
+
+exports[`Autolinker Markdown link target in any letter case, with any characters 1`] = `
+"<span class=\\"token comment\\">
+	//
+	<a class=\\"token md-link\\" href=\\"HTTPS://example.com\\">Docs</a>
+	and
+	<a class=\\"token md-link\\" href=\\"MAILTO:fake@example.com\\">email</a>
+</span>
+<span class=\\"token comment\\">
+	//
+	<a class=\\"token md-link\\" href=\\"https://example.com/Кот\\">page</a>
+	and
+	<a class=\\"token md-link\\" href=\\"https://example.com/{id}\\">user</a>
+</span>
+"
+`;

@@ -22,7 +22,8 @@ const Self = {
 		const email = /\b\S+@[\w.]+[a-z]{2}/;
 		// Only a URL or `mailto:` target: `handlers[name](event)` is code
 		const mdLink = RegExp(
-			String.raw`\[([^\]]+)\]\((${url.source}|mailto:${balanced(/[^\s()]/.source)}+)\)`
+			String.raw`\[([^\]]+)\]\(((?:[a-z]{3,7}:\/\/|tel:|mailto:)${balanced(/[^\s()]/.source)}+)\)`,
+			'i'
 		);
 
 		const links = {

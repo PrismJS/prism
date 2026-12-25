@@ -30,6 +30,15 @@ var foo = 5;
 `,
 		});
 	});
+	it('Markdown link target in any letter case, with any characters', ({ util }) => {
+		util.assert.highlightElement({
+			language: 'javascript',
+			code: String.raw`
+// [Docs](HTTPS://example.com) and [email](MAILTO:fake@example.com)
+// [page](https://example.com/Кот) and [user](https://example.com/{id})
+`,
+		});
+	});
 	it('In CSS code', ({ util }) => {
 		util.assert.highlightElement({
 			language: 'css',
