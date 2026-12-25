@@ -17,7 +17,16 @@ export default {
 		},
 		'boolean': /\b(?:false|true)\b/,
 		'keyword': /\b(?:after|begin|case|catch|end|fun|if|of|receive|try|when)\b/,
-		'number': [/\$\\?./, /\b\d+#[a-z0-9]+/i, /(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:e[+-]?\d+)?/i],
+		'number': [
+			{
+				// https://www.erlang.org/doc/system/data_types.html#number
+				// Greedy because the character can be a quote or a percent sign, e.g. `$"`, `$%`
+				pattern: /\$\\?./,
+				greedy: true,
+			},
+			/\b\d+#[a-z0-9]+/i,
+			/(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:e[+-]?\d+)?/i,
+		],
 		'function': /\b[a-z][\w@]*(?=\()/,
 		'variable': {
 			// Look-behind is used to prevent wrong highlighting of atoms containing "@"
