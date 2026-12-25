@@ -1,0 +1,50 @@
+Host *
+host github.com
+Host dev-*.example.com !dev-internal.example.com web-?
+Host=example.com
+Host "my server"
+Host yes
+HostName example.com
+
+----------------------------------------------------
+
+[
+	["host-section", [
+		["keyword", "Host"],
+		["operator", "*"]
+	]],
+	["host-section", [
+		["keyword", "host"],
+		" github.com"
+	]],
+	["host-section", [
+		["keyword", "Host"],
+		" dev-",
+		["operator", "*"],
+		".example.com ",
+		["operator", "!"],
+		"dev-internal.example.com web-",
+		["operator", "?"]
+	]],
+	["host-section", [
+		["keyword", "Host"],
+		["punctuation", "="],
+		"example.com"
+	]],
+	["host-section", [
+		["keyword", "Host"],
+		["string", ["\"my server\""]]
+	]],
+	["host-section", [
+		["keyword", "Host"],
+		" yes"
+	]],
+	["directive", [
+		["property", "HostName"],
+		" example.com"
+	]]
+]
+
+----------------------------------------------------
+
+Checks for Host sections, wildcards, negation, equals separator, and quoted hostnames.

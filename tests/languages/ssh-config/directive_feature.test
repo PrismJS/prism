@@ -1,0 +1,78 @@
+HostName server1.example.com
+User git
+Port 2222
+Port=22
+Port = 2200
+ForwardAgent yes
+PasswordAuthentication=no
+StrictHostKeyChecking NO
+LocalForward 8080 localhost:80
+ServerAliveInterval 60
+PermitRootLogin prohibit-password
+Subsystem sftp /usr/lib/openssh/sftp-server
+Ciphers aes256-gcm@openssh.com,aes128-ctr
+
+----------------------------------------------------
+
+[
+	["directive", [
+		["property", "HostName"],
+		" server1.example.com"
+	]],
+	["directive", [
+		["property", "User"],
+		" git"
+	]],
+	["directive", [
+		["property", "Port"],
+		["number", "2222"]
+	]],
+	["directive", [
+		["property", "Port"],
+		["punctuation", "="],
+		["number", "22"]
+	]],
+	["directive", [
+		["property", "Port"],
+		["punctuation", "="],
+		["number", "2200"]
+	]],
+	["directive", [
+		["property", "ForwardAgent"],
+		["boolean", "yes"]
+	]],
+	["directive", [
+		["property", "PasswordAuthentication"],
+		["punctuation", "="],
+		["boolean", "no"]
+	]],
+	["directive", [
+		["property", "StrictHostKeyChecking"],
+		["boolean", "NO"]
+	]],
+	["directive", [
+		["property", "LocalForward"],
+		["number", "8080"],
+		" localhost:80"
+	]],
+	["directive", [
+		["property", "ServerAliveInterval"],
+		["number", "60"]
+	]],
+	["directive", [
+		["property", "PermitRootLogin"],
+		" prohibit-password"
+	]],
+	["directive", [
+		["property", "Subsystem"],
+		" sftp /usr/lib/openssh/sftp-server"
+	]],
+	["directive", [
+		["property", "Ciphers"],
+		" aes256-gcm@openssh.com,aes128-ctr"
+	]]
+]
+
+----------------------------------------------------
+
+Checks for directives, booleans, numbers, and equals separators.

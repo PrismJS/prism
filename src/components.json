@@ -1196,6 +1196,9 @@
 			"title": "Squirrel",
 			"owner": "RunDevelopment"
 		},
+		"ssh-config": {
+			"title": "SSH config"
+		},
 		"stan": {
 			"title": "Stan",
 			"owner": "RunDevelopment"
