@@ -1,8 +1,17 @@
+0b1010
+0b1111_0000L
 0xBadFace
+0xFFL
+0xFF_FF
 0xf7.fb
+
 42
+1_000_000
+1_000L
 3.14159
 3e4
+1e-3
+1_0.5e+1_0
 0.1E8
 42d
 0777L
@@ -11,11 +20,20 @@
 ----------------------------------------------------
 
 [
+	["number", "0b1010"],
+	["number", "0b1111_0000L"],
 	["number", "0xBadFace"],
+	["number", "0xFFL"],
+	["number", "0xFF_FF"],
 	["number", "0xf7.fb"],
+
 	["number", "42"],
+	["number", "1_000_000"],
+	["number", "1_000L"],
 	["number", "3.14159"],
 	["number", "3e4"],
+	["number", "1e-3"],
+	["number", "1_0.5e+1_0"],
 	["number", "0.1E8"],
 	["number", "42d"],
 	["number", "0777L"],

@@ -1,23 +1,39 @@
 42
+1_000_000
 3.14159
+6.022_140_857e+23
 2E3
 1.2e-4
 0.9e+1
+
+0b1010
+0B1111_0000
 0o47
 0xBadFace
+0xff_ff
+0x_ff
+0x0.1p-4
 
 ----------------------------------------------------
 
 [
 	["number", "42"],
+	["number", "1_000_000"],
 	["number", "3.14159"],
+	["number", "6.022_140_857e+23"],
 	["number", "2E3"],
 	["number", "1.2e-4"],
 	["number", "0.9e+1"],
+
+	["number", "0b1010"],
+	["number", "0B1111_0000"],
 	["number", "0o47"],
-	["number", "0xBadFace"]
+	["number", "0xBadFace"],
+	["number", "0xff_ff"],
+	["number", "0x_ff"],
+	["number", "0x0.1p-4"]
 ]
 
 ----------------------------------------------------
 
-Checks for decimal, octal and hexadecimal numbers.
+Checks for decimal, binary, octal and hexadecimal numbers.

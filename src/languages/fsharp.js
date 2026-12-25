@@ -35,10 +35,10 @@ export default {
 			'keyword':
 				/\b(?:let|return|use|yield)(?:!\B|\b)|\b(?:abstract|and|as|asr|assert|atomic|base|begin|break|checked|class|component|const|constraint|constructor|continue|default|delegate|do|done|downcast|downto|eager|elif|else|end|event|exception|extern|external|false|finally|fixed|for|fun|function|functor|global|if|in|include|inherit|inline|interface|internal|land|lazy|lor|lsl|lsr|lxor|match|member|method|mixin|mod|module|mutable|namespace|new|not|null|object|of|open|or|override|parallel|private|process|protected|public|pure|rec|sealed|select|sig|static|struct|tailcall|then|to|trait|true|try|type|upcast|val|virtual|void|volatile|when|while|with)\b/,
 			'number': [
-				/\b0x[\da-fA-F]+(?:LF|lf|un)?\b/,
-				/\b0b[01]+(?:uy|y)?\b/,
-				/(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:[fm]|e[+-]?\d+)?\b/i,
-				/\b\d+(?:[IlLsy]|UL|u[lsy]?)?\b/,
+				/\b0[xX][\da-fA-F][\da-fA-F_]*(?:[Llnsy]|LF|UL|lf|u[lnsy]?)?\b/,
+				/\b0(?:[bB][01][01_]*|[oO][0-7][0-7_]*)(?:[Llnsy]|LF|UL|lf|u[lnsy]?)?\b/,
+				/(?:\b\d[\d_]*(?:\.(?:\d[\d_]*)?)?|\B\.\d+)(?:[fm]|e[+-]?\d[\d_]*)?\b/i,
+				/\b\d[\d_]*(?:[ILlnsy]|UL|u[lnsy]?)?\b/,
 			],
 			'operator':
 				/([<>~&^])\1\1|([*.:<>&])\2|<-|->|[!=:]=|<?\|{1,3}>?|\??(?:<=|>=|<>|[-+*/%=<>])\??|[!?^&]|~[+~-]|:>|:\?>?/,
