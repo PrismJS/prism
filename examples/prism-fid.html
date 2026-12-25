@@ -1,0 +1,72 @@
+<h2>Comments</h2>
+<pre><code>//! Documentation comment
+// Line comment
+/* Block comment
+   spanning lines */</code></pre>
+
+<h2>Annotations</h2>
+<pre><code>@constant_time
+@secret
+fn verify(key: &amp;Jwk) -&gt; bool !Pure {</code></pre>
+
+<h2>Strings</h2>
+<pre><code>"plain string with \n escape"
+f"formatted {value} string"
+r"raw string"
+r#"raw "quoted" string"#
+'x'</code></pre>
+
+<h2>Numbers</h2>
+<pre><code>42
+1_048_576
+0xFF
+0b1010
+0o755
+3.14
+1.5e3</code></pre>
+
+<h2>Keywords</h2>
+<pre><code>pub fn handle(req: Request) -&gt; Response !{IO, Net} {
+	if req.method == "GET" &amp;&amp; req.path != "" {
+		return Response { status: Ok, body: req.body }
+	}
+	for chunk in req.body.chunks(4096) {
+		while !chunk.is_empty() {
+			digest.update(chunk)
+			yield chunk
+		}
+	}
+	defer cleanup()
+}</code></pre>
+
+<h2>Full example</h2>
+<pre><code>use net::http with { Net, FS }
+use crypto::digest
+
+type Status = enum { Ok, Err(str) }
+
+struct Response {
+	status: Status,
+	body: str,
+}
+
+const MAX_BODY: i64 = 1_048_576
+
+fn handle(req: Request) -&gt; Response !{IO, Net} {
+	val text = f"got {req.path} in {elapsed_ms}ms"
+	val raw = r#"C:\temp\fid\#"#
+
+	match req.status {
+		200..=299 =&gt; spawn forward(req),
+		_ =&gt; return Response { status: Err("bad"), body: "" },
+	}
+
+	for chunk in req.body.chunks(4096) {
+		while !chunk.is_empty() {
+			digest.update(chunk)
+			yield chunk
+		}
+	}
+	defer cleanup()
+	Response { status: Ok, body: text }
+}</code></pre>

@@ -486,6 +486,10 @@
 			"title": "False",
 			"owner": "edukisto"
 		},
+		"fid": {
+			"title": "Fid",
+			"owner": "mehdi-berel"
+		},
 		"firestore-security-rules": {
 			"title": "Firestore security rules",
 			"require": "clike",
