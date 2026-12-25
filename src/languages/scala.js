@@ -18,7 +18,7 @@ export default {
 			'keyword':
 				/<-|=>|\b(?:abstract|case|catch|class|def|derives|do|else|enum|extends|extension|final|finally|for|forSome|given|if|implicit|import|infix|inline|lazy|match|new|null|object|opaque|open|override|package|private|protected|return|sealed|self|super|this|throw|trait|transparent|try|type|using|val|var|while|with|yield)\b/,
 			'number':
-				/\b0b[01][01_]*l?|\b0x(?:[\da-f_]*\.)?[\da-f_]+l?|(?:\b\d[\d_]*(?:\.(?:\d[\d_]*)?)?|\B\.\d[\d_]*)(?:e[+-]?\d[\d_]*)?[dfl]?/i,
+				/\b0(?:b[01_]+|x[\da-f_]+)l?|(?:\b\d[\d_]*(?:\.\d[\d_]*)?|\B\.\d[\d_]*)(?:e[+-]?\d[\d_]*)?[dfl]?/i,
 			'builtin':
 				/\b(?:Any|AnyRef|AnyVal|Boolean|Byte|Char|Double|Float|Int|Long|Nothing|Short|String|Unit)\b/,
 			'symbol': /'[^\d\s\\]\w*/,

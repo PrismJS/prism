@@ -4,6 +4,7 @@
 0xfLF
 0xFFuy
 0xFFFF_FFFFUL
+0xFFuL
 
 0o17
 0o1_7L
@@ -36,6 +37,14 @@
 1_000L
 86n
 86un
+86uL
+100N
+100Z
+100Q
+100R
+100G
+1.5e3f
+[1..10]
 9999999999999999999999999999I
 
 ----------------------------------------------------
@@ -47,6 +56,7 @@
 	["number", "0xfLF"],
 	["number", "0xFFuy"],
 	["number", "0xFFFF_FFFFUL"],
+	["number", "0xFFuL"],
 
 	["number", "0o17"],
 	["number", "0o1_7L"],
@@ -79,9 +89,21 @@
 	["number", "1_000L"],
 	["number", "86n"],
 	["number", "86un"],
+	["number", "86uL"],
+	["number", "100N"],
+	["number", "100Z"],
+	["number", "100Q"],
+	["number", "100R"],
+	["number", "100G"],
+	["number", "1.5e3f"],
+	["punctuation", "["],
+	["number", "1"],
+	["operator", ".."],
+	["number", "10"],
+	["punctuation", "]"],
 	["number", "9999999999999999999999999999I"]
 ]
 
 ----------------------------------------------------
 
-Checks for decimal, hexadecimal, octal and binary numbers, with all possible suffixes.
+Checks for decimal, hexadecimal, octal and binary numbers, with all possible suffixes.
