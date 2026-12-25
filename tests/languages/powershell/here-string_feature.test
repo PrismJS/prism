@@ -1,0 +1,108 @@
+$json = @"
+{ "name": "$name", "active": $true, "size": "5 in
+"@ | ConvertFrom-Json
+$text = @'
+it's $literal
+# not a comment
+<# not a comment either
+  '@
+'@
+Set-Content -Value @"  
+"$(Get-Date)" isn't closed by "@ here
+"@, 'a string'
+@'
+'@
+@"
+"@
+$parts = $address -split '@'
+$user = "$name@"
+$quote = @'
+"
+'@
+if ($parts) { "done" }
+$q = '"'
+# e.g., "a" becomes b
+$s = @"
+# text
+"@
+
+----------------------------------------------------
+
+[
+	["variable", "$json"],
+	" = ",
+	["string", [
+		"@\"\r\n{ \"name\": \"",
+		["variable", "$name"],
+		"\", \"active\": ",
+		["boolean", "$true"],
+		", \"size\": \"5 in\r\n\"@"
+	]],
+	["punctuation", "|"],
+	["function", "ConvertFrom-Json"],
+
+	["variable", "$text"],
+	" = ",
+	["string", "@'\r\nit's $literal\r\n# not a comment\r\n<# not a comment either\r\n  '@\r\n'@"],
+
+	["function", "Set-Content"],
+	["operator", "-"],
+	"Value ",
+	["string", [
+		"@\"  \r\n\"",
+		["function", [
+			"$",
+			["punctuation", "("],
+			["function", "Get-Date"],
+			["punctuation", ")"]
+		]],
+		"\" isn't closed by \"@ here\r\n\"@"
+	]],
+	["punctuation", ","],
+	["string", "'a string'"],
+
+	["string", "@'\r\n'@"],
+
+	["string", ["@\"\r\n\"@"]],
+
+	["variable", "$parts"],
+	" = ",
+	["variable", "$address"],
+	["operator", "-"],
+	"split ",
+	["string", "'@'"],
+
+	["variable", "$user"],
+	" = ",
+	["string", [
+		"\"",
+		["variable", "$name"],
+		"@\""
+	]],
+
+	["variable", "$quote"],
+	" = ",
+	["string", "@'\r\n\"\r\n'@"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	["variable", "$parts"],
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["string", ["\"done\""]],
+	["punctuation", "}"],
+
+	["variable", "$q"],
+	" = ",
+	["string", "'\"'"],
+
+	["comment", "# e.g., \"a\" becomes b"],
+
+	["variable", "$s"],
+	" = ",
+	["string", ["@\"\r\n# text\r\n\"@"]]
+]
+
+----------------------------------------------------
+
+Checks for here-strings: they end only at a quote and `@` at the start of a line, and `@` at the end of an ordinary string does not start one.

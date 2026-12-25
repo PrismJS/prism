@@ -6,19 +6,14 @@ export default {
 		const variable = /\$\w+\b/;
 
 		return {
-			'comment': [
-				{
-					pattern: /(^|[^`])<#[\s\S]*?#>/,
-					lookbehind: true,
-				},
-				{
-					pattern: /(^|[^`])#.*/,
-					lookbehind: true,
-				},
-			],
+			'comment': {
+				pattern: /(?<!`)(?:<#[\s\S]*?#>|#.*)/,
+				greedy: true,
+			},
 			'string': [
 				{
-					pattern: /"(?:`[\s\S]|[^`"])*"/,
+					// The first alternative is a here-string. Trying both at once keeps `"user@"` from starting one.
+					pattern: /@"[\t ]*(?=[\r\n])[\s\S]*?[\r\n]"@|"(?:`[\s\S]|[^`"])*"/,
 					greedy: true,
 					inside: {
 						'function': {
@@ -32,7 +27,7 @@ export default {
 					},
 				},
 				{
-					pattern: /'(?:[^']|'')*'/,
+					pattern: /@'[\t ]*(?=[\r\n])[\s\S]*?[\r\n]'@|'(?:[^']|'')*'/,
 					greedy: true,
 				},
 			],

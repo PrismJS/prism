@@ -5,6 +5,7 @@
 	comment
 #>
 not a `# comment # is a comment
+<# a #><# b #>
 
 ----------------------------------------------------
 
@@ -13,7 +14,9 @@ not a `# comment # is a comment
 	["comment", "# comment with $variable"],
 	["comment", "<# multi\r\n\tline\r\n\tcomment\r\n#>"],
 	"\r\nnot a `# comment ",
-	["comment", "# is a comment"]
+	["comment", "# is a comment"],
+	["comment", "<# a #>"],
+	["comment", "<# b #>"]
 ]
 
 ----------------------------------------------------
