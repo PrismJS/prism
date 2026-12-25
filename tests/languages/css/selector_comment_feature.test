@@ -1,0 +1,118 @@
+/* 1 */ #a,
+/* 2 */ body > div#b,
+.c /* 3; } */ {
+}
+
+a/**/b {
+	color: red; /* x { */
+}
+
+/* a { */
+a { background: url(/img/*.png); }
+/* y */ b { }
+a[title="/*"], /* z */ c {}
+d[e /* f */] {}
+.sm\:g /* h */ {}
+i { j: URL(/k/*.png); }
+/* l */ m {}
+n/**/o /* p {}
+
+----------------------------------------------------
+
+[
+	["comment", "/* 1 */"],
+	["selector", [
+		"#a,\r\n",
+
+		["comment", "/* 2 */"],
+		" body > div#b,\r\n.c ",
+		["comment", "/* 3; } */"]
+	]],
+	["punctuation", "{"],
+
+	["punctuation", "}"],
+
+	["selector", [
+		"a",
+		["comment", "/**/"],
+		"b"
+	]],
+	["punctuation", "{"],
+
+	["property", "color"],
+	["punctuation", ":"],
+	" red",
+	["punctuation", ";"],
+	["comment", "/* x { */"],
+
+	["punctuation", "}"],
+
+	["comment", "/* a { */"],
+
+	["selector", "a"],
+	["punctuation", "{"],
+	["property", "background"],
+	["punctuation", ":"],
+	["url", [
+		["function", "url"],
+		["punctuation", "("],
+		"/img/*.png",
+		["punctuation", ")"]
+	]],
+	["punctuation", ";"],
+	["punctuation", "}"],
+
+	["comment", "/* y */"],
+	["selector", "b"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	"\r\na[title=",
+	["string", "\"/*\""],
+	"]",
+	["punctuation", ","],
+	["comment", "/* z */"],
+	["selector", "c"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	"\r\nd[e ",
+	["comment", "/* f */"],
+	["selector", "]"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["selector", [
+		".sm\\:g ",
+		["comment", "/* h */"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["selector", "i"],
+	["punctuation", "{"],
+	["property", "j"],
+	["punctuation", ":"],
+	["url", [
+		["function", "URL"],
+		["punctuation", "("],
+		"/k/*.png",
+		["punctuation", ")"]
+	]],
+	["punctuation", ";"],
+	["punctuation", "}"],
+
+	["comment", "/* l */"],
+	["selector", "m"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	"\r\nn",
+	["comment", "/**/"],
+	"o ",
+	["comment", "/* p {}"]
+]
+
+----------------------------------------------------
+
+Checks for comments between the parts of a selector.
