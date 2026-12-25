@@ -1,0 +1,65 @@
+0
+42
+1_000_000
+0d170
+
+0b1010
+0B1111_0000
+0o17
+017
+0xBadFace
+0xFF_FF
+
+3.14159
+1_000.000_1
+2E3
+1.2e-4
+0.9e+1
+
+3r
+1.5r
+2i
+2.5i
+3ri
+0x1fr
+
+1..5
+1...10
+5.times
+
+----------------------------------------------------
+
+[
+	["number", "0"],
+	["number", "42"],
+	["number", "1_000_000"],
+	["number", "0d170"],
+
+	["number", "0b1010"],
+	["number", "0B1111_0000"],
+	["number", "0o17"],
+	["number", "017"],
+	["number", "0xBadFace"],
+	["number", "0xFF_FF"],
+
+	["number", "3.14159"],
+	["number", "1_000.000_1"],
+	["number", "2E3"],
+	["number", "1.2e-4"],
+	["number", "0.9e+1"],
+
+	["number", "3r"],
+	["number", "1.5r"],
+	["number", "2i"],
+	["number", "2.5i"],
+	["number", "3ri"],
+	["number", "0x1fr"],
+
+	["number", "1"], ["operator", ".."], ["number", "5"],
+	["number", "1"], ["operator", "..."], ["number", "10"],
+	["number", "5"], ["punctuation", "."], "times"
+]
+
+----------------------------------------------------
+
+Checks for decimal, binary, octal, hexadecimal, rational and imaginary numbers.
