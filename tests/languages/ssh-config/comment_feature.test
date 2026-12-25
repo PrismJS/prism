@@ -1,0 +1,18 @@
+# comment
+  # indented comment
+HostName foo#bar
+
+----------------------------------------------------
+
+[
+	["comment", "# comment"],
+	["comment", "# indented comment"],
+	["directive", [
+		["property", "HostName"],
+		" foo#bar"
+	]]
+]
+
+----------------------------------------------------
+
+Checks for comments and verifies inline '#' is not treated as a comment.
