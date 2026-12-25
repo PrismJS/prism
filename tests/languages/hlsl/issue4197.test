@@ -1,0 +1,19 @@
+#define K StructuredBuffer<uint4> k;
+
+----------------------------------------------------
+
+[
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "define"],
+		["macro-name", "K"],
+		["expression", [
+			["class-name", "StructuredBuffer"],
+			["operator", "<"],
+			["keyword", "uint4"],
+			["operator", ">"],
+			" k",
+			["punctuation", ";"]
+		]]
+	]]
+]

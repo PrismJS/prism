@@ -20,7 +20,7 @@ export default {
 				'content': {
 					pattern: /^(#\{)[\s\S]+(?=\}$)/,
 					lookbehind: true,
-					inside: 'ruby',
+					inside: '$self',
 				},
 				'delimiter': {
 					pattern: /^#\{|\}$/,

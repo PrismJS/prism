@@ -145,7 +145,7 @@ export default {
 			$insert: {
 				'spread': {
 					pattern: re(/<SPREAD>/.source),
-					inside: 'jsx',
+					inside: '$self',
 					$before: 'tag/string',
 				},
 				'script': {
@@ -157,7 +157,7 @@ export default {
 							pattern: /^=(?=\{)/,
 							alias: 'punctuation',
 						},
-						$rest: 'jsx',
+						$rest: '$self',
 					},
 					$before: 'tag/special-attr',
 				},
