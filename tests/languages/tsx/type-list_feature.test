@@ -1,0 +1,25 @@
+interface Foo extends Bar, Baz<string> {}
+
+----------------------------------------------------
+
+[
+	["keyword", "interface"],
+	["class-name", ["Foo"]],
+	["keyword", "extends"],
+	["type-list", [
+		["class-name", ["Bar"]],
+		["punctuation", ","],
+		["class-name", [
+			"Baz",
+			["operator", "<"],
+			["builtin", "string"],
+			["operator", ">"]
+		]]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks for lists of types after `extends` and `implements`.
