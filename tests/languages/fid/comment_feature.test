@@ -1,0 +1,17 @@
+// line comment
+/* block comment */
+/* multi
+   line
+   block */
+
+----------------------------------------------------
+
+[
+	["comment", "// line comment"],
+	["comment", "/* block comment */"],
+	["comment", "/* multi\r\n   line\r\n   block */"]
+]
+
+----------------------------------------------------
+
+Checks for line and block comments.

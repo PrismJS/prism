@@ -1,0 +1,31 @@
+@safety - critical
+@shape(Emb)
+@key("name", 42)
+
+----------------------------------------------------
+
+[
+	["annotation", ["@safety"]],
+	["operator", "-"],
+	" critical\r\n",
+
+	["annotation", [
+		"@shape",
+		["punctuation", "("],
+		"Emb",
+		["punctuation", ")"]
+	]],
+
+	["annotation", [
+		"@key",
+		["punctuation", "("],
+		["string", ["\"name\""]],
+		["punctuation", ","],
+		["number", "42"],
+		["punctuation", ")"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for safety/effect annotations.

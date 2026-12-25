@@ -1,0 +1,38 @@
+"hello"
+"esc \" quote \ slash"
+f"value: {x} and {y + 1}"
+r"raw \ string"
+r#"raw "quoted" text"#
+
+----------------------------------------------------
+
+[
+	["string", ["\"hello\""]],
+	["string", [
+		"\"esc ",
+		["escape", "\\\""],
+		" quote \\ slash\""
+	]],
+	["fstring", [
+		"f\"value: ",
+		["interpolation", [
+			["punctuation", "{"],
+			"x",
+			["punctuation", "}"]
+		]],
+		" and ",
+		["interpolation", [
+			["punctuation", "{"],
+			"y + ",
+			["number", "1"],
+			["punctuation", "}"]
+		]],
+		"\""
+	]],
+	["raw-string", "r\"raw \\ string\""],
+	["raw-string", "r#\"raw \"quoted\" text\"#"]
+]
+
+----------------------------------------------------
+
+Checks for plain, f-, raw and raw-hash strings.

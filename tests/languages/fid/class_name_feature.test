@@ -1,0 +1,19 @@
+Vec::new
+Option::Some
+compiler::ir::parse
+Shape
+Result
+
+----------------------------------------------------
+
+[
+	["class-name", "Vec::new"],
+	["class-name", "Option::Some"],
+	"\r\ncompiler", ["operator", "::"], "ir", ["operator", "::"], "parse\r\n",
+	["class-name", "Shape"],
+	["class-name", "Result"]
+]
+
+----------------------------------------------------
+
+Checks for type names and module paths.
