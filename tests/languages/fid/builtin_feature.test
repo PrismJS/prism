@@ -1,0 +1,61 @@
+true
+false
+i8
+i16
+i32
+i64
+i128
+isize
+u8
+u16
+u32
+u64
+u128
+usize
+f32
+f64
+bool
+str
+void
+print
+println
+print_int
+print_float
+print_str
+assert
+assert_eq
+
+----------------------------------------------------
+
+[
+	["builtin", "true"],
+	["builtin", "false"],
+	["builtin", "i8"],
+	["builtin", "i16"],
+	["builtin", "i32"],
+	["builtin", "i64"],
+	["builtin", "i128"],
+	["builtin", "isize"],
+	["builtin", "u8"],
+	["builtin", "u16"],
+	["builtin", "u32"],
+	["builtin", "u64"],
+	["builtin", "u128"],
+	["builtin", "usize"],
+	["builtin", "f32"],
+	["builtin", "f64"],
+	["builtin", "bool"],
+	["builtin", "str"],
+	["keyword", "void"],
+	["builtin", "print"],
+	["builtin", "println"],
+	["builtin", "print_int"],
+	["builtin", "print_float"],
+	["builtin", "print_str"],
+	["builtin", "assert"],
+	["builtin", "assert_eq"]
+]
+
+----------------------------------------------------
+
+Checks for all builtins and primitive types.

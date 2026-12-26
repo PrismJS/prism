@@ -469,6 +469,13 @@
 			"title": "False",
 			"owner": "edukisto"
 		},
+		"fid": {
+			"title": "Fid",
+			"aliasTitles": {
+				"fides": "Fides"
+			},
+			"owner": "mehdi-berel"
+		},
 		"firestore-security-rules": {
 			"title": "Firestore security rules",
 			"owner": "RunDevelopment"
