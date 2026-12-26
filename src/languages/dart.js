@@ -27,9 +27,13 @@ export default {
 			},
 		};
 
+		// https://dart.dev/language/built-in-types
+		const builtinType = /\b(?:bool|double|int|num)\b/;
+
 		return {
 			'class-name': [
 				className,
+				builtinType,
 				{
 					// variables and parameters
 					// this to support class names (or generic parameters) which do not contain a lower case letter (also works for methods)
@@ -75,7 +79,7 @@ export default {
 						pattern:
 							/<(?:[\w\s,.&?]|<(?:[\w\s,.&?]|<(?:[\w\s,.&?]|<[\w\s,.&?]*>)*>)*>)*>/,
 						inside: {
-							'class-name': className,
+							'class-name': [className, builtinType],
 							'keyword': keywords,
 							'punctuation': /[<>(),.:]/,
 							'operator': /[?&|]/,
