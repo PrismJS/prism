@@ -30,6 +30,12 @@ café.1
 café1
 is.Inf
 foo.NaN
+Info
+Inf.1
+Infα
+NaNtxt
+NaN.1
+NaNα
 
 ----------------------------------------------------
 
@@ -59,7 +65,7 @@ foo.NaN
 	["number", "1."],
 	["number", "1e2L"],
 	["number", ".5i"],
-	"\r\n1p2\r\nfoo.1\r\nv1.2\r\ncafé.1\r\ncafé1\r\nis.Inf\r\nfoo.NaN"
+	"\r\n1p2\r\nfoo.1\r\nv1.2\r\ncafé.1\r\ncafé1\r\nis.Inf\r\nfoo.NaN\r\nInfo\r\nInf.1\r\nInfα\r\nNaNtxt\r\nNaN.1\r\nNaNα"
 ]
 
 ----------------------------------------------------
