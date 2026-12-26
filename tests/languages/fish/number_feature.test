@@ -1,0 +1,63 @@
+echo 1 42 3.14 0xFF 0x1f 007
+math 1 + 2; seq 1 10
+test $x -gt 5; sleep 0.5; head --lines=3
+seq 3|cat; sleep 1&
+echo (math 2 3)
+echo v2 file1.txt 10.0.0.1 5m 1.2.3 1e5 2x 0xZZ a1 1- 3..5 1,2
+
+----------------------------------------------------
+
+[
+	["builtin", "echo"],
+	["number", "1"],
+	["number", "42"],
+	["number", "3.14"],
+	["number", "0xFF"],
+	["number", "0x1f"],
+	["number", "007"],
+
+	["builtin", "math"],
+	["number", "1"],
+	" + ",
+	["number", "2"],
+	["punctuation", ";"],
+	["function", "seq"],
+	["number", "1"],
+	["number", "10"],
+
+	["builtin", "test"],
+	["variable", "$x"],
+	["parameter", "-gt"],
+	["number", "5"],
+	["punctuation", ";"],
+	["function", "sleep"],
+	["number", "0.5"],
+	["punctuation", ";"],
+	["function", "head"],
+	["parameter", "--lines"],
+	"=",
+	["number", "3"],
+
+	["function", "seq"],
+	["number", "3"],
+	["operator", "|"],
+	["function", "cat"],
+	["punctuation", ";"],
+	["function", "sleep"],
+	["number", "1"],
+	["operator", "&"],
+
+	["builtin", "echo"],
+	["punctuation", "("],
+	["builtin", "math"],
+	["number", "2"],
+	["number", "3"],
+	["punctuation", ")"],
+
+	["builtin", "echo"],
+	" v2 file1.txt 10.0.0.1 5m 1.2.3 1e5 2x 0xZZ a1 1- 3..5 1,2"
+]
+
+----------------------------------------------------
+
+Checks for numbers. Only a whole word is a number.

@@ -1,0 +1,138 @@
+echo 'single' "double" ''""
+echo 'it\'s a \\ but \n is not an escape'
+echo "say \"hi\" for \$5 \\ but \n is not an escape"
+echo 'a "double" inside' "a 'single' inside"
+echo 'two
+lines' "two
+lines"
+echo "joined \
+lines"
+echo \'not a string\' \"nor this\" \\"but this is"
+echo "$HOME/$user[1]/$$name[2][3..-1] costs 5$"
+echo "\$HOME[1] (pwd)[1] ~ {a,b} *"
+echo '$HOME $(pwd)'
+echo "a"'b'"c"
+
+----------------------------------------------------
+
+[
+	["builtin", "echo"],
+	["string", ["'single'"]],
+	["string", [
+		["double-quoted", ["\"double\""]]
+	]],
+	["string", ["''"]],
+	["string", [
+		["double-quoted", ["\"\""]]
+	]],
+
+	["builtin", "echo"],
+	["string", [
+		"'it",
+		["entity", "\\'"],
+		"s a ",
+		["entity", "\\\\"],
+		" but \\n is not an escape'"
+	]],
+
+	["builtin", "echo"],
+	["string", [
+		["double-quoted", [
+			"\"say ",
+			["entity", "\\\""],
+			"hi",
+			["entity", "\\\""],
+			" for ",
+			["entity", "\\$"],
+			"5 ",
+			["entity", "\\\\"],
+			" but \\n is not an escape\""
+		]]
+	]],
+
+	["builtin", "echo"],
+	["string", ["'a \"double\" inside'"]],
+	["string", [
+		["double-quoted", ["\"a 'single' inside\""]]
+	]],
+
+	["builtin", "echo"],
+	["string", ["'two\r\nlines'"]],
+	["string", [
+		["double-quoted", ["\"two\r\nlines\""]]
+	]],
+
+	["builtin", "echo"],
+	["string", [
+		["double-quoted", [
+			"\"joined ",
+			["entity", "\\\r\n"],
+			"lines\""
+		]]
+	]],
+
+	["builtin", "echo"],
+	["entity", "\\'"],
+	"not a string",
+	["entity", "\\'"],
+	["entity", "\\\""],
+	"nor this",
+	["entity", "\\\""],
+	["entity", "\\\\"],
+	["string", [
+		["double-quoted", ["\"but this is\""]]
+	]],
+
+	["builtin", "echo"],
+	["string", [
+		["double-quoted", [
+			"\"",
+			["variable", "$HOME"],
+			"/",
+			["variable", "$user"],
+			["index", [
+				["punctuation", "["],
+				["number", "1"],
+				["punctuation", "]"]
+			]],
+			"/",
+			["variable", "$$name"],
+			["index", [
+				["punctuation", "["],
+				["number", "2"],
+				["punctuation", "]"],
+				["punctuation", "["],
+				["number", "3"],
+				["operator", ".."],
+				["number", "-1"],
+				["punctuation", "]"]
+			]],
+			" costs 5$\""
+		]]
+	]],
+
+	["builtin", "echo"],
+	["string", [
+		["double-quoted", [
+			"\"",
+			["entity", "\\$"],
+			"HOME[1] (pwd)[1] ~ {a,b} *\""
+		]]
+	]],
+
+	["builtin", "echo"],
+	["string", ["'$HOME $(pwd)'"]],
+
+	["builtin", "echo"],
+	["string", [
+		["double-quoted", ["\"a\""]]
+	]],
+	["string", ["'b'"]],
+	["string", [
+		["double-quoted", ["\"c\""]]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for strings. Single quotes expand nothing and have the escapes `\'` and `\\`. Double quotes expand variables and `$(…)`, and have the escapes `\"`, `\$`, `\\` and a backslash before a line break.

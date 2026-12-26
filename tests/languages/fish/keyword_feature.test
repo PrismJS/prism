@@ -1,0 +1,152 @@
+if true; else if false; else; end
+for x in a b c; break; end
+while read -l line; continue; end
+switch $x; case a; case '*'; end
+function f; return 1; end
+begin; end
+foo; and bar; or baz; not qux
+time sleep 1
+command ls; builtin cd; exec fish
+command -q git; builtin -n; exec -h
+echo if for in end and or not while switch case function begin else time command
+echo-if for-x end.txt iffy ending a-end
+if true;end|cat; begin;end>out; (begin;end)&
+for in in in in; end
+for x  in a; end; forx y in z
+
+----------------------------------------------------
+
+[
+	["keyword", "if"],
+	["boolean", "true"],
+	["punctuation", ";"],
+	["keyword", "else"],
+	["keyword", "if"],
+	["boolean", "false"],
+	["punctuation", ";"],
+	["keyword", "else"],
+	["punctuation", ";"],
+	["keyword", "end"],
+
+	["keyword", "for"],
+	" x ",
+	["keyword", "in"],
+	" a b c",
+	["punctuation", ";"],
+	["builtin", "break"],
+	["punctuation", ";"],
+	["keyword", "end"],
+
+	["keyword", "while"],
+	["builtin", "read"],
+	["parameter", "-l"],
+	" line",
+	["punctuation", ";"],
+	["builtin", "continue"],
+	["punctuation", ";"],
+	["keyword", "end"],
+
+	["keyword", "switch"],
+	["variable", "$x"],
+	["punctuation", ";"],
+	["keyword", "case"],
+	" a",
+	["punctuation", ";"],
+	["keyword", "case"],
+	["string", ["'*'"]],
+	["punctuation", ";"],
+	["keyword", "end"],
+
+	["keyword", "function"],
+	["function-name", "f"],
+	["punctuation", ";"],
+	["builtin", "return"],
+	["number", "1"],
+	["punctuation", ";"],
+	["keyword", "end"],
+
+	["keyword", "begin"],
+	["punctuation", ";"],
+	["keyword", "end"],
+
+	["function", "foo"],
+	["punctuation", ";"],
+	["keyword", "and"],
+	["function", "bar"],
+	["punctuation", ";"],
+	["keyword", "or"],
+	["function", "baz"],
+	["punctuation", ";"],
+	["keyword", "not"],
+	["function", "qux"],
+
+	["keyword", "time"],
+	["function", "sleep"],
+	["number", "1"],
+
+	["keyword", "command"],
+	["function", "ls"],
+	["punctuation", ";"],
+	["keyword", "builtin"],
+	["builtin", "cd"],
+	["punctuation", ";"],
+	["keyword", "exec"],
+	["function", "fish"],
+
+	["builtin", "command"],
+	["parameter", "-q"],
+	" git",
+	["punctuation", ";"],
+	["builtin", "builtin"],
+	["parameter", "-n"],
+	["punctuation", ";"],
+	["builtin", "exec"],
+	["parameter", "-h"],
+
+	["builtin", "echo"],
+	" if for in end and or not while switch case function begin else time command\r\n",
+
+	["function", "echo-if"],
+	" for-x end.txt iffy ending a-end\r\n",
+
+	["keyword", "if"],
+	["boolean", "true"],
+	["punctuation", ";"],
+	["keyword", "end"],
+	["operator", "|"],
+	["function", "cat"],
+	["punctuation", ";"],
+	["keyword", "begin"],
+	["punctuation", ";"],
+	["keyword", "end"],
+	["operator", [">"]],
+	"out",
+	["punctuation", ";"],
+	["punctuation", "("],
+	["keyword", "begin"],
+	["punctuation", ";"],
+	["keyword", "end"],
+	["punctuation", ")"],
+	["operator", "&"],
+
+	["keyword", "for"],
+	" in ",
+	["keyword", "in"],
+	" in in",
+	["punctuation", ";"],
+	["keyword", "end"],
+
+	["keyword", "for"],
+	" x  ",
+	["keyword", "in"],
+	" a",
+	["punctuation", ";"],
+	["keyword", "end"],
+	["punctuation", ";"],
+	["function", "forx"],
+	" y in z"
+]
+
+----------------------------------------------------
+
+Checks for keywords. A word is a keyword only where a command can start, and `in` only after `for` and its variable. `builtin`, `command` and `exec` are commands when an option follows.

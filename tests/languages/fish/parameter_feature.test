@@ -1,0 +1,82 @@
+ls -l -a1 --all --human-readable -?
+set -gx --path --export
+grep --color=auto --max-count=5 -e pattern
+set -q -- $argv
+string match -q -- -h $argv
+echo - a-b --x--y --- --
+echo $x-y "str"-z (cmd)-w \-n {-a,-b}
+echo (count -h)
+
+----------------------------------------------------
+
+[
+	["function", "ls"],
+	["parameter", "-l"],
+	["parameter", "-a1"],
+	["parameter", "--all"],
+	["parameter", "--human-readable"],
+	["parameter", "-?"],
+
+	["builtin", "set"],
+	["parameter", "-gx"],
+	["parameter", "--path"],
+	["parameter", "--export"],
+
+	["function", "grep"],
+	["parameter", "--color"],
+	"=auto ",
+	["parameter", "--max-count"],
+	"=",
+	["number", "5"],
+	["parameter", "-e"],
+	" pattern\r\n",
+
+	["builtin", "set"],
+	["parameter", "-q"],
+	["parameter", "--"],
+	["variable", "$argv"],
+
+	["builtin", "string"],
+	" match ",
+	["parameter", "-q"],
+	["parameter", "--"],
+	" -h ",
+	["variable", "$argv"],
+
+	["builtin", "echo"],
+	" - a-b ",
+	["parameter", "--x--y"],
+	["parameter", "---"],
+	["parameter", "--"],
+
+	["builtin", "echo"],
+	["variable", "$x"],
+	"-y ",
+	["string", [
+		["double-quoted", ["\"str\""]]
+	]],
+	"-z ",
+	["punctuation", "("],
+	["function", "cmd"],
+	["punctuation", ")"],
+	"-w ",
+	["entity", "\\-"],
+	"n ",
+	["brace-expansion", [
+		["punctuation", "{"],
+		"-a",
+		["punctuation", ","],
+		"-b",
+		["punctuation", "}"]
+	]],
+
+	["builtin", "echo"],
+	["punctuation", "("],
+	["builtin", "count"],
+	["parameter", "-h"],
+	["punctuation", ")"]
+]
+
+----------------------------------------------------
+
+Checks for options. A lone `--` ends the options, so the word after it is not one.

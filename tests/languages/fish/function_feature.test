@@ -1,0 +1,284 @@
+ls
+git status
+/usr/bin/env fish
+./configure --prefix=/usr
+~/bin/tool
+g++ -o a a.cpp
+ls; pwd;date
+cat foo.txt | head | sort |uniq
+make && make install || echo failed
+sleep 5 & wait
+set -l results (service $service_name -v 2>| string match -r '\\[(.*)\\]\\((.*)\\)')
+set -l __hostnamectl_version $(hostnamectl --version &| string match -rg 'systemd (\d+).*')
+echo (ls) $(pwd)
+if ls; else if pwd; end
+while sleep 1; and not date; or begin uptime; end; end
+time sleep 1; command ls; builtin cd; exec fish
+if ! uname | string match -irq bsd
+else if not command git status
+PULUMI_SKIP_UPDATE_CHECK=true pulumi completion fish | source
+MANPAGER=cat WHATISPAGER=cat if test "$argv[1]" = command
+or { set -q KONSOLE_VERSION && printf %s\n Konsole 22 03 }
+{echo hello, && echo world}
+__fish_config_files --user-dir=(__fish_theme_dir) \
+    themes .theme $argv
+echo ls pwd; echo a&b c >&2 d
+echo \; ls \| pwd \( date \& uname \\; id
+$EDITOR foo; "my cmd" arg; foo"bar" x; a=b; -x y; a*b c
+
+----------------------------------------------------
+
+[
+	["function", "ls"],
+
+	["function", "git"],
+	" status\r\n",
+
+	["function", "/usr/bin/env"],
+	" fish\r\n",
+
+	["function", "./configure"],
+	["parameter", "--prefix"],
+	"=/usr\r\n",
+
+	["function", "~/bin/tool"],
+
+	["function", "g++"],
+	["parameter", "-o"],
+	" a a.cpp\r\n",
+
+	["function", "ls"],
+	["punctuation", ";"],
+	["builtin", "pwd"],
+	["punctuation", ";"],
+	["function", "date"],
+
+	["function", "cat"],
+	" foo.txt ",
+	["operator", "|"],
+	["function", "head"],
+	["operator", "|"],
+	["function", "sort"],
+	["operator", "|"],
+	["function", "uniq"],
+
+	["function", "make"],
+	["operator", "&&"],
+	["function", "make"],
+	" install ",
+	["operator", "||"],
+	["builtin", "echo"],
+	" failed\r\n",
+
+	["function", "sleep"],
+	["number", "5"],
+	["operator", "&"],
+	["builtin", "wait"],
+
+	["builtin", "set"],
+	["parameter", "-l"],
+	" results ",
+	["punctuation", "("],
+	["function", "service"],
+	["variable", "$service_name"],
+	["parameter", "-v"],
+	["operator", [
+		["file-descriptor", "2"],
+		">|"
+	]],
+	["builtin", "string"],
+	" match ",
+	["parameter", "-r"],
+	["string", [
+		"'",
+		["entity", "\\\\"],
+		"[(.*)",
+		["entity", "\\\\"],
+		"]",
+		["entity", "\\\\"],
+		"((.*)",
+		["entity", "\\\\"],
+		")'"
+	]],
+	["punctuation", ")"],
+
+	["builtin", "set"],
+	["parameter", "-l"],
+	" __hostnamectl_version ",
+	["punctuation", "$("],
+	["function", "hostnamectl"],
+	["parameter", "--version"],
+	["operator", "&|"],
+	["builtin", "string"],
+	" match ",
+	["parameter", "-rg"],
+	["string", ["'systemd (\\d+).*'"]],
+	["punctuation", ")"],
+
+	["builtin", "echo"],
+	["punctuation", "("],
+	["function", "ls"],
+	["punctuation", ")"],
+	["punctuation", "$("],
+	["builtin", "pwd"],
+	["punctuation", ")"],
+
+	["keyword", "if"],
+	["function", "ls"],
+	["punctuation", ";"],
+	["keyword", "else"],
+	["keyword", "if"],
+	["builtin", "pwd"],
+	["punctuation", ";"],
+	["keyword", "end"],
+
+	["keyword", "while"],
+	["function", "sleep"],
+	["number", "1"],
+	["punctuation", ";"],
+	["keyword", "and"],
+	["keyword", "not"],
+	["function", "date"],
+	["punctuation", ";"],
+	["keyword", "or"],
+	["keyword", "begin"],
+	["function", "uptime"],
+	["punctuation", ";"],
+	["keyword", "end"],
+	["punctuation", ";"],
+	["keyword", "end"],
+
+	["keyword", "time"],
+	["function", "sleep"],
+	["number", "1"],
+	["punctuation", ";"],
+	["keyword", "command"],
+	["function", "ls"],
+	["punctuation", ";"],
+	["keyword", "builtin"],
+	["builtin", "cd"],
+	["punctuation", ";"],
+	["keyword", "exec"],
+	["function", "fish"],
+
+	["keyword", "if"],
+	["operator", "!"],
+	["function", "uname"],
+	["operator", "|"],
+	["builtin", "string"],
+	" match ",
+	["parameter", "-irq"],
+	" bsd\r\n",
+
+	["keyword", "else"],
+	["keyword", "if"],
+	["keyword", "not"],
+	["keyword", "command"],
+	["function", "git"],
+	" status\r\nPULUMI_SKIP_UPDATE_CHECK=true ",
+	["function", "pulumi"],
+	" completion fish ",
+	["operator", "|"],
+	["builtin", "source"],
+
+	"\r\nMANPAGER=cat WHATISPAGER=cat ",
+	["keyword", "if"],
+	["builtin", "test"],
+	["string", [
+		["double-quoted", [
+			"\"",
+			["variable", "$argv"],
+			["index", [
+				["punctuation", "["],
+				["number", "1"],
+				["punctuation", "]"]
+			]],
+			"\""
+		]]
+	]],
+	" = command\r\n",
+
+	["keyword", "or"],
+	["punctuation", "{"],
+	["builtin", "set"],
+	["parameter", "-q"],
+	" KONSOLE_VERSION ",
+	["operator", "&&"],
+	["builtin", "printf"],
+	" %s",
+	["entity", "\\n"],
+	" Konsole ",
+	["number", "22"],
+	["number", "03"],
+	["punctuation", "}"],
+
+	["punctuation", "{"],
+	["builtin", "echo"],
+	" hello, ",
+	["operator", "&&"],
+	["builtin", "echo"],
+	" world",
+	["punctuation", "}"],
+
+	["function", "__fish_config_files"],
+	["parameter", "--user-dir"],
+	"=",
+	["punctuation", "("],
+	["function", "__fish_theme_dir"],
+	["punctuation", ")"],
+	["punctuation", "\\"],
+
+	"\r\n    themes .theme ",
+	["variable", "$argv"],
+
+	["builtin", "echo"],
+	" ls pwd",
+	["punctuation", ";"],
+	["builtin", "echo"],
+	" a&b c ",
+	["operator", [
+		">&",
+		["file-descriptor", "2"]
+	]],
+	" d\r\n",
+
+	["builtin", "echo"],
+	["entity", "\\;"],
+	" ls ",
+	["entity", "\\|"],
+	" pwd ",
+	["entity", "\\("],
+	" date ",
+	["entity", "\\&"],
+	" uname ",
+	["entity", "\\\\"],
+	["punctuation", ";"],
+	["function", "id"],
+
+	["variable", "$EDITOR"],
+	" foo",
+	["punctuation", ";"],
+	["string", [
+		["double-quoted", ["\"my cmd\""]]
+	]],
+	" arg",
+	["punctuation", ";"],
+	" foo",
+	["string", [
+		["double-quoted", ["\"bar\""]]
+	]],
+	" x",
+	["punctuation", ";"],
+	" a=b",
+	["punctuation", ";"],
+	["parameter", "-x"],
+	" y",
+	["punctuation", ";"],
+	" a",
+	["operator", "*"],
+	"b c"
+]
+
+----------------------------------------------------
+
+Checks for commands: the first word of a statement, also after keywords that take a statement, variable overrides and the `{` of a compound statement. Words after a line continuation or an escaped separator are not commands.
