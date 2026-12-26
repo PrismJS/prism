@@ -3,7 +3,10 @@ export default {
 	id: 'nim',
 	grammar: {
 		'comment': {
-			pattern: /#.*/,
+			// https://nim-lang.org/docs/manual.html#lexical-analysis-multiline-comments
+			// Multi-line comments can be nested, we support one level of nesting
+			pattern:
+				/##\[(?:[^#\]]|#(?!#\[)|\](?!##)|##\[(?:[^\]]|\](?!##))*\]##)*\]##|#\[(?:[^#\]]|#(?!\[)|\](?!#)|#\[(?:[^\]]|\](?!#))*\]#)*\]#|#.*/,
 			greedy: true,
 		},
 		'string': {
