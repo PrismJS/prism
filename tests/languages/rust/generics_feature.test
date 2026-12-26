@@ -1,0 +1,161 @@
+let a: Vec<u8> = f::<u8>();
+Vec<Option<Vec<[u8; 4]>>>
+struct Buffer<'a, const N: usize>(&'a [u8; N]);
+Buffer::<'static, 4>
+
+a < b && c > d;
+a<b || c>d;
+A<=B;
+A<<B>> 1;
+LIMIT<value >> 1;
+(LOW<x, y> 0);
+(A<x) & (y> z);
+y >>= 2;
+r#"Vec<u8> f::<u8>()"#
+
+----------------------------------------------------
+
+[
+	["keyword", "let"],
+	" a",
+	["punctuation", ":"],
+	["class-name", "Vec"],
+	["generics", [
+		["punctuation", "<"],
+		["keyword", "u8"],
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	["function", "f"],
+	["punctuation", "::"],
+	["generics", [
+		["punctuation", "<"],
+		["keyword", "u8"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["class-name", "Vec"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "Option"],
+		["generics", [
+			["punctuation", "<"],
+			["class-name", "Vec"],
+			["generics", [
+				["punctuation", "<"],
+				["punctuation", "["],
+				["keyword", "u8"],
+				["punctuation", ";"],
+				["number", "4"],
+				["punctuation", "]"],
+				["punctuation", ">"]
+			]],
+			["punctuation", ">"]
+		]],
+		["punctuation", ">"]
+	]],
+
+	["keyword", "struct"],
+	["type-definition", "Buffer"],
+	["generics", [
+		["punctuation", "<"],
+		["lifetime-annotation", "'a"],
+		["punctuation", ","],
+		["keyword", "const"],
+		["class-name", "N"],
+		["punctuation", ":"],
+		["keyword", "usize"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	["operator", "&"],
+	["lifetime-annotation", "'a"],
+	["punctuation", "["],
+	["keyword", "u8"],
+	["punctuation", ";"],
+	["class-name", "N"],
+	["punctuation", "]"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["class-name", "Buffer"],
+	["punctuation", "::"],
+	["generics", [
+		["punctuation", "<"],
+		["lifetime-annotation", "'static"],
+		["punctuation", ","],
+		["number", "4"],
+		["punctuation", ">"]
+	]],
+
+	"\r\n\r\na ",
+	["operator", "<"],
+	" b ",
+	["operator", "&&"],
+	" c ",
+	["operator", ">"],
+	" d",
+	["punctuation", ";"],
+
+	"\r\na",
+	["operator", "<"],
+	"b ",
+	["operator", "||"],
+	" c",
+	["operator", ">"],
+	"d",
+	["punctuation", ";"],
+
+	["class-name", "A"],
+	["operator", "<="],
+	["class-name", "B"],
+	["punctuation", ";"],
+
+	["class-name", "A"],
+	["operator", "<<"],
+	["class-name", "B"],
+	["operator", ">>"],
+	["number", "1"],
+	["punctuation", ";"],
+
+	["constant", "LIMIT"],
+	["operator", "<"],
+	"value ",
+	["operator", ">>"],
+	["number", "1"],
+	["punctuation", ";"],
+
+	["punctuation", "("],
+	["constant", "LOW"],
+	["operator", "<"],
+	"x",
+	["punctuation", ","],
+	" y",
+	["operator", ">"],
+	["number", "0"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["punctuation", "("],
+	["class-name", "A"],
+	["operator", "<"],
+	"x",
+	["punctuation", ")"],
+	["operator", "&"],
+	["punctuation", "("],
+	"y",
+	["operator", ">"],
+	" z",
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	"\r\ny ",
+	["operator", ">>="],
+	["number", "2"],
+	["punctuation", ";"],
+
+	["string", "r#\"Vec<u8> f::<u8>()\"#"]
+]
