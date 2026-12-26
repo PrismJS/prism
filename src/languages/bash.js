@@ -149,16 +149,15 @@ export default {
 				// “Normal” string
 				{
 					// https://www.gnu.org/software/bash/manual/html_node/Double-Quotes.html
+					// Real lookbehinds also see the text before an earlier token, so in `'a'"b"` the `"` right after a string still starts one.
 					pattern:
-						/(^|[^\\](?:\\\\)*)"(?:\\[\s\S]|\$\([^)]+\)|\$(?!\()|`[^`]+`|[^"\\`$])*"/,
-					lookbehind: true,
+						/(?<=(?:^|[^\\])(?:\\\\)*)"(?:\\[\s\S]|\$\([^)]+\)|\$(?!\()|`[^`]+`|[^"\\`$])*"/,
 					greedy: true,
 					inside: insideString,
 				},
 				{
 					// https://www.gnu.org/software/bash/manual/html_node/Single-Quotes.html
-					pattern: /(^|[^$\\])'[^']*'/,
-					lookbehind: true,
+					pattern: /(?<![$\\])'[^']*'/,
 					greedy: true,
 				},
 				{
