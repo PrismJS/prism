@@ -1,11 +1,19 @@
 "
 " Foobar
+" Don't use Vi mode, it's old
+	" say "hi"
+set ruler " don't hide it
 
 ----------------------------------------------------
 
 [
 	["comment", "\""],
-	["comment", "\" Foobar"]
+	["comment", "\" Foobar"],
+	["comment", "\" Don't use Vi mode, it's old"],
+	["comment", "\" say \"hi\""],
+	["keyword", "set"],
+	["builtin", "ruler"],
+	["eol-comment", "\" don't hide it"]
 ]
 
 ----------------------------------------------------
