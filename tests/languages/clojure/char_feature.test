@@ -1,0 +1,64 @@
+\a \newline \u0041 \o377
+\" \; \\ \( \) \, \% \é
+
+(str/split s #"\"" \" "x") ; comment
+(case c \; "semicolon" \" "quote" \\ "backslash") ; \" "x"
+["a \" ; b" \"] ; comment
+[\{ \} \[\]]
+
+----------------------------------------------------
+
+[
+	["char", "\\a"],
+	["char", "\\newline"],
+	["char", "\\u0041"],
+	["char", "\\o377"],
+
+	["char", "\\\""],
+	["char", "\\;"],
+	["char", "\\\\"],
+	["char", "\\("],
+	["char", "\\)"],
+	["char", "\\,"],
+	["char", "\\%"],
+	["char", "\\é"],
+
+	["punctuation", "("],
+	["function", "str/split"],
+	" s ",
+	["operator", "#"],
+	["string", "\"\\\"\""],
+	["char", "\\\""],
+	["string", "\"x\""],
+	["punctuation", ")"],
+	["comment", "; comment"],
+
+	["punctuation", "("],
+	["function", "case"],
+	" c ",
+	["char", "\\;"],
+	["string", "\"semicolon\""],
+	["char", "\\\""],
+	["string", "\"quote\""],
+	["char", "\\\\"],
+	["string", "\"backslash\""],
+	["punctuation", ")"],
+	["comment", "; \\\" \"x\""],
+
+	["punctuation", "["],
+	["string", "\"a \\\" ; b\""],
+	["char", "\\\""],
+	["punctuation", "]"],
+	["comment", "; comment"],
+
+	["punctuation", "["],
+	["char", "\\{"],
+	["char", "\\}"],
+	["char", "\\["],
+	["char", "\\]"],
+	["punctuation", "]"]
+]
+
+----------------------------------------------------
+
+Checks for character literals. Quotes and semicolons in them must not start a string or a comment.
