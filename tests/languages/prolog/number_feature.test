@@ -1,13 +1,35 @@
 42
 3.14159
 0
+0'a
+0'\n
+0'\141\
+0'\x27\
+0'\\
+X is 0'% + 1 .
+X = 0'", Y = "foo".
+X = 0'\', Y = 'foo'.
+X = 0''', Y = 'foo'.
+X is 0'/*2 . /* ok */
+X is 1.0'+'2 .
 
 ----------------------------------------------------
 
 [
 	["number", "42"],
 	["number", "3.14159"],
-	["number", "0"]
+	["number", "0"],
+	["number", "0'a"],
+	["number", "0'\\n"],
+	["number", "0'\\141\\"],
+	["number", "0'\\x27\\"],
+	["number", "0'\\\\"],
+	"\r\nX ", ["operator", "is"], ["number", "0'%"], ["operator", "+"], ["number", "1"], ["operator", "."],
+	"\r\nX ", ["operator", "="], ["number", "0'\""], ["punctuation", ","], " Y ", ["operator", "="], ["string", "\"foo\""], ["operator", "."],
+	"\r\nX ", ["operator", "="], ["number", "0'\\'"], ["punctuation", ","], " Y ", ["operator", "="], ["string", "'foo'"], ["operator", "."],
+	"\r\nX ", ["operator", "="], ["number", "0'''"], ["punctuation", ","], " Y ", ["operator", "="], ["string", "'foo'"], ["operator", "."],
+	"\r\nX ", ["operator", "is"], ["number", "0'/"], ["operator", "*"], ["number", "2"], ["operator", "."], ["comment", "/* ok */"],
+	"\r\nX ", ["operator", "is"], ["number", "1.0"], ["string", "'+'"], ["number", "2"], ["operator", "."]
 ]
 
 ----------------------------------------------------
