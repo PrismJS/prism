@@ -147,6 +147,15 @@ export default {
 				},
 			},
 
+			// Before `selector`, which would take the first line of the comment as a selector.
+			// A comment that ends on its first line can be part of a selector: `a\n/* b */\n  color red`
+			'multiline-comment': {
+				pattern: /(^[ \t]*)\/\*(?!.*\*\/)[\s\S]*?(?:\*\/|(?![\s\S]))/m,
+				lookbehind: true,
+				greedy: true,
+				alias: 'comment',
+			},
+
 			// A selector can contain parentheses only as part of a pseudo-element
 			// It can span multiple lines.
 			// It must end with a comma or an accolade or have indented content.
