@@ -35,7 +35,13 @@ export default {
 					/[^\s\x00-\x08\x0e-\x1f,[\]{}\x7f-\x84\x86-\x9f\ud800-\udfff\ufffe\uffff]/
 						.source
 			);
-		const string = /"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\\\r\n]|\\.)*'/.source;
+		// https://yaml.org/spec/1.2.2/#732-single-quoted-style
+		// The only escape sequence in single-quoted strings is `''`.
+		const string =
+			/"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\r\n]|'')*'/.source +
+			'|' +
+			// `\'` is not valid, but we support it if the string could not be matched otherwise
+			/'(?:[^'\\\r\n]|\\.)*'/.source;
 
 		/**
 		 * @param {string} value
