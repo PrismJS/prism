@@ -106,8 +106,26 @@ export default {
 			},
 			'tag': RegExp(`(?<=${nodeStart}(?:${anchorOrAlias.source}[ \\t]+)?)${tag.source}`),
 			'important': RegExp(`(?<=${nodeStart})${anchorOrAlias.source}`),
-			// `-` and `:` inside a plain scalar stay text, e.g. `a-b`, `npm test -- --watch`, `hello:world`.
-			'punctuation': /---|(?<!\S)-(?=\s|$)|:(?=\s|$)|(?<=["'\]}]):|[[\]{},|>?]|\.\.\./,
+			// Indicators inside a plain scalar stay text, e.g. `a [b] c`, `a, b`, `x | y`, `a-b`, `hello:world`.
+			// The patterns run in order, so the later ones only see what the earlier ones left as text.
+			'punctuation': [
+				// A flow collection only starts where a node does.
+				RegExp(`(?<=${nodeStart})[[{]`),
+				// `,` stays text in a block plain scalar, e.g. `k: a, b` or `- a, b`.
+				// A line counts as one unless it has a `]` or `}` before any `[` or `{`, as in `{a: b, c}`, or ends with `,`.
+				// Once a `,` is matched, the rest of its line no longer looks like a block plain scalar.
+				{
+					pattern: RegExp(
+						`((?:^|[\\r\\n])(?![ \\t]*(?:[-?:][ \\t]+)+(?:[^\\s\\-?:,[\\]{}#&*!|>'"%@\`]|[-?:]\\S)(?![^\\r\\n[{]*[\\]}])(?![^\\r\\n]*,[ \\t]*(?:$|[\\r\\n])))[^\\r\\n,]*),`
+					),
+					lookbehind: true,
+				},
+				// Any `[` or `{` left at this point is text, and so is the `]` or `}` that closes it.
+				/(?<!\[[^\r\n[\]{}]*)\]|(?<!\{[^\r\n[\]{}]*)\}/,
+				// Block scalars and complex keys also only start where a node does.
+				RegExp(`(?<=${nodeStart})(?:[|>]|\\?(?=\\s|$))`),
+				/---|(?<!\S)-(?=\s|$)|:(?=\s|$)|(?<=["'\]}]):|\.\.\./,
+			],
 		};
 	},
 };

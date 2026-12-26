@@ -96,11 +96,7 @@ a{b}c: *x
 	["important", "*a"],
 	["punctuation", "]"],
 
-	"\r\na",
-	["punctuation", "{"],
-	"b",
-	["punctuation", "}"],
-	"c",
+	"\r\na{b}c",
 	["punctuation", ":"],
 	["important", "*x"],
 
