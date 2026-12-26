@@ -1,0 +1,106 @@
+"${users.joinToString { it.name }}" + "b"
+"${a.map { "${it.x}" }} $c"
+"""
+${a.map { "$it" }} "d"
+"""
+val b = "\${" + "}"
+
+----------------------------------------------------
+
+[
+	["string-literal", [
+		["string", "\""],
+		["interpolation", [
+			["interpolation-punctuation", "${"],
+			["expression", [
+				"users",
+				["punctuation", "."],
+				["function", "joinToString"],
+				["punctuation", "{"],
+				" it",
+				["punctuation", "."],
+				"name ",
+				["punctuation", "}"]
+			]],
+			["interpolation-punctuation", "}"]
+		]],
+		["string", "\""]
+	]],
+	["operator", "+"],
+	["string-literal", [
+		["string", "\"b\""]
+	]],
+
+	["string-literal", [
+		["string", "\""],
+		["interpolation", [
+			["interpolation-punctuation", "${"],
+			["expression", [
+				"a",
+				["punctuation", "."],
+				["function", "map"],
+				["punctuation", "{"],
+				["string-literal", [
+					["string", "\""],
+					["interpolation", [
+						["interpolation-punctuation", "${"],
+						["expression", [
+							"it",
+							["punctuation", "."],
+							"x"
+						]],
+						["interpolation-punctuation", "}"]
+					]],
+					["string", "\""]
+				]],
+				["punctuation", "}"]
+			]],
+			["interpolation-punctuation", "}"]
+		]],
+		["string", " "],
+		["interpolation", [
+			["interpolation-punctuation", "$"],
+			["expression", ["c"]]
+		]],
+		["string", "\""]
+	]],
+
+	["string-literal", [
+		["string", "\"\"\"\r\n"],
+		["interpolation", [
+			["interpolation-punctuation", "${"],
+			["expression", [
+				"a",
+				["punctuation", "."],
+				["function", "map"],
+				["punctuation", "{"],
+				["string-literal", [
+					["string", "\""],
+					["interpolation", [
+						["interpolation-punctuation", "$"],
+						["expression", ["it"]]
+					]],
+					["string", "\""]
+				]],
+				["punctuation", "}"]
+			]],
+			["interpolation-punctuation", "}"]
+		]],
+		["string", " \"d\"\r\n\"\"\""]
+	]],
+
+	["keyword", "val"],
+	" b ",
+	["operator", "="],
+	["string-literal", [
+		["string", "\"\\${\""]
+	]],
+	["operator", "+"],
+	["string-literal", [
+		["string", "\"}\""]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for string interpolation with nested braces.
