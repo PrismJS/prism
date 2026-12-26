@@ -102,13 +102,15 @@ self::cool::function();
 	["punctuation", ";"],
 
 	["class-name", "Result"],
-	["operator", "<"],
-	["keyword", "Self"],
-	["punctuation", ","],
-	["class-name", "D"],
-	["punctuation", "::"],
-	["class-name", "Error"],
-	["operator", ">"],
+	["generics", [
+		["punctuation", "<"],
+		["keyword", "Self"],
+		["punctuation", ","],
+		["class-name", "D"],
+		["punctuation", "::"],
+		["class-name", "Error"],
+		["punctuation", ">"]
+	]],
 
 	["keyword", "where"],
 	["class-name", "D"],
@@ -118,9 +120,11 @@ self::cool::function();
 		["punctuation", "::"]
 	]],
 	["class-name", "Deserializer"],
-	["operator", "<"],
-	["lifetime-annotation", "'de"],
-	["operator", ">"],
+	["generics", [
+		["punctuation", "<"],
+		["lifetime-annotation", "'de"],
+		["punctuation", ">"]
+	]],
 	["punctuation", ","],
 
 	["namespace", [
@@ -137,13 +141,15 @@ self::cool::function();
 	["punctuation", "."],
 	["function", "read_records"],
 	["punctuation", "::"],
-	["operator", "<"],
-	["namespace", [
-		"smol_str",
-		["punctuation", "::"]
+	["generics", [
+		["punctuation", "<"],
+		["namespace", [
+			"smol_str",
+			["punctuation", "::"]
+		]],
+		["class-name", "SmolStr"],
+		["punctuation", ">"]
 	]],
-	["class-name", "SmolStr"],
-	["operator", ">"],
 	["punctuation", "("],
 	["punctuation", ")"],
 
