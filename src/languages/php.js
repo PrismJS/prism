@@ -256,14 +256,16 @@ export default {
 			inside: 'php',
 		};
 
+		// https://www.php.net/manual/en/language.types.string.php#language.types.string.syntax.heredoc
+		// Since PHP 7.3, the closing identifier may be indented and any code may come after it.
 		const string = [
 			{
-				pattern: /<<<'([^']+)'[\r\n](?:.*[\r\n])*?\1;/,
+				pattern: /<<<'([^']+)'[\r\n](?:.*[\r\n])*?[ \t]*\1(?!\w);?/,
 				alias: 'nowdoc-string',
 				greedy: true,
 				inside: {
 					'delimiter': {
-						pattern: /^<<<'[^']+'|[a-z_]\w*;$/i,
+						pattern: /^<<<'[^']+'|[a-z_]\w*;?$/i,
 						alias: 'symbol',
 						inside: {
 							'punctuation': /^<<<'?|[';]$/,
@@ -273,12 +275,12 @@ export default {
 			},
 			{
 				pattern:
-					/<<<(?:"([^"]+)"[\r\n](?:.*[\r\n])*?\1;|([a-z_]\w*)[\r\n](?:.*[\r\n])*?\2;)/i,
+					/<<<(?:"([^"]+)"[\r\n](?:.*[\r\n])*?[ \t]*\1(?!\w);?|([A-Za-z_]\w*)[\r\n](?:.*[\r\n])*?[ \t]*\2(?!\w);?)/,
 				alias: 'heredoc-string',
 				greedy: true,
 				inside: {
 					'delimiter': {
-						pattern: /^<<<(?:"[^"]+"|[a-z_]\w*)|[a-z_]\w*;$/i,
+						pattern: /^<<<(?:"[^"]+"|[a-z_]\w*)|[a-z_]\w*;?$/i,
 						alias: 'symbol',
 						inside: {
 							'punctuation': /^<<<"?|[";]$/,
@@ -359,8 +361,10 @@ export default {
 
 		return /** @type {Grammar} */ ({
 			'php': {
+				// The lookahead in the heredoc branch makes it atomic. Otherwise, heredocs with the same identifier
+				// could be paired up in exponentially many ways.
 				pattern:
-					/<\?(?:[^"'/#]|\/(?![*/])|("|')(?:\\[\s\S]|(?!\1)[^\\])*\1|(?:\/\/|#(?!\[))(?:[^?\n\r]|\?(?!>))*(?=$|\?>|[\r\n])|#\[|\/\*(?:[^*]|\*(?!\/))*(?:\*\/|$))*?(?:\?>|$)/,
+					/<\?(?:[^"'/#<]|(?=(<<<(["']?)([A-Za-z_]\w*)\2[\r\n](?:.*[\r\n])*?[ \t]*\3(?!\w)|<))\1|\/(?![*/])|("|')(?:\\[\s\S]|(?!\4)[^\\])*\4|(?:\/\/|#(?!\[))(?:[^?\n\r]|\?(?!>))*(?=$|\?>|[\r\n])|#\[|\/\*(?:[^*]|\*(?!\/))*(?:\*\/|$))*?(?:\?>|$)/,
 				inside: php,
 			},
 			// Bare PHP without `<?` is not embedded in markup

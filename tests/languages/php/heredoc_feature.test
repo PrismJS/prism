@@ -1,0 +1,70 @@
+$values = [<<<A
+	it's $foo
+	A, <<<'B'
+	"$foo
+	B, 'c'];
+foo(<<<"SQL"
+	SQL_MODE 'a
+	  sql
+	SQL
+);
+$bar = 'baz';
+
+----------------------------------------------------
+
+[
+	["variable", "$values"],
+	["operator", "="],
+	["punctuation", "["],
+	["string", [
+		["delimiter", [
+			["punctuation", "<<<"],
+			"A"
+		]],
+
+		"\r\n\tit's ",
+		["interpolation", [
+			["variable", "$foo"]
+		]],
+
+		["delimiter", ["A"]]
+	]],
+	["punctuation", ","],
+	["string", [
+		["delimiter", [
+			["punctuation", "<<<'"],
+			"B",
+			["punctuation", "'"]
+		]],
+		"\r\n\t\"$foo\r\n\t",
+		["delimiter", ["B"]]
+	]],
+	["punctuation", ","],
+	["string", "'c'"],
+	["punctuation", "]"],
+	["punctuation", ";"],
+
+	["function", ["foo"]],
+	["punctuation", "("],
+	["string", [
+		["delimiter", [
+			["punctuation", "<<<\""],
+			"SQL",
+			["punctuation", "\""]
+		]],
+		"\r\n\tSQL_MODE 'a\r\n\t  sql\r\n\t",
+		["delimiter", ["SQL"]]
+	]],
+
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["variable", "$bar"],
+	["operator", "="],
+	["string", "'baz'"],
+	["punctuation", ";"]
+]
+
+----------------------------------------------------
+
+Checks for heredoc and nowdoc strings with an indented closing identifier and code after it.
