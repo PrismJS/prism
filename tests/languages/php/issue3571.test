@@ -1,0 +1,62 @@
+<?php
+$heredoc = <<<END
+A string with a single quote '
+END;
+$nowdoc = <<<'END'
+Not the end: ?> "
+END;
+$foo = 'bar' ?>
+<br>
+
+----------------------------------------------------
+
+[
+	["php", [
+		["delimiter", "<?php"],
+
+		["variable", "$heredoc"],
+		["operator", "="],
+		["string", [
+			["delimiter", [
+				["punctuation", "<<<"],
+				"END"
+			]],
+			"\r\nA string with a single quote '\r\n",
+			["delimiter", [
+				"END",
+				["punctuation", ";"]
+			]]
+		]],
+
+		["variable", "$nowdoc"],
+		["operator", "="],
+		["string", [
+			["delimiter", [
+				["punctuation", "<<<'"],
+				"END",
+				["punctuation", "'"]
+			]],
+			"\r\nNot the end: ?> \"\r\n",
+			["delimiter", [
+				"END",
+				["punctuation", ";"]
+			]]
+		]],
+
+		["variable", "$foo"],
+		["operator", "="],
+		["string", "'bar'"],
+		["delimiter", "?>"]
+	]],
+
+	["tag", [
+		["punctuation", "<"],
+		["tag", ["br"]],
+		["punctuation", ">"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for heredoc and nowdoc strings that contain a single quote or a closing tag, after an opening tag.
+See #3571
