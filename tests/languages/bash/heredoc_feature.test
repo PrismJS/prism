@@ -1,0 +1,71 @@
+if true; then
+	cat <<-EOF
+		it's $foo
+	EOF
+	cat <<-"EOF" > file
+		it's $foo
+	EOF
+fi
+
+cat <<'END-X' | sort
+it's $foo
+END-X
+
+cat <<END-X
+	END-X
+$foo
+END-X
+
+echo "foo"
+
+----------------------------------------------------
+
+[
+	["keyword", "if"],
+	["boolean", "true"],
+	["punctuation", ";"],
+	["keyword", "then"],
+
+	["function", "cat"],
+	["operator", ["<<-"]],
+	["string", [
+		"EOF\r\n\t\tit's ", ["variable", "$foo"],
+		"\r\n\tEOF"
+	]],
+
+	["function", "cat"],
+	["operator", ["<<-"]],
+	["string", [
+		"\"EOF\"",
+		["bash", [
+			["operator", [">"]],
+			["function", "file"]
+		]],
+
+		"\r\n\t\tit's $foo\r\n\tEOF"
+	]],
+
+	["keyword", "fi"],
+
+	["function", "cat"],
+	["operator", ["<<"]],
+	["string", [
+		"'END-X'",
+		["bash", [
+			["operator", ["|"]],
+			["function", "sort"]
+		]],
+
+		"\r\nit's $foo\r\nEND-X"
+	]],
+
+	["function", "cat"],
+	["operator", ["<<"]],
+	["string", [
+		"END-X\r\n\tEND-X\r\n",
+		["variable", "$foo"],
+		"\r\nEND-X"
+	]],
+
+	["builtin", "echo"], ["string", ["\"foo\""]]
+]
