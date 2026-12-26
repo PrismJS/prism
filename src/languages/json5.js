@@ -23,7 +23,7 @@ export default {
 				greedy: true,
 			},
 			'number':
-				/[+-]?\b(?:NaN|Infinity|0x[a-fA-F\d]+)\b|[+-]?(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:[eE][+-]?\d+\b)?/,
+				/[+-]?\b(?:NaN|Infinity|0[xX][a-fA-F\d]+)\b|[+-]?(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:[eE][+-]?\d+\b)?/,
 		};
 	},
 };
