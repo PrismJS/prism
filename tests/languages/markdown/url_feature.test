@@ -14,6 +14,7 @@ bar](http://prismjs.com)
 [foo ~~bar~~ baz](http://prismjs.com)
 [foo `bar` baz](http://prismjs.com)
 [`bar`](http://prismjs.com)
+![foo](a.png)![bar](b.png)
 
 ----------------------------------------------------
 
@@ -165,6 +166,22 @@ bar](http://prismjs.com)
 		]],
 		"](",
 		["url", "http://prismjs.com"],
+		")"
+	]],
+	["url", [
+		["operator", "!"],
+		"[",
+		["content", ["foo"]],
+		"](",
+		["url", "a.png"],
+		")"
+	]],
+	["url", [
+		["operator", "!"],
+		"[",
+		["content", ["bar"]],
+		"](",
+		["url", "b.png"],
 		")"
 	]]
 ]
