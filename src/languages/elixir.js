@@ -28,6 +28,12 @@ export default {
 				pattern: /#.*/,
 				greedy: true,
 			},
+			'char': {
+				// https://hexdocs.pm/elixir/binaries-strings-and-charlists.html#unicode-and-code-points
+				// Look-behind prevents matching names that end with a question mark, e.g. `valid?("x")`
+				pattern: /(?<![\w\x80-\uFFFF])\?\\?./u,
+				greedy: true,
+			},
 			// ~r"""foo""" (multi-line), ~r'''foo''' (multi-line), ~r/foo/, ~r|foo|, ~r"foo", ~r'foo', ~r(foo), ~r[foo], ~r{foo}, ~r<foo>
 			'regex': {
 				pattern:
