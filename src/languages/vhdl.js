@@ -2,7 +2,10 @@
 export default {
 	id: 'vhdl',
 	grammar: {
-		'comment': /--.+/,
+		'comment': {
+			pattern: /--.+|\/\*[\s\S]*?\*\//,
+			greedy: true,
+		},
 		// support for all logic vectors
 		'vhdl-vectors': {
 			'pattern': /\b[oxb]"[\da-f_]+"|"[01uxzwlh-]+"/i,
@@ -13,7 +16,10 @@ export default {
 			pattern: /"\S+?"(?=\()/,
 			alias: 'function',
 		},
-		'string': /"(?:[^\\"\r\n]|\\(?:\r\n|[\s\S]))*"/,
+		'string': {
+			pattern: /"(?:[^\\"\r\n]|\\(?:\r\n|[\s\S]))*"/,
+			greedy: true,
+		},
 		'attribute': {
 			pattern: /\b'\w+/,
 			alias: 'attr-name',
