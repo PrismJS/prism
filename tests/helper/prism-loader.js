@@ -1,6 +1,6 @@
 import { readdirSync } from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import { JSDOM } from 'jsdom';
 import { Prism } from '../../src/core/prism.js';
 import { isNonNull, lazy, noop } from '../../src/shared/util.js';
@@ -35,12 +35,12 @@ export const getComponentIds = lazy(() => [...getLanguageIds(), ...getPluginIds(
 async function getComponentUncached (id) {
 	if (getPluginIds().includes(id)) {
 		const file = path.join(SRC_DIR, 'plugins', id, `${id}.js`);
-		const exports = await import(file);
+		const exports = await import(pathToFileURL(file).href);
 		return exports.default;
 	}
 	else {
 		const file = path.join(SRC_DIR, 'languages', `${id}.js`);
-		const exports = await import(file);
+		const exports = await import(pathToFileURL(file).href);
 		return exports.default;
 	}
 }
