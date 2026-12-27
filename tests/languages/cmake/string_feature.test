@@ -5,12 +5,19 @@ line
 string"
 "${VAR}with${BAR}"
 "${FOO} with ${BAR}"
+set(x [[ "foo" # ${bar}
+]] y)
+set(x [=[ foo ]] bar ]=])
+set(x "foo [[ bar" "]]")
+set(x a[[b]])
 
 ----------------------------------------------------
 
 [
 	["string", ["\"This is a string\""]],
+
 	["string", ["\"This is \r\nmulti\r\nline\r\nstring\""]],
+
 	["string", [
 		"\"",
 		["interpolation", [
@@ -26,6 +33,7 @@ string"
 		]],
 		"\""
 	]],
+
 	["string", [
 		"\"",
 		["interpolation", [
@@ -40,7 +48,32 @@ string"
 			["punctuation", "}"]
 		]],
 		"\""
-	]]
+	]],
+
+	["keyword", "set"],
+	["punctuation", "("],
+	"x ",
+	["string", "[[ \"foo\" # ${bar}\r\n]]"],
+	" y",
+	["punctuation", ")"],
+
+	["keyword", "set"],
+	["punctuation", "("],
+	"x ",
+	["string", "[=[ foo ]] bar ]=]"],
+	["punctuation", ")"],
+
+	["keyword", "set"],
+	["punctuation", "("],
+	"x ",
+	["string", ["\"foo [[ bar\""]],
+	["string", ["\"]]\""]],
+	["punctuation", ")"],
+
+	["keyword", "set"],
+	["punctuation", "("],
+	"x a[[b]]",
+	["punctuation", ")"]
 ]
 
 ----------------------------------------------------
