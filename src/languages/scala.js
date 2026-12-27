@@ -6,6 +6,20 @@ export default {
 	base: java,
 	grammar () {
 		return {
+			'comment': [
+				{
+					// Allow one level of nesting
+					pattern:
+						/(^|[^\\])\/\*(?:[^/*]|\/(?!\*)|\*(?!\/)|\/\*(?:[^*]|\*(?!\/))*(?:\*\/|$))*(?:\*\/|$)/,
+					lookbehind: true,
+					greedy: true,
+				},
+				{
+					pattern: /(^|[^\\:])\/\/.*/,
+					lookbehind: true,
+					greedy: true,
+				},
+			],
 			'triple-quoted-string': {
 				pattern: /"""[\s\S]*?"""/,
 				greedy: true,

@@ -8,7 +8,9 @@ export default {
 	grammar () {
 		return {
 			'comment': {
-				pattern: /(?:(?:--|\|\|\|).*$|\{-[\s\S]*?-\})/m,
+				// Allow one level of nesting
+				pattern:
+					/(?:(?:--|\|\|\|).*$|\{-(?:[^-{]|-(?!\})|\{(?!-)|\{-(?:[^-]|-(?!\}))*-\})*-\})/m,
 			},
 			'string': {
 				pattern: /"(?:[^\\"]|\\[\s\S])*"/,

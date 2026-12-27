@@ -28,6 +28,20 @@ export default {
 		};
 
 		return {
+			'comment': [
+				{
+					// Allow one level of nesting
+					pattern:
+						/(^|[^\\])\/\*(?:[^/*]|\/(?!\*)|\*(?!\/)|\/\*(?:[^*]|\*(?!\/))*(?:\*\/|$))*(?:\*\/|$)/,
+					lookbehind: true,
+					greedy: true,
+				},
+				{
+					pattern: /(^|[^\\:])\/\/.*/,
+					lookbehind: true,
+					greedy: true,
+				},
+			],
 			'class-name': [
 				className,
 				{

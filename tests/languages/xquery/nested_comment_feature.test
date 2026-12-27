@@ -1,0 +1,22 @@
+(: foo (: bar :) baz :)
+(: foo
+(: bar
+:)
+:)
+(::)
+(: ( : :)
+$x
+
+----------------------------------------------------
+
+[
+	["xquery-comment", "(: foo (: bar :) baz :)"],
+	["xquery-comment", "(: foo\r\n(: bar\r\n:)\r\n:)"],
+	["xquery-comment", "(::)"],
+	["xquery-comment", "(: ( : :)"],
+	["variable", "$x"]
+]
+
+----------------------------------------------------
+
+Checks for nested comments.

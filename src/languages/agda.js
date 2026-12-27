@@ -2,7 +2,8 @@
 export default {
 	id: 'agda',
 	grammar: {
-		'comment': /\{-[\s\S]*?(?:-\}|$)|--.*/,
+		// Allow one level of nesting
+		'comment': /\{-(?:[^-{]|-(?!\})|\{(?!-)|\{-(?:[^-]|-(?!\}))*(?:-\}|$))*(?:-\}|$)|--.*/,
 		'string': {
 			pattern: /"(?:\\(?:\r\n|[\s\S])|[^\\\r\n"])*"/,
 			greedy: true,

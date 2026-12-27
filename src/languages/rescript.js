@@ -5,7 +5,9 @@ export default {
 	grammar () {
 		return {
 			'comment': {
-				pattern: /\/\/.*|\/\*[\s\S]*?(?:\*\/|$)/,
+				// Allow one level of nesting
+				pattern:
+					/\/\/.*|\/\*(?:[^/*]|\/(?!\*)|\*(?!\/)|\/\*(?:[^*]|\*(?!\/))*(?:\*\/|$))*(?:\*\/|$)/,
 				greedy: true,
 			},
 			'char': { pattern: /'(?:[^\r\n\\]|\\(?:.|\w+))'/, greedy: true },

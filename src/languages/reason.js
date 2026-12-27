@@ -6,6 +6,20 @@ export default {
 	base: clike,
 	grammar () {
 		return {
+			'comment': [
+				{
+					// Allow one level of nesting
+					pattern:
+						/(^|[^\\])\/\*(?:[^/*]|\/(?!\*)|\*(?!\/)|\/\*(?:[^*]|\*(?!\/))*(?:\*\/|$))*(?:\*\/|$)/,
+					lookbehind: true,
+					greedy: true,
+				},
+				{
+					pattern: /(^|[^\\:])\/\/.*/,
+					lookbehind: true,
+					greedy: true,
+				},
+			],
 			'string': {
 				pattern: /"(?:\\(?:\r\n|[\s\S])|[^\\\r\n"])*"/,
 				greedy: true,
