@@ -51,6 +51,17 @@ STRING
     foo #{42} bar
   STRING
 
+<<~SQL.squish
+  it's #{42}
+  SQL is
+SQL
+foo(<<-'STRING', 1)
+  it's
+  STRING
+<<~"STRING"
+  foo #{42} bar
+STRING
+
 ----------------------------------------------------
 
 [
@@ -395,6 +406,66 @@ STRING
 			["punctuation", "'"]
 		]],
 		["string", "\r\n    foo #{42} bar\r\n  "],
+		["delimiter", [
+			["symbol", "STRING"]
+		]]
+	]],
+
+	["string-literal", [
+		["delimiter", [
+			["punctuation", "<<~"],
+			["symbol", "SQL"]
+		]],
+		["ruby", [
+			["punctuation", "."],
+			"squish"
+		]],
+		["string", "\r\n  it's "],
+		["interpolation", [
+			["delimiter", "#{"],
+			["content", [
+				["number", "42"]
+			]],
+			["delimiter", "}"]
+		]],
+		["string", "\r\n  SQL is\r\n"],
+		["delimiter", [
+			["symbol", "SQL"]
+		]]
+	]],
+	"\r\nfoo",
+	["punctuation", "("],
+	["string-literal", [
+		["delimiter", [
+			["punctuation", "<<-'"],
+			["symbol", "STRING"],
+			["punctuation", "'"]
+		]],
+		["ruby", [
+			["punctuation", ","],
+			["number", "1"],
+			["punctuation", ")"]
+		]],
+		["string", "\r\n  it's\r\n  "],
+		["delimiter", [
+			["symbol", "STRING"]
+		]]
+	]],
+	["string-literal", [
+		["delimiter", [
+			["punctuation", "<<~\""],
+			["symbol", "STRING"],
+			["punctuation", "\""]
+		]],
+		["string", "\r\n  foo "],
+		["interpolation", [
+			["delimiter", "#{"],
+			["content", [
+				["number", "42"]
+			]],
+			["delimiter", "}"]
+		]],
+		["string", " bar\r\n"],
 		["delimiter", [
 			["symbol", "STRING"]
 		]]

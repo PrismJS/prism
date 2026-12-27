@@ -29,6 +29,13 @@ export default {
 			},
 		};
 
+		// The rest of the line with the heredoc marker is code, e.g. `foo(<<~SQL.squish, 1)`
+		const codeAfterHeredoc = {
+			pattern: /(^<<[-~]?(["']?)\w+\2)(?!\w)[\t ]*\S.*/,
+			lookbehind: true,
+			inside: 'ruby',
+		};
+
 		const percentExpression =
 			'(?:' +
 			[
@@ -138,15 +145,17 @@ export default {
 							},
 						},
 						{
-							pattern: /<<[-~]?([a-z_]\w*)[\r\n](?:.*[\r\n])*?[\t ]*\1/i,
+							pattern:
+								/<<[-~]?("?)([a-zA-Z_]\w*)\1(?!\w).*[\r\n](?:.*[\r\n])*?[\t ]*\2(?![^\r\n])/,
 							alias: 'heredoc-string',
 							greedy: true,
 							inside: {
+								'ruby': codeAfterHeredoc,
 								'delimiter': {
-									pattern: /^<<[-~]?[a-z_]\w*|\b[a-z_]\w*$/i,
+									pattern: /^<<[-~]?("?)[a-z_]\w*\1|\b[a-z_]\w*$/i,
 									inside: {
 										'symbol': /\b\w+/,
-										'punctuation': /^<<[-~]?/,
+										'punctuation': /^<<[-~]?"?|"$/,
 									},
 								},
 								'interpolation': interpolation,
@@ -154,10 +163,12 @@ export default {
 							},
 						},
 						{
-							pattern: /<<[-~]?'([a-z_]\w*)'[\r\n](?:.*[\r\n])*?[\t ]*\1/i,
+							pattern:
+								/<<[-~]?'([a-zA-Z_]\w*)'.*[\r\n](?:.*[\r\n])*?[\t ]*\1(?![^\r\n])/,
 							alias: 'heredoc-string',
 							greedy: true,
 							inside: {
+								'ruby': codeAfterHeredoc,
 								'delimiter': {
 									pattern: /^<<[-~]?'[a-z_]\w*'|\b[a-z_]\w*$/i,
 									inside: {
