@@ -5,13 +5,28 @@ bar }}
 {{!-- foo
 bar --}}
 
+{{!-- {{foo}} --}}
+{{!-- {{#if foo}}
+bar
+{{/if}} --}}
+{{~! foo ~}}
+{{~!-- {{foo}} --~}}
+{{!-- foo --}}{{!-- bar --}}
+
 ----------------------------------------------------
 
 [
 	["handlebars", [["comment", "{{! foobar}}"]]],
 	["handlebars", [["comment", "{{!-- foo bar baz --}}"]]],
 	["handlebars", [["comment", "{{! foo\r\nbar }}"]]],
-	["handlebars", [["comment", "{{!-- foo\r\nbar --}}"]]]
+	["handlebars", [["comment", "{{!-- foo\r\nbar --}}"]]],
+
+	["handlebars", [["comment", "{{!-- {{foo}} --}}"]]],
+	["handlebars", [["comment", "{{!-- {{#if foo}}\r\nbar\r\n{{/if}} --}}"]]],
+	["handlebars", [["comment", "{{~! foo ~}}"]]],
+	["handlebars", [["comment", "{{~!-- {{foo}} --~}}"]]],
+	["handlebars", [["comment", "{{!-- foo --}}"]]],
+	["handlebars", [["comment", "{{!-- bar --}}"]]]
 ]
 
 ----------------------------------------------------

@@ -7,9 +7,10 @@ export default {
 	alias: ['hbs', 'mustache'],
 	grammar: {
 		'handlebars': {
-			pattern: /\{\{\{[\s\S]+?\}\}\}|\{\{[\s\S]+?\}\}/,
+			// A `{{!-- comment --}}` can contain `}}`
+			pattern: /\{\{~?!--[\s\S]*?--~?\}\}|\{\{\{[\s\S]+?\}\}\}|\{\{[\s\S]+?\}\}/,
 			inside: {
-				'comment': /\{\{![\s\S]*?\}\}/,
+				'comment': /^\{\{~?![\s\S]+/,
 				'delimiter': {
 					pattern: /^\{\{\{?|\}\}\}?$/,
 					alias: 'punctuation',
