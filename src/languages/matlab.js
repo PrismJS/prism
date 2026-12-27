@@ -2,9 +2,17 @@
 export default {
 	id: 'matlab',
 	grammar: {
-		'comment': [/%\{[\s\S]*?\}%/, /%.+/],
+		'comment': [
+			{
+				// `%{` and `%}` only start and end a block comment when they are alone on their lines
+				pattern: /(^[ \t]*)%\{[ \t]*$[\s\S]*?^[ \t]*%\}(?=[ \t]*$)/m,
+				lookbehind: true,
+			},
+			/%.+/,
+		],
 		'string': {
-			pattern: /\B'(?:''|[^'\r\n])*'/,
+			// A quote right after a value, `)`, `]`, `}`, `.` or another quote is a transpose operator
+			pattern: /"(?:""|[^"\r\n])*"|(?<![\w)\]}.'])'(?:''|[^'\r\n])*'/,
 			greedy: true,
 		},
 		// FIXME We could handle imaginary numbers as a whole

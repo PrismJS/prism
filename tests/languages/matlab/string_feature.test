@@ -2,12 +2,38 @@
 'foo''bar'
 '%s'
 
+""
+"it's 100% done"
+"foo""bar"
+"\"
+
+x = (1:3)'; y = 'foo';
+
 ----------------------------------------------------
 
 [
 	["string", "''"],
 	["string", "'foo''bar'"],
-	["string", "'%s'"]
+	["string", "'%s'"],
+
+	["string", "\"\""],
+	["string", "\"it's 100% done\""],
+	["string", "\"foo\"\"bar\""],
+	["string", "\"\\\""],
+
+	"\r\n\r\nx ",
+	["operator", "="],
+	["punctuation", "("],
+	["number", "1"],
+	["operator", ":"],
+	["number", "3"],
+	["punctuation", ")"],
+	["operator", "'"],
+	["punctuation", ";"],
+	" y ",
+	["operator", "="],
+	["string", "'foo'"],
+	["punctuation", ";"]
 ]
 
 ----------------------------------------------------

@@ -1,7 +1,8 @@
 % foobar
 %{}%
-%{ foo
-bar }%
+%{
+foo = 'bar
+%}
 % 'test'
 %{ 'test' }%
 
@@ -10,7 +11,7 @@ bar }%
 [
 	["comment", "% foobar"],
 	["comment", "%{}%"],
-	["comment", "%{ foo\r\nbar }%"],
+	["comment", "%{\r\nfoo = 'bar\r\n%}"],
 	["comment", "% 'test'"],
 	["comment", "%{ 'test' }%"]
 ]
