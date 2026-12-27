@@ -14,6 +14,8 @@ export default {
 			'class-name': /\b[A-Z]\w*/,
 			'keyword':
 				/\b(?:and|as|assert|begin|class|constraint|do|done|downto|else|end|exception|external|for|fun|function|functor|if|in|include|inherit|initializer|lazy|let|method|module|mutable|new|nonrec|object|of|open|or|private|rec|sig|struct|switch|then|to|try|type|val|virtual|when|while|with)\b/,
+			'number':
+				/\b(?:0b[01][01_]*|0o[0-7][0-7_]*|0x[\da-f][\da-f_]*(?:\.[\da-f_]*)?(?:p[+-]?\d[\d_]*)?|\d[\d_]*(?:\.[\d_]*)?(?:e[+-]?\d[\d_]*)?)(?:[ln]\b)?/i,
 			'operator':
 				/\.{3}|:[:=]|\|>|->|=(?:==?|>)?|<=?|>=?|[|^?'#!~`]|[+\-*\/]\.?|\b(?:asr|land|lor|lsl|lsr|lxor|mod)\b/,
 
