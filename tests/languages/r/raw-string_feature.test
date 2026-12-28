@@ -43,4 +43,4 @@ r"(a]"
 
 ----------------------------------------------------
 
-Checks for R 4.0+ raw string literals.
+Checks for raw string literals.

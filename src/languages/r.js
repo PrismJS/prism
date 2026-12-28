@@ -18,7 +18,7 @@ export default {
 				greedy: true,
 			},
 			'raw-string': {
-				// R 4.0+ raw strings: r"(...)", R'---[...]---', r"{...}", r"|...|" (see RawStringValue in R src/main/gram.y)
+				// Raw strings: r"(...)", R'---[...]---', r"{...}", r"|...|"
 				pattern: RegExp(
 					identBoundaryBefore +
 						/[rR](["'])(-*)(?:\([\s\S]*?\)|\[[\s\S]*?\]|\{[\s\S]*?\}|\|[\s\S]*?\|)\2\1/
@@ -63,15 +63,15 @@ export default {
 				word(
 					/(?:NA(?:_(?:character|complex|integer|real)_)?|NULL|break|else|for|function|if|in|next|repeat|while)/
 				),
-				// R 4.1+ shorthand lambda: \(x) x + 1
+				// Shorthand lambda: \(x) x + 1
 				/\\(?=\s*\()/,
 			],
 			'placeholder': {
-				// R 4.2+ native pipe placeholder: _
+				// Native pipe placeholder: _
 				pattern: word('_'),
 				alias: 'keyword',
 			},
-			// Includes R 4.1+ |> pipe, experimental => pipe-bind (_R_USE_PIPEBIND_), :=, :::, **, and ?
+			// Includes the pipe-bind operator `=>` (_R_USE_PIPEBIND_)
 			'operator': /->{0,2}|<(?:=|<?-)?|=[=>]?|[>!]=?|:=|:{1,3}|\|[>|]?|&&?|\*\*?|[+\/^$@~?]/,
 			'punctuation': /[(){}\[\],;]/,
 		};

@@ -47,4 +47,4 @@ foo_bar _foo foo_ ._ __PHP0__
 
 ----------------------------------------------------
 
-Checks for R 4.2+ native pipe placeholder.
+Checks for the native pipe placeholder.
