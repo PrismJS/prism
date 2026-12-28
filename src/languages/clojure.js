@@ -12,7 +12,11 @@ export default {
 				pattern: /"(?:[^"\\]|\\.)*"/,
 				greedy: true,
 			},
-			'char': /\\\w+/,
+			'char': {
+				// https://clojure.org/reference/reader#_literals
+				pattern: /\\(?:\w+|[^\s\w])/,
+				greedy: true,
+			},
 			'symbol': {
 				pattern: /(^|[\s()\[\]{},])::?[\w*+!?'<>=/.-]+/,
 				lookbehind: true,
