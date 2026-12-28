@@ -131,7 +131,8 @@ export default {
 			pattern: /\b_\b/,
 			alias: 'keyword',
 		},
-		'number': /\b(?:[\d_]+(?:\.[\de_]+)?|0x[a-f0-9_]+(?:\.[a-f0-9p_]+)?|0b[01_]+|0o[0-7_]+)\b/i,
+		'number':
+			/\b(?:0x[a-f\d_]+(?:(?:\.[a-f\d_]+)?p[+-]?\d[\d_]*)?|0b[01_]+|0o[0-7_]+|\d[\d_]*(?:\.\d[\d_]*)?(?:e[+-]?\d[\d_]*)?)\b/i,
 
 		// A class name starts with an optional underscore prefix, then an upper-case letter.
 		// It must be either 1 letter long or contain a lower-case letter.
