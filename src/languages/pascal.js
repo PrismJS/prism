@@ -20,7 +20,7 @@ export default {
 				greedy: true,
 			},
 			'string': {
-				pattern: /(?:'(?:''|[^'\r\n])*'(?!')|#[&$%]?[a-f\d]+)+|\^[a-z]/i,
+				pattern: /(?:'(?:''|[^'\r\n])*'(?!')|#[&$%]?[a-f\d]+)+|\^[a-z]\b/i,
 				greedy: true,
 			},
 			'asm': {
@@ -64,7 +64,7 @@ export default {
 				/\.\.|\*\*|:=|<[<=>]?|>[>=]?|[+\-*\/]=?|[@^=]/,
 				{
 					pattern:
-						/(^|[^&])\b(?:and|as|div|exclude|in|include|is|mod|not|or|shl|shr|xor)\b/,
+						/(^|[^&])\b(?:and|as|div|exclude|in|include|is|mod|not|or|shl|shr|xor)\b/i,
 					lookbehind: true,
 				},
 			],

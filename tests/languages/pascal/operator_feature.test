@@ -10,6 +10,11 @@ include is
 mod not or
 shl shr xor
 
+AND Div Not
+
+PNode = ^TNode;
+PInteger = ^Integer;
+
 ----------------------------------------------------
 
 [
@@ -23,7 +28,21 @@ shl shr xor
 	["operator", "exclude"], ["operator", "in"],
 	["operator", "include"], ["operator", "is"],
 	["operator", "mod"], ["operator", "not"], ["operator", "or"],
-	["operator", "shl"], ["operator", "shr"], ["operator", "xor"]
+	["operator", "shl"], ["operator", "shr"], ["operator", "xor"],
+
+	["operator", "AND"], ["operator", "Div"], ["operator", "Not"],
+
+	"\r\n\r\nPNode ",
+	["operator", "="],
+	["operator", "^"],
+	"TNode",
+	["punctuation", ";"],
+
+	"\r\nPInteger ",
+	["operator", "="],
+	["operator", "^"],
+	"Integer",
+	["punctuation", ";"]
 ]
 
 ----------------------------------------------------
