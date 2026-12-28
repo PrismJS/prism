@@ -1,0 +1,64 @@
+?a ?Z ?0 ?ł ?🎉
+?\n ?\s ?\\ ?\" ?\'
+[?', ?#, ??, ?:]
+?a..?z
+def quote?(?"), do: "abc"
+valid?("x")
+ólá?("x")
+if empty? do
+[empty?: "x"]
+# what ?" is
+"what ?" <> "x"
+
+----------------------------------------------------
+
+[
+	["char", "?a"], ["char", "?Z"], ["char", "?0"], ["char", "?ł"], ["char", "?🎉"],
+	["char", "?\\n"], ["char", "?\\s"], ["char", "?\\\\"], ["char", "?\\\""], ["char", "?\\'"],
+
+	["punctuation", "["],
+	["char", "?'"],
+	["punctuation", ","],
+	["char", "?#"],
+	["punctuation", ","],
+	["char", "??"],
+	["punctuation", ","],
+	["char", "?:"],
+	["punctuation", "]"],
+
+	["char", "?a"], ["operator", ".."], ["char", "?z"],
+
+	["keyword", "def"],
+	["function", "quote?"],
+	["punctuation", "("],
+	["char", "?\""],
+	["punctuation", ")"],
+	["punctuation", ","],
+	["attr-name", "do:"],
+	["string", ["\"abc\""]],
+
+	["function", "valid?"],
+	["punctuation", "("],
+	["string", ["\"x\""]],
+	["punctuation", ")"],
+
+	"\r\nólá?",
+	["punctuation", "("],
+	["string", ["\"x\""]],
+	["punctuation", ")"],
+
+	["keyword", "if"], " empty? ", ["keyword", "do"],
+
+	["punctuation", "["],
+	["attr-name", "empty?:"],
+	["string", ["\"x\""]],
+	["punctuation", "]"],
+
+	["comment", "# what ?\" is"],
+	["string", ["\"what ?\""]], ["operator", "<>"], ["string", ["\"x\""]]
+]
+
+----------------------------------------------------
+
+Checks for character literals.
+Also checks that names ending with a question mark are not affected.
