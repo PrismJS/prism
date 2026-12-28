@@ -1,27 +1,58 @@
 /** @type {import('../types.d.ts').LanguageProto<'r'>} */
 export default {
 	id: 'r',
-	grammar: {
-		'comment': /#.*/,
-		'string': {
-			pattern: /(['"])(?:\\.|(?!\1)[^\\])*\1/,
-			greedy: true,
-		},
-		'percent-operator': {
-			// Includes user-defined operators
-			// and %%, %*%, %/%, %in%, %o%, %x%
-			pattern: /%[^%\s]*%/,
-			alias: 'operator',
-		},
-		'boolean': /\b(?:FALSE|TRUE)\b/,
-		'ellipsis': /\.\.(?:\.|\d+)/,
-		'number': [
-			/\b(?:Inf|NaN)\b/,
-			/(?:\b0x[\dA-Fa-f]+(?:\.\d*)?|\b\d+(?:\.\d*)?|\B\.\d+)(?:[EePp][+-]?\d+)?[iL]?/,
-		],
-		'keyword':
-			/\b(?:NA|NA_character_|NA_complex_|NA_integer_|NA_real_|NULL|break|else|for|function|if|in|next|repeat|while)\b/,
-		'operator': /->?>?|<(?:=|<?-)?|[>=!]=?|::?|&&?|\|\|?|[+*\/^$@~]/,
-		'punctuation': /[(){}\[\],;]/,
+	grammar () {
+		const identBoundaryBefore = /(?<![.\p{L}\p{N}_])/u.source;
+		const identBoundaryAfter = /(?![.\p{L}\p{N}_])/u.source;
+		const word = (/** @type {RegExp | string} */ re) =>
+			RegExp(
+				identBoundaryBefore +
+					(typeof re === 'string' ? re : re.source) +
+					identBoundaryAfter,
+				'u'
+			);
+
+		return {
+			'comment': {
+				pattern: /#.*/,
+				greedy: true,
+			},
+			'string': {
+				pattern: /(['"])(?:\\[\s\S]|(?!\1)[^\\])*\1/,
+				greedy: true,
+			},
+			'identifier': {
+				// Backtick-quoted non-syntactic names: `my-fn`, `if`, `%in%`
+				pattern: /`(?:\\[\s\S]|[^\\`])*`/,
+				greedy: true,
+				inside: {
+					'punctuation': /^`|`$/,
+				},
+			},
+			'percent-operator': {
+				// Includes user-defined operators
+				// and %%, %*%, %/%, %in%, %o%, %x%
+				pattern: /%[^%\r\n]*%/,
+				greedy: true,
+				alias: 'operator',
+			},
+			'boolean': word(/(?:FALSE|TRUE)/),
+			'ellipsis': {
+				pattern: word(/\.\.(?:\.|\d+)/),
+				alias: 'keyword',
+			},
+			'number': [
+				word(/(?:Inf|NaN)/),
+				// Hexadecimal literals (optional hex fraction and binary exponent p/P)
+				word(/0[xX](?:[\da-fA-F]+(?:\.[\da-fA-F]*)?|\.[\da-fA-F]+)(?:[pP][+-]?\d+)?[iL]?/),
+				// Decimal literals (optional decimal exponent e/E)
+				word(/(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?[iL]?/),
+			],
+			'keyword': word(
+				/(?:NA(?:_(?:character|complex|integer|real)_)?|NULL|break|else|for|function|if|in|next|repeat|while)/
+			),
+			'operator': /->?>?|<(?:=|<?-)?|[>=!]=?|::?|&&?|\|\|?|[+*\/^$@~]/,
+			'punctuation': /[(){}\[\],;]/,
+		};
 	},
 };
