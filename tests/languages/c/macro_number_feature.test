@@ -1,0 +1,39 @@
+#define MASK 0b1010
+#define BIG 1'000'000
+#define HEX 0xFF'FF
+#define CHAR '1'
+
+----------------------------------------------------
+
+[
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "define"],
+		["macro-name", "MASK"],
+		["expression", [
+			["number", "0b1010"]
+		]]
+	]],
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "define"],
+		["macro-name", "BIG"],
+		["number", "1'000'000"]
+	]],
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "define"],
+		["macro-name", "HEX"],
+		["number", "0xFF'FF"]
+	]],
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "define"],
+		["macro-name", "CHAR"],
+		["string", "'1'"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for binary literals and digit separators in macros.
