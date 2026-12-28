@@ -4,6 +4,40 @@ f"The value is {'4'}."
 
 f'input={value!s:#06x}'
 
+f'{items[1:3]}'
+
+f'{items[1:]:]>10}'
+
+f'{today:[%Y]}'
+
+f'{text[idx[0]:4]}'
+
+f'{s.lstrip("["):>10}'
+
+f"{s.split('\''):>10}"
+
+f'{d["]"]:>10}'
+
+f'{a[b[c[0]:1]:2]:>10}'
+
+f'{now:%H:%M}'
+
+f'{sorted(d, key=lambda p: p[1])[0]:>10}'
+
+f'{ {1: 2}[1]:>10}'
+
+f'{d:%d/%m (%a)}'
+
+f"{'#' * level:<6}"
+
+f'{a(b(c(d(e(f(g(h(1)))))))):>3}'
+
+f"{'''it's''':>10}"
+
+f'''{
+	x  # it's a comment: with a colon
+	:>10}'''
+
 f'{{{4*10}}}'
 
 fr'x={4*10}\n'
@@ -53,6 +87,284 @@ rt'{x}\n'
 			["punctuation", "}"]
 		]],
 		["string", "'"]
+	]],
+
+	["string-interpolation", [
+		["string", "f'"],
+		["interpolation", [
+			["punctuation", "{"],
+			"items",
+			["punctuation", "["],
+			["number", "1"],
+			["punctuation", ":"],
+			["number", "3"],
+			["punctuation", "]"],
+			["punctuation", "}"]
+		]],
+		["string", "'"]
+	]],
+
+	["string-interpolation", [
+		["string", "f'"],
+		["interpolation", [
+			["punctuation", "{"],
+			"items",
+			["punctuation", "["],
+			["number", "1"],
+			["punctuation", ":"],
+			["punctuation", "]"],
+			["punctuation", ":"],
+			["format-spec", "]>10"],
+			["punctuation", "}"]
+		]],
+		["string", "'"]
+	]],
+
+	["string-interpolation", [
+		["string", "f'"],
+		["interpolation", [
+			["punctuation", "{"],
+			"today",
+			["punctuation", ":"],
+			["format-spec", "[%Y]"],
+			["punctuation", "}"]
+		]],
+		["string", "'"]
+	]],
+
+	["string-interpolation", [
+		["string", "f'"],
+		["interpolation", [
+			["punctuation", "{"],
+			"text",
+			["punctuation", "["],
+			"idx",
+			["punctuation", "["],
+			["number", "0"],
+			["punctuation", "]"],
+			["punctuation", ":"],
+			["number", "4"],
+			["punctuation", "]"],
+			["punctuation", "}"]
+		]],
+		["string", "'"]
+	]],
+
+	["string-interpolation", [
+		["string", "f'"],
+		["interpolation", [
+			["punctuation", "{"],
+			"s",
+			["punctuation", "."],
+			"lstrip",
+			["punctuation", "("],
+			["string", "\"[\""],
+			["punctuation", ")"],
+			["punctuation", ":"],
+			["format-spec", ">10"],
+			["punctuation", "}"]
+		]],
+		["string", "'"]
+	]],
+
+	["string-interpolation", [
+		["string", "f\""],
+		["interpolation", [
+			["punctuation", "{"],
+			"s",
+			["punctuation", "."],
+			"split",
+			["punctuation", "("],
+			["string", "'\\''"],
+			["punctuation", ")"],
+			["punctuation", ":"],
+			["format-spec", ">10"],
+			["punctuation", "}"]
+		]],
+		["string", "\""]
+	]],
+
+	["string-interpolation", [
+		["string", "f'"],
+		["interpolation", [
+			["punctuation", "{"],
+			"d",
+			["punctuation", "["],
+			["string", "\"]\""],
+			["punctuation", "]"],
+			["punctuation", ":"],
+			["format-spec", ">10"],
+			["punctuation", "}"]
+		]],
+		["string", "'"]
+	]],
+
+	["string-interpolation", [
+		["string", "f'"],
+		["interpolation", [
+			["punctuation", "{"],
+			"a",
+			["punctuation", "["],
+			"b",
+			["punctuation", "["],
+			"c",
+			["punctuation", "["],
+			["number", "0"],
+			["punctuation", "]"],
+			["punctuation", ":"],
+			["number", "1"],
+			["punctuation", "]"],
+			["punctuation", ":"],
+			["number", "2"],
+			["punctuation", "]"],
+			["punctuation", ":"],
+			["format-spec", ">10"],
+			["punctuation", "}"]
+		]],
+		["string", "'"]
+	]],
+
+	["string-interpolation", [
+		["string", "f'"],
+		["interpolation", [
+			["punctuation", "{"],
+			"now",
+			["punctuation", ":"],
+			["format-spec", "%H:%M"],
+			["punctuation", "}"]
+		]],
+		["string", "'"]
+	]],
+
+	["string-interpolation", [
+		["string", "f'"],
+		["interpolation", [
+			["punctuation", "{"],
+			["builtin", "sorted"],
+			["punctuation", "("],
+			"d",
+			["punctuation", ","],
+			" key",
+			["operator", "="],
+			["keyword", "lambda"],
+			" p",
+			["punctuation", ":"],
+			" p",
+			["punctuation", "["],
+			["number", "1"],
+			["punctuation", "]"],
+			["punctuation", ")"],
+			["punctuation", "["],
+			["number", "0"],
+			["punctuation", "]"],
+			["punctuation", ":"],
+			["format-spec", ">10"],
+			["punctuation", "}"]
+		]],
+		["string", "'"]
+	]],
+
+	["string-interpolation", [
+		["string", "f'"],
+		["interpolation", [
+			["punctuation", "{"],
+			["punctuation", "{"],
+			["number", "1"],
+			["punctuation", ":"],
+			["number", "2"],
+			["punctuation", "}"],
+			["punctuation", "["],
+			["number", "1"],
+			["punctuation", "]"],
+			["punctuation", ":"],
+			["format-spec", ">10"],
+			["punctuation", "}"]
+		]],
+		["string", "'"]
+	]],
+
+	["string-interpolation", [
+		["string", "f'"],
+		["interpolation", [
+			["punctuation", "{"],
+			"d",
+			["punctuation", ":"],
+			["format-spec", "%d/%m (%a)"],
+			["punctuation", "}"]
+		]],
+		["string", "'"]
+	]],
+
+	["string-interpolation", [
+		["string", "f\""],
+		["interpolation", [
+			["punctuation", "{"],
+			["string", "'#'"],
+			["operator", "*"],
+			" level",
+			["punctuation", ":"],
+			["format-spec", "<6"],
+			["punctuation", "}"]
+		]],
+		["string", "\""]
+	]],
+
+	["string-interpolation", [
+		["string", "f'"],
+		["interpolation", [
+			["punctuation", "{"],
+			"a",
+			["punctuation", "("],
+			"b",
+			["punctuation", "("],
+			"c",
+			["punctuation", "("],
+			"d",
+			["punctuation", "("],
+			"e",
+			["punctuation", "("],
+			"f",
+			["punctuation", "("],
+			"g",
+			["punctuation", "("],
+			"h",
+			["punctuation", "("],
+			["number", "1"],
+			["punctuation", ")"],
+			["punctuation", ")"],
+			["punctuation", ")"],
+			["punctuation", ")"],
+			["punctuation", ")"],
+			["punctuation", ")"],
+			["punctuation", ")"],
+			["punctuation", ")"],
+			["punctuation", ":"],
+			["format-spec", ">3"],
+			["punctuation", "}"]
+		]],
+		["string", "'"]
+	]],
+
+	["string-interpolation", [
+		["string", "f\""],
+		["interpolation", [
+			["punctuation", "{"],
+			["triple-quoted-string", "'''it's'''"],
+			["punctuation", ":"],
+			["format-spec", ">10"],
+			["punctuation", "}"]
+		]],
+		["string", "\""]
+	]],
+
+	["string-interpolation", [
+		["string", "f'''"],
+		["interpolation", [
+			["punctuation", "{"],
+			"\r\n\tx  ", ["comment", "# it's a comment: with a colon"],
+			["punctuation", ":"], ["format-spec", ">10"], ["punctuation", "}"]
+		]],
+		["string", "'''"]
 	]],
 
 	["string-interpolation", [
