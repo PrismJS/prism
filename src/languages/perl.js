@@ -7,9 +7,21 @@ export default {
 		const notName = /(?<![$@%*]#?|(?<!&)&|->|\bsub\s+)\b/.source;
 		const opEnd = /(?!\w|\s*(?:=>|\}))\s*/.source;
 
-		const brackets =
-			/(?:\((?:[^()\\]|\\[\s\S])*\)|\{(?:[^{}\\]|\\[\s\S])*\}|\[(?:[^[\]\\]|\\[\s\S])*\]|<(?:[^<>\\]|\\[\s\S])*>)/
-				.source;
+		// Pairs of the same bracket can nest, `q{a {b} c}`. This supports 4 levels of nesting
+		const nested = (/** @type {string} */ open, /** @type {string} */ close) => {
+			const char = `[^${open}${close}\\\\]|\\\\[\\s\\S]`;
+			let pattern = `${open}(?:${char})*${close}`;
+			for (let i = 0; i < 4; i++) {
+				pattern = `${open}(?:${char}|${pattern})*${close}`;
+			}
+			return pattern;
+		};
+		const brackets = `(?:${[
+			nested('\\(', '\\)'),
+			nested('\\{', '\\}'),
+			nested('\\[', '\\]'),
+			nested('<', '>'),
+		].join('|')})`;
 
 		const code = {
 			'comment': [
