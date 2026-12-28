@@ -1,11 +1,43 @@
 #
 # foobar
 
+set x 1 ;# foo
+if {$x} { # bar
+}
+.b configure -bg #ffffff -fg black
+list {#fff #000}
+
 ----------------------------------------------------
 
 [
 	["comment", "#"],
-	["comment", "# foobar"]
+	["comment", "# foobar"],
+
+	["keyword", "set"],
+	["variable", "x"],
+	" 1 ;",
+	["comment", "# foo"],
+
+	["builtin", "if"],
+	["punctuation", "{"],
+	"$",
+	["variable", "x"],
+	["punctuation", "}"],
+	["punctuation", "{"],
+	["comment", "# bar"],
+
+	["punctuation", "}"],
+
+	"\r\n.b configure ",
+	["operator", "-"],
+	"bg #ffffff ",
+	["operator", "-"],
+	"fg black\r\n",
+
+	["keyword", "list"],
+	["punctuation", "{"],
+	"#fff #000",
+	["punctuation", "}"]
 ]
 
 ----------------------------------------------------
