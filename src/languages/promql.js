@@ -32,10 +32,42 @@ export default {
 
 		const keywords = aggregations.concat(vectorMatching, offsetModifier);
 
+		const string = /"(?:\\.|[^\\"\r\n])*"|'(?:\\.|[^\\'\r\n])*'|`[^`]*`/;
+
 		return {
+			'string': {
+				pattern: string,
+				greedy: true,
+			},
+			'context-labels': {
+				// Braces inside strings and comments don't end the selector
+				pattern: RegExp(
+					/\{(?:<string>|#.*[\r\n]|[^{}"'`#])*\}/.source.replace(
+						'<string>',
+						() => string.source
+					)
+				),
+				greedy: true,
+				inside: {
+					'label-key': {
+						pattern: /\b[a-z_]\w*(?=\s*(?:=|![=~]))/,
+						alias: 'attr-name',
+					},
+					'label-value': {
+						pattern: string,
+						greedy: true,
+						alias: 'attr-value',
+					},
+					'comment': {
+						pattern: /#.*/,
+						greedy: true,
+					},
+					'punctuation': /\{|\}|=~?|![=~]|,/,
+				},
+			},
 			'comment': {
-				pattern: /(^[ \t]*)#.*/m,
-				lookbehind: true,
+				pattern: /#.*/,
+				greedy: true,
 			},
 			'vector-match': {
 				// Match the comma-separated label lists inside vector matching:
@@ -48,21 +80,6 @@ export default {
 						alias: 'attr-name',
 					},
 					'punctuation': /[(),]/,
-				},
-			},
-			'context-labels': {
-				pattern: /\{[^{}]*\}/,
-				inside: {
-					'label-key': {
-						pattern: /\b[a-z_]\w*(?=\s*(?:=|![=~]))/,
-						alias: 'attr-name',
-					},
-					'label-value': {
-						pattern: /(["'`])(?:\\[\s\S]|(?!\1)[^\\])*\1/,
-						greedy: true,
-						alias: 'attr-value',
-					},
-					'punctuation': /\{|\}|=~?|![=~]|,/,
 				},
 			},
 			'context-range': [
