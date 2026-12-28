@@ -1,0 +1,99 @@
+f"{d["key"]}"
+
+f'{', '.join(names)} and {f'{x!r}'}'
+
+f"{ {"a": 1}["a"]:>{width}}" + "b"
+
+f'{{{d['key']}}}'
+
+f"{" + "x"
+
+----------------------------------------------------
+
+[
+	["string-interpolation", [
+		["string", "f\""],
+		["interpolation", [
+			["punctuation", "{"],
+			"d",
+			["punctuation", "["],
+			["string", "\"key\""],
+			["punctuation", "]"],
+			["punctuation", "}"]
+		]],
+		["string", "\""]
+	]],
+	["string-interpolation", [
+		["string", "f'"],
+		["interpolation", [
+			["punctuation", "{"],
+			["string", "', '"],
+			["punctuation", "."],
+			"join",
+			["punctuation", "("],
+			"names",
+			["punctuation", ")"],
+			["punctuation", "}"]
+		]],
+		["string", " and "],
+		["interpolation", [
+			["punctuation", "{"],
+			["string-interpolation", [
+				["string", "f'"],
+				["interpolation", [
+					["punctuation", "{"],
+					"x",
+					["conversion-option", "!r"],
+					["punctuation", "}"]
+				]],
+				["string", "'"]
+			]],
+			["punctuation", "}"]
+		]],
+		["string", "'"]
+	]],
+	["string-interpolation", [
+		["string", "f\""],
+		["interpolation", [
+			["punctuation", "{"],
+			["punctuation", "{"],
+			["string", "\"a\""],
+			["punctuation", ":"],
+			["number", "1"],
+			["punctuation", "}"],
+			["punctuation", "["],
+			["string", "\"a\""],
+			["punctuation", "]"],
+			["punctuation", ":"],
+			["operator", ">"],
+			["punctuation", "{"],
+			"width",
+			["punctuation", "}"],
+			["punctuation", "}"]
+		]],
+		["string", "\""]
+	]],
+	["operator", "+"],
+	["string", "\"b\""],
+	["string-interpolation", [
+		["string", "f'{{"],
+		["interpolation", [
+			["punctuation", "{"],
+			"d",
+			["punctuation", "["],
+			["string", "'key'"],
+			["punctuation", "]"],
+			["punctuation", "}"]
+		]],
+		["string", "}}'"]
+	]],
+	["string-interpolation", [
+		["string", "f\"{\""]
+	]],
+	["operator", "+"],
+	["string", "\"x\""]
+]
+
+----------------------------------------------------
+
+Checks for f-strings whose interpolations use the same quotes as the string around them.
