@@ -9,7 +9,7 @@ export default {
 			},
 		},
 		'string': {
-			pattern: /"(?:""|[!#$%&'()*,\/:;<=>?^\w +\-.])*"/,
+			pattern: /"(?:""|[^"\r\n])*"/,
 			greedy: true,
 		},
 		'number': /(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:E[+-]?\d+)?/i,
