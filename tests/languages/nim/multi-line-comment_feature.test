@@ -1,0 +1,34 @@
+#[ it's a
+multi-line comment ]# var a = 1
+
+##[
+  Doc comment, x[0] #[ foo ]#
+]##
+#[ a #[ nested
+comment ]# b
+]#
+##[ a ##[ nested
+comment ]## b
+]##
+
+# single-line #[
+var b = "#["
+#[]#
+
+----------------------------------------------------
+
+[
+	["comment", "#[ it's a\r\nmulti-line comment ]#"],
+	["keyword", "var"],
+	" a ",
+	["operator", "="],
+	["number", "1"],
+
+	["comment", "##[\r\n  Doc comment, x[0] #[ foo ]#\r\n]##"],
+	["comment", "#[ a #[ nested\r\ncomment ]# b\r\n]#"],
+	["comment", "##[ a ##[ nested\r\ncomment ]## b\r\n]##"],
+
+	["comment", "# single-line #["],
+	["keyword", "var"], " b ", ["operator", "="], ["string", "\"#[\""],
+	["comment", "#[]#"]
+]
