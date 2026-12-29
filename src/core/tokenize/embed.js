@@ -31,9 +31,11 @@ const TEXT = ':text';
  * @param {string} text
  * @param {Grammar} grammar A grammar with `$inner`
  * @param {Prism} prism
+ * @param {(item: string | Token) => boolean} [separator] Top-level items that separate
+ * independent groups of selected tokens. Only used with token selectors (no `:text`).
  * @returns {TokenStream}
  */
-export function embed (text, grammar, prism) {
+export function embed (text, grammar, prism, separator) {
 	// Don't recurse into ourselves
 	const { $inner, $tokenize, ...tokens } = grammar;
 	void $tokenize;
@@ -48,14 +50,19 @@ export function embed (text, grammar, prism) {
 	}
 
 	// Collect the text of every selector before anything is put back, so all see the pristine tokens
-	const documents = selectors.map(selector => {
-		const runs = collectRuns(outer, selector);
+	/** @type {Run[][]} */
+	const groups = [];
+	for (const selector of selectors) {
+		collectRuns(outer, selector, groups, separator);
+	}
+
+	const documents = groups.map(runs => {
 		const offsets = runs.slice(0, -1).map(run => run.text.length);
 		offsets.forEach((length, i) => (offsets[i] = length + (offsets[i - 1] ?? 0)));
 		const code = runs.map(run => run.text).join('');
 		return {
 			runs,
-			segments: runs.length ? splitTokenStream(prism.tokenize(code, inner), offsets) : [],
+			segments: splitTokenStream(prism.tokenize(code, inner), offsets),
 		};
 	});
 
@@ -137,15 +144,16 @@ function parseSelector (selector) {
 
 /**
  * Collects one run per selected container, in document order: its strings, and the tokens
- * between them.
+ * between them. Each nonempty group of runs is highlighted as a separate document.
  *
  * @param {TokenStream} stream
  * @param {Selector} selector
- * @returns {Run[]}
+ * @param {Run[][]} groups The documents to append runs to
+ * @param {(item: string | Token) => boolean} [separator]
  */
-function collectRuns (stream, { text, names }) {
+function collectRuns (stream, { text, names }, groups, separator) {
 	/** @type {Run[]} */
-	const runs = [];
+	let runs = [];
 
 	/**
 	 * @param {TokenStream} container
@@ -194,6 +202,13 @@ function collectRuns (stream, { text, names }) {
 			collect(stream, true);
 		}
 		for (const item of stream) {
+			if (root && separator?.(item)) {
+				if (runs.length) {
+					groups.push(runs);
+					runs = [];
+				}
+				continue;
+			}
 			// A root `ignore` token is already part of the `:text` run; taking it again would
 			// feed its text to the inner language twice
 			if (typeof item === 'string' || (root && text && item.type.startsWith('ignore'))) {
@@ -219,7 +234,9 @@ function collectRuns (stream, { text, names }) {
 	};
 
 	walk(stream, true);
-	return runs;
+	if (runs.length) {
+		groups.push(runs);
+	}
 }
 
 /**

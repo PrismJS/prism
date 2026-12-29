@@ -110,6 +110,19 @@ describe('Compound language ids (outer:inner)', () => {
 		);
 	});
 
+	for (const boundary of ['@@ -8 +8 @@', 'diff --git a/b.js b/b.js']) {
+		it(`should restart highlighting after "${boundary}" in a diff`, ({ Prism }) => {
+			const code = ` /* note\n-removed\n+new\n-old\n${boundary}\n-const x = 1;\n+let x = 1;`;
+			const html = Prism.highlight(code, 'diff:javascript');
+
+			// Skipping lines of the other version must not break the comment.
+			assert.include(html, 'class="token comment">old');
+			assert.include(html, 'class="token comment">new');
+			assert.include(html, 'class="token keyword">const</span>');
+			assert.include(html, 'class="token keyword">let</span>');
+		});
+	}
+
 	it('should highlight the blocks of a normal diff', ({ Prism }) => {
 		// `<` and `>` blocks are `deleted-arrow`/`inserted-arrow`; the selectors name them by alias
 		const html = Prism.highlight('1c1\n< const a = 1;\n---\n> const a = 2;', 'diff:javascript');
