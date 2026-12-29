@@ -55,11 +55,14 @@ export default {
 
 		return {
 			'scalar': {
+				// The text must be deeper than the line with the `-` or `:` before the header. A header in a comment line, as in `# run: |`, has no text.
+				// The comment after the header stops at `|` and `>`, so that `- |# - |# …` stays linear.
 				pattern: RegExp(
-					/([\-:]\s*(?:\s<<prop>>[ \t]+)?[|>])[ \t]*(?:((?:\r?\n|\r)[ \t]+)\S[^\r\n]*(?:\2[^\r\n]+)*)/.source.replace(
+					/(^([ \t]*)(?:[^ \t\r\n#].*?)??[\-:]\s+(?:<<prop>>[ \t]+)?[|>][-+\d]{0,2}[ \t]*(?:#[^|>\r\n]*)?)[\r\n]\s*^(\2[ \t]+)\S.*(?:[\r\n]\s*^\3.+)*/.source.replace(
 						/<<prop>>/g,
 						() => properties
-					)
+					),
+					'm'
 				),
 				lookbehind: true,
 				alias: 'string',
