@@ -517,6 +517,10 @@
 			"title": "Git",
 			"owner": "lgiraudel"
 		},
+		"gleam": {
+			"title": "Gleam",
+			"owner": "DmitrySharabin"
+		},
 		"glsl": {
 			"title": "GLSL",
 			"owner": "Golmote"

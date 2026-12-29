@@ -1,0 +1,49 @@
+pub type Option(a) {
+  Some(a)
+  None
+}
+type UserId = Int
+case #(None, Vec2(..)) {}
+
+----------------------------------------------------
+
+[
+	["keyword", "pub"],
+	["keyword", "type"],
+	["class-name", "Option"],
+	["punctuation", "("],
+	"a",
+	["punctuation", ")"],
+	["punctuation", "{"],
+
+	["class-name", "Some"],
+	["punctuation", "("],
+	"a",
+	["punctuation", ")"],
+
+	["class-name", "None"],
+
+	["punctuation", "}"],
+
+	["keyword", "type"],
+	["class-name", "UserId"],
+	["operator", "="],
+	["builtin", "Int"],
+
+	["keyword", "case"],
+	["punctuation", "#"],
+	["punctuation", "("],
+	["class-name", "None"],
+	["punctuation", ","],
+	["class-name", "Vec2"],
+	["punctuation", "("],
+	["operator", ".."],
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks for types and constructors.

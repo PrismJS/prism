@@ -1,0 +1,33 @@
+<<3:size(8)>>
+<<first:bits, second:bits>>
+<<>>
+
+----------------------------------------------------
+
+[
+	["delimiter", "<<"],
+	["number", "3"],
+	["punctuation", ":"],
+	["function", "size"],
+	["punctuation", "("],
+	["number", "8"],
+	["punctuation", ")"],
+	["delimiter", ">>"],
+
+	["delimiter", "<<"],
+	"first",
+	["punctuation", ":"],
+	"bits",
+	["punctuation", ","],
+	" second",
+	["punctuation", ":"],
+	"bits",
+	["delimiter", ">>"],
+
+	["delimiter", "<<"],
+	["delimiter", ">>"]
+]
+
+----------------------------------------------------
+
+Checks for the delimiters of bit arrays.
