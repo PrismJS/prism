@@ -1,0 +1,36 @@
+quote: 'it''s'
+path: 'C:\'
+list: ['C:\', ',', '''']
+'it''s': 'a "b'' # c' # comment
+'D:\': 1
+
+----------------------------------------------------
+
+[
+	["key", "quote"],
+	["punctuation", ":"],
+	["string", "'it''s'"],
+
+	["key", "path"],
+	["punctuation", ":"],
+	["string", "'C:\\'"],
+
+	["key", "list"],
+	["punctuation", ":"],
+	["punctuation", "["],
+	["string", "'C:\\'"],
+	["punctuation", ","],
+	["string", "','"],
+	["punctuation", ","],
+	["string", "''''"],
+	["punctuation", "]"],
+
+	["key", "'it''s'"],
+	["punctuation", ":"],
+	["string", "'a \"b'' # c'"],
+	["comment", "# comment"],
+
+	["key", "'D:\\'"],
+	["punctuation", ":"],
+	["number", "1"]
+]

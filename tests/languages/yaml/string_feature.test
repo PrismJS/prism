@@ -2,7 +2,7 @@
 foo: ""
 bar: "fo\"obar"
 foo: ''
-bar: 'fo\'obar'
+bar: 'fo''obar'
 foo: "foo" # bar
 bar: 'bar' # foo
 
@@ -17,7 +17,7 @@ bar: 'bar' # foo
 	["key", "foo"], ["punctuation", ":"],
 	["string", "''"],
 	["key", "bar"], ["punctuation", ":"],
-	["string", "'fo\\'obar'"],
+	["string", "'fo''obar'"],
 	["key", "foo"], ["punctuation", ":"],
 	["string", "\"foo\""], ["comment", "# bar"],
 	["key", "bar"], ["punctuation", ":"],
