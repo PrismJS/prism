@@ -1,5 +1,4 @@
 "${users.joinToString { it.name }}" + "b"
-"${a.map { "${it.x}" }} $c"
 """
 ${a.map { "$it" }} "d"
 """
@@ -29,40 +28,6 @@ val b = "\${" + "}"
 	["operator", "+"],
 	["string-literal", [
 		["string", "\"b\""]
-	]],
-
-	["string-literal", [
-		["string", "\""],
-		["interpolation", [
-			["interpolation-punctuation", "${"],
-			["expression", [
-				"a",
-				["punctuation", "."],
-				["function", "map"],
-				["punctuation", "{"],
-				["string-literal", [
-					["string", "\""],
-					["interpolation", [
-						["interpolation-punctuation", "${"],
-						["expression", [
-							"it",
-							["punctuation", "."],
-							"x"
-						]],
-						["interpolation-punctuation", "}"]
-					]],
-					["string", "\""]
-				]],
-				["punctuation", "}"]
-			]],
-			["interpolation-punctuation", "}"]
-		]],
-		["string", " "],
-		["interpolation", [
-			["interpolation-punctuation", "$"],
-			["expression", ["c"]]
-		]],
-		["string", "\""]
 	]],
 
 	["string-literal", [

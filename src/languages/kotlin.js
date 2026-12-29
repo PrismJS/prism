@@ -6,15 +6,6 @@ export default {
 	base: clike,
 	alias: ['kt', 'kts'],
 	grammar () {
-		// `{...}` with up to two levels of nested braces, e.g. `{list.joinToString { "${it.name}" }}`
-		const braces = /\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}/.source;
-		/** @param {RegExp} pattern */
-		const withBraces = pattern =>
-			RegExp(
-				pattern.source.replace('<BRACES>', () => braces),
-				pattern.flags
-			);
-
 		const interpolationInside = {
 			'interpolation-punctuation': {
 				pattern: /^\$\{?|\}$/,
@@ -53,26 +44,26 @@ export default {
 					// https://kotlinlang.org/spec/expressions.html#string-interpolation-expressions
 					'string-literal': [
 						{
-							pattern: withBraces(/"""(?:[^$]|\$(?:(?!\{)|<BRACES>))*?"""/),
+							pattern: /"""(?:[^$]|\$(?:(?!\{)|\{(?:[^{}]|\{[^{}]*\})*\}))*?"""/,
 							alias: 'multiline',
 							greedy: true,
 							inside: {
 								'interpolation': {
-									pattern: withBraces(/\$(?:[a-z_]\w*|<BRACES>)/i),
+									pattern: /\$(?:[a-z_]\w*|\{(?:[^{}]|\{[^{}]*\})*\})/i,
 									inside: interpolationInside,
 								},
 								'string': /[\s\S]+/,
 							},
 						},
 						{
-							pattern: withBraces(/"(?:[^"\\\r\n$]|\\.|\$(?:(?!\{)|<BRACES>))*"/),
+							pattern:
+								/"(?:[^"\\\r\n$]|\\.|\$(?:(?!\{)|\{(?:[^{}]|\{[^{}]*\})*\}))*"/,
 							alias: 'singleline',
 							greedy: true,
 							inside: {
 								'interpolation': {
-									pattern: withBraces(
-										/((?:^|[^\\])(?:\\{2})*)\$(?:[a-z_]\w*|<BRACES>)/i
-									),
+									pattern:
+										/((?:^|[^\\])(?:\\{2})*)\$(?:[a-z_]\w*|\{(?:[^{}]|\{[^{}]*\})*\})/i,
 									lookbehind: true,
 									inside: interpolationInside,
 								},
