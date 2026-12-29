@@ -8,7 +8,7 @@ export default {
 	grammar: {
 		'handlebars': {
 			// A `{{!-- comment --}}` can contain `}}`
-			pattern: /\{\{~?!--[\s\S]*?--~?\}\}|\{\{\{[\s\S]+?\}\}\}|\{\{[\s\S]+?\}\}/,
+			pattern: /\{\{~?!(?=--)[\s\S]*?--~?\}\}|\{\{\{[\s\S]+?\}\}\}|\{\{[\s\S]+?\}\}/,
 			inside: {
 				'comment': /^\{\{~?![\s\S]+/,
 				'delimiter': {
