@@ -1,6 +1,11 @@
 url('foo.png')
 font-url('foo.ttf')
 
+@import url(//fonts.googleapis.com/css?family=Open+Sans);
+@import url(https://example.com/a.css) screen; // comment
+.a { background: url(http://example.com/a.png) no-repeat; color: red; }
+.b { background: url(data:image/png;base64,iVBORw0K), url($path); }
+
 ----------------------------------------------------
 
 [
@@ -11,9 +16,54 @@ font-url('foo.ttf')
 	["url", "font-url"],
 	["punctuation", "("],
 	["string", "'foo.ttf'"],
-	["punctuation", ")"]
+	["punctuation", ")"],
+
+	["keyword", "@import"],
+	["url", "url"],
+	["punctuation", "("],
+	["url", "//fonts.googleapis.com/css?family=Open+Sans"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+	["keyword", "@import"],
+	["url", "url"],
+	["punctuation", "("],
+	["url", "https://example.com/a.css"],
+	["punctuation", ")"],
+	" screen",
+	["punctuation", ";"],
+	["comment", "// comment"],
+	["selector", [".a "]],
+	["punctuation", "{"],
+	["property", ["background"]],
+	["punctuation", ":"],
+	["url", "url"],
+	["punctuation", "("],
+	["url", "http://example.com/a.png"],
+	["punctuation", ")"],
+	" no-repeat",
+	["punctuation", ";"],
+	["property", ["color"]],
+	["punctuation", ":"],
+	" red",
+	["punctuation", ";"],
+	["punctuation", "}"],
+	["selector", [".b "]],
+	["punctuation", "{"],
+	["property", ["background"]],
+	["punctuation", ":"],
+	["url", "url"],
+	["punctuation", "("],
+	["url", "data:image/png;base64,iVBORw0K"],
+	["punctuation", ")"],
+	["punctuation", ","],
+	["url", "url"],
+	["punctuation", "("],
+	["variable", "$path"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+	["punctuation", "}"]
 ]
 
 ----------------------------------------------------
 
-Checks for URLs.
+Checks for URLs. A `//` at the start of a URL does not start a comment.
