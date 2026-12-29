@@ -12,7 +12,6 @@ it's $foo
 END-X
 
 cat <<END-X
-	END-X
 $foo
 END-X
 
@@ -62,7 +61,7 @@ echo "foo"
 	["function", "cat"],
 	["operator", ["<<"]],
 	["string", [
-		"END-X\r\n\tEND-X\r\n",
+		"END-X\r\n",
 		["variable", "$foo"],
 		"\r\nEND-X"
 	]],

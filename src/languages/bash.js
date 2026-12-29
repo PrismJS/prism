@@ -131,14 +131,8 @@ export default {
 			'string': [
 				// Support for Here-documents https://en.wikipedia.org/wiki/Here_document
 				{
-					pattern: /((?:^|[^<])<<\s*)(\w[\w-]*)\s[\s\S]*?(?:\r?\n|\r)\2/,
-					lookbehind: true,
-					greedy: true,
-					inside: insideString,
-				},
-				// `<<-` allows tabs before the end marker
-				{
-					pattern: /((?:^|[^<])<<-\s*)(\w[\w-]*)\s[\s\S]*?(?:\r?\n|\r)\t*\2/,
+					// `<<-` allows tabs before the end marker. We allow them for `<<` too.
+					pattern: /((?:^|[^<])<<-?\s*)(\w[\w-]*)\s[\s\S]*?(?:\r?\n|\r)\t*\2/,
 					lookbehind: true,
 					greedy: true,
 					inside: insideString,
@@ -146,15 +140,7 @@ export default {
 				// Here-document with quotes around the tag
 				// → No expansion (so no “inside”).
 				{
-					pattern: /((?:^|[^<])<<\s*)(["'])(\w[\w-]*)\2\s[\s\S]*?(?:\r?\n|\r)\3/,
-					lookbehind: true,
-					greedy: true,
-					inside: {
-						'bash': commandAfterHeredoc,
-					},
-				},
-				{
-					pattern: /((?:^|[^<])<<-\s*)(["'])(\w[\w-]*)\2\s[\s\S]*?(?:\r?\n|\r)\t*\3/,
+					pattern: /((?:^|[^<])<<-?\s*)(["'])(\w[\w-]*)\2\s[\s\S]*?(?:\r?\n|\r)\t*\3/,
 					lookbehind: true,
 					greedy: true,
 					inside: {
