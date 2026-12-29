@@ -6,6 +6,15 @@ date: 2002-12-14
 times:
 	- 10:53
 	- 10:53:20.53
+	- 12:30
+	- 9:05
+	- 23:59
+	- 24:01
+	- 48:00:00
+ports:
+	- 80:80
+	- 8000:80
+user: 1000:984
 
 ----------------------------------------------------
 
@@ -23,9 +32,18 @@ times:
 	["punctuation", "-"],
 	["datetime", "10:53"],
 	["punctuation", "-"],
-	["datetime", "10:53:20.53"]
+	["datetime", "10:53:20.53"],
+	["punctuation", "-"], ["datetime", "12:30"],
+	["punctuation", "-"], ["datetime", "9:05"],
+	["punctuation", "-"], ["datetime", "23:59"],
+	["punctuation", "-"], ["datetime", "24:01"],
+	["punctuation", "-"], ["datetime", "48:00:00"],
+	["key", "ports"], ["punctuation", ":"],
+	["punctuation", "-"], " 80:80\r\n\t",
+	["punctuation", "-"], " 8000:80\r\n",
+	["key", "user"], ["punctuation", ":"], " 1000:984"
 ]
 
 ----------------------------------------------------
 
-Checks for dates, times and datetimes.
+Checks for dates, times and datetimes, and that port mappings and user IDs are not highlighted as times.

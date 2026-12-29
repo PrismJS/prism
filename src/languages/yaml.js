@@ -67,7 +67,7 @@ export default {
 			'comment': /#.*/,
 			'key': {
 				pattern: RegExp(
-					/((?:^|[:\-,[{\r\n?])[ \t]*(?:<<prop>>[ \t]+)?)<<key>>(?=\s*:\s)/.source
+					/((?:^|[:\-,[{\r\n?])[ \t]*(?:<<prop>>[ \t]+)?)<<key>>(?=\s*:(?:\s|$))/.source
 						.replace(/<<prop>>/g, () => properties)
 						.replace(/<<key>>/g, () => '(?:' + plainKey + '|' + string + ')')
 				),
@@ -82,7 +82,7 @@ export default {
 			},
 			'datetime': {
 				pattern: createValuePattern(
-					/\d{4}-\d\d?-\d\d?(?:[tT]|[ \t]+)\d\d?:\d{2}:\d{2}(?:\.\d*)?(?:[ \t]*(?:Z|[-+]\d\d?(?::\d{2})?))?|\d{4}-\d{2}-\d{2}|\d\d?:\d{2}(?::\d{2}(?:\.\d*)?)?/
+					/\d{4}-\d\d?-\d\d?(?:[tT]|[ \t]+)\d\d?:\d{2}:\d{2}(?:\.\d*)?(?:[ \t]*(?:Z|[-+]\d\d?(?::\d{2})?))?|\d{4}-\d{2}-\d{2}|\d\d?:[0-5]\d(?::\d{2}(?:\.\d*)?)?/
 						.source
 				),
 				alias: 'number',
