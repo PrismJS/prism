@@ -1,3 +1,14 @@
+// The arguments can hold tuples, arrays and function types, so brackets nest and the `>` of `->` closes nothing.
+// A `?` after a space is a ternary, and a `>` after a space is a comparison, unless it starts the line.
+let genericArguments = /[\w\s,.:@~`]|&(?!&)|(?<!\s)\?|->/.source;
+for (let i = 0; i < 3; i++) {
+	genericArguments =
+		/[\w\s,.:@~`]|&(?!&)|(?<!\s)\?|->|(?<=\w)<(?:<self>)+>(?<!\S[ \t]+>)|\((?:<self>)*\)|\[(?:<self>)*\]/.source.replace(
+			/<self>/g,
+			() => genericArguments
+		);
+}
+
 /** @type {import('../types.d.ts').LanguageProto<'swift'>} */
 export default {
 	id: 'swift',
@@ -91,6 +102,24 @@ export default {
 				'punctuation': /[(),]/,
 			},
 		},
+		'generics': {
+			// `<` has to touch the name before it, so that `a < b` stays a comparison.
+			// Only the names in declarations, which can be operators (e.g. `func == <T>`), can have a space after them.
+			pattern: RegExp(
+				/(\b[a-z_]\w*`?|\binit[?!]|\b(?:actor|class|enum|func|struct|typealias)\s+(?:\w+|[-+*/%=!<>&|^~?.]+)\s*)/
+					.source +
+					`<(?:${genericArguments})+>` +
+					/(?<!\S[ \t]+>)(?![\w"#$+=>~]|!\w|-(?!>))/.source,
+				'i'
+			),
+			lookbehind: true,
+			greedy: true, // to see the string after `>` in `a<b, c>"d"`
+			inside: {
+				'punctuation': /^<|>$/,
+				$inner: 'swift',
+			},
+		},
+
 		'literal': {
 			pattern:
 				/#(?:colorLiteral|column|dsohandle|file(?:ID|Literal|Path)?|function|imageLiteral|line)\b/,

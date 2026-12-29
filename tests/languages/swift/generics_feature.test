@@ -1,0 +1,459 @@
+let a: Array<String> = f<String>()
+let b: Dictionary<String, Array<Set<Int>>> = [:]
+let c: Array<(Int?, [String: Set<Int>]) -> Void>?
+struct Box<T> {}
+struct Pair<
+	T: A & B,
+	U: ~Copyable
+> {}
+init?<S>(s: S) where S == Array<Int> {}
+func foo <T: Equatable>(x: T) -> Box<T> {}
+func ==<T>(l: Box<T>, r: Box<T>) -> Bool
+func < <T>(l: Box<T>, r: Box<T>) -> Bool
+@Published<Int> var d // e<Int>()
+"e<Int> \(e<Int>())"
+
+// not generics
+a < b
+x < y && y > z
+x<y && y>z
+x < 0 || y > 1
+x<y ? a : b>(c)
+f(a < b, c > d)
+f(a<b, c>d)
+f(a<b, c > d)
+f(a<b, c>-d)
+if a<b, c>"d" {}
+if a<b, c>"""
+	d
+	""" {}
+if a<b, c>#"d"# {}
+if a<b, c>##"d"## {}
+a << b >> c
+a<<b>>c
+a<=b, c>=d
+a <-> b
+0..<n
+0...n
+func < (l: A, r: A) -> Bool
+sorted(by: <)
+
+----------------------------------------------------
+
+[
+	["keyword", "let"],
+	" a",
+	["punctuation", ":"],
+	["class-name", "Array"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "String"],
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	" f",
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "String"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	["punctuation", ")"],
+
+	["keyword", "let"],
+	" b",
+	["punctuation", ":"],
+	["class-name", "Dictionary"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "String"],
+		["punctuation", ","],
+		["class-name", "Array"],
+		["generics", [
+			["punctuation", "<"],
+			["class-name", "Set"],
+			["generics", [
+				["punctuation", "<"],
+				["class-name", "Int"],
+				["punctuation", ">"]
+			]],
+			["punctuation", ">"]
+		]],
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	["punctuation", "["],
+	["punctuation", ":"],
+	["punctuation", "]"],
+
+	["keyword", "let"],
+	" c",
+	["punctuation", ":"],
+	["class-name", "Array"],
+	["generics", [
+		["punctuation", "<"],
+		["punctuation", "("],
+		["class-name", "Int"],
+		["operator", "?"],
+		["punctuation", ","],
+		["punctuation", "["],
+		["class-name", "String"],
+		["punctuation", ":"],
+		["class-name", "Set"],
+		["generics", [
+			["punctuation", "<"],
+			["class-name", "Int"],
+			["punctuation", ">"]
+		]],
+		["punctuation", "]"],
+		["punctuation", ")"],
+		["operator", "->"],
+		["class-name", "Void"],
+		["punctuation", ">"]
+	]],
+	["operator", "?"],
+
+	["keyword", "struct"],
+	["class-name", "Box"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "struct"],
+	["class-name", "Pair"],
+	["generics", [
+		["punctuation", "<"],
+
+		["class-name", "T"],
+		["punctuation", ":"],
+		["class-name", "A"],
+		["operator", "&"],
+		["class-name", "B"],
+		["punctuation", ","],
+
+		["class-name", "U"],
+		["punctuation", ":"],
+		["operator", "~"],
+		["class-name", "Copyable"],
+
+		["punctuation", ">"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "init"],
+	["operator", "?"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "S"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	"s",
+	["punctuation", ":"],
+	["class-name", "S"],
+	["punctuation", ")"],
+	["keyword", "where"],
+	["class-name", "S"],
+	["operator", "=="],
+	["class-name", "Array"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "Int"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "func"],
+	["function-definition", "foo"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ":"],
+		["class-name", "Equatable"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	"x",
+	["punctuation", ":"],
+	["class-name", "T"],
+	["punctuation", ")"],
+	["operator", "->"],
+	["class-name", "Box"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "func"],
+	["operator", "=="],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	"l",
+	["punctuation", ":"],
+	["class-name", "Box"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", ","],
+	" r",
+	["punctuation", ":"],
+	["class-name", "Box"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", ")"],
+	["operator", "->"],
+	["class-name", "Bool"],
+
+	["keyword", "func"],
+	["operator", "<"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	"l",
+	["punctuation", ":"],
+	["class-name", "Box"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", ","],
+	" r",
+	["punctuation", ":"],
+	["class-name", "Box"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", ")"],
+	["operator", "->"],
+	["class-name", "Bool"],
+
+	["attribute", "@Published"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "Int"],
+		["punctuation", ">"]
+	]],
+	["keyword", "var"],
+	" d ",
+	["comment", "// e<Int>()"],
+
+	["string-literal", [
+		["string", "\"e<Int> "],
+		["interpolation-punctuation", "\\("],
+		["interpolation", [
+			"e",
+			["generics", [
+				["punctuation", "<"],
+				["class-name", "Int"],
+				["punctuation", ">"]
+			]],
+			["punctuation", "("],
+			["punctuation", ")"]
+		]],
+		["interpolation-punctuation", ")"],
+		["string", "\""]
+	]],
+
+	["comment", "// not generics"],
+
+	"\r\na ",
+	["operator", "<"],
+	" b\r\nx ",
+	["operator", "<"],
+	" y ",
+	["operator", "&&"],
+	" y ",
+	["operator", ">"],
+	" z\r\nx",
+	["operator", "<"],
+	"y ",
+	["operator", "&&"],
+	" y",
+	["operator", ">"],
+	"z\r\nx ",
+	["operator", "<"],
+	["number", "0"],
+	["operator", "||"],
+	" y ",
+	["operator", ">"],
+	["number", "1"],
+
+	"\r\nx",
+	["operator", "<"],
+	"y ",
+	["operator", "?"],
+	" a ",
+	["punctuation", ":"],
+	" b",
+	["operator", ">"],
+	["punctuation", "("],
+	"c",
+	["punctuation", ")"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a ",
+	["operator", "<"],
+	" b",
+	["punctuation", ","],
+	" c ",
+	["operator", ">"],
+	" d",
+	["punctuation", ")"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	"d",
+	["punctuation", ")"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c ",
+	["operator", ">"],
+	" d",
+	["punctuation", ")"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">-"],
+	"d",
+	["punctuation", ")"],
+
+	["keyword", "if"],
+	" a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["string-literal", [
+		["string", "\"d\""]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "if"],
+	" a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["string-literal", [
+		["string", "\"\"\"\r\n\td\r\n\t\"\"\""]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "if"],
+	" a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["string-literal", [
+		["string", "#\"d\"#"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "if"],
+	" a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["string-literal", [
+		["string", "##\"d\"##"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	"\r\na ",
+	["operator", "<<"],
+	" b ",
+	["operator", ">>"],
+	" c\r\na",
+	["operator", "<<"],
+	"b",
+	["operator", ">>"],
+	"c\r\na",
+	["operator", "<="],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">="],
+	"d\r\na ",
+	["operator", "<->"],
+	" b\r\n",
+
+	["number", "0"],
+	["operator", "..<"],
+	"n\r\n",
+
+	["number", "0"],
+	["operator", "..."],
+	"n\r\n",
+
+	["keyword", "func"],
+	["operator", "<"],
+	["punctuation", "("],
+	"l",
+	["punctuation", ":"],
+	["class-name", "A"],
+	["punctuation", ","],
+	" r",
+	["punctuation", ":"],
+	["class-name", "A"],
+	["punctuation", ")"],
+	["operator", "->"],
+	["class-name", "Bool"],
+
+	["function", "sorted"],
+	["punctuation", "("],
+	"by",
+	["punctuation", ":"],
+	["operator", "<"],
+	["punctuation", ")"]
+]
