@@ -6,6 +6,7 @@ if {$x} { # bar
 }
 .b configure -bg #ffffff -fg black
 list {#fff #000}
+bind Entry <Alt-KeyPress> {# nothing}
 
 ----------------------------------------------------
 
@@ -37,7 +38,16 @@ list {#fff #000}
 	["keyword", "list"],
 	["punctuation", "{"],
 	"#fff #000",
-	["punctuation", "}"]
+	["punctuation", "}"],
+
+	"\r\nbind Entry ",
+	["operator", "<"],
+	"Alt",
+	["operator", "-"],
+	"KeyPress",
+	["operator", ">"],
+	["punctuation", "{"],
+	["comment", "# nothing}"]
 ]
 
 ----------------------------------------------------
