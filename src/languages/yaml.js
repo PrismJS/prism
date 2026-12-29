@@ -37,11 +37,7 @@ export default {
 			);
 		// https://yaml.org/spec/1.2.2/#732-single-quoted-style
 		// The only escape sequence in single-quoted strings is `''`.
-		const string =
-			/"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\r\n]|'')*'/.source +
-			'|' +
-			// `\'` is not valid, but we support it if the string could not be matched otherwise
-			/'(?:[^'\\\r\n]|\\.)*'/.source;
+		const string = /"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\r\n]|'')*'/.source;
 
 		/**
 		 * @param {string} value
