@@ -44,24 +44,26 @@ export default {
 					// https://kotlinlang.org/spec/expressions.html#string-interpolation-expressions
 					'string-literal': [
 						{
-							pattern: /"""(?:[^$]|\$(?:(?!\{)|\{[^{}]*\}))*?"""/,
+							pattern: /"""(?:[^$]|\$(?:(?!\{)|\{(?:[^{}]|\{[^{}]*\})*\}))*?"""/,
 							alias: 'multiline',
 							greedy: true,
 							inside: {
 								'interpolation': {
-									pattern: /\$(?:[a-z_]\w*|\{[^{}]*\})/i,
+									pattern: /\$(?:[a-z_]\w*|\{(?:[^{}]|\{[^{}]*\})*\})/i,
 									inside: interpolationInside,
 								},
 								'string': /[\s\S]+/,
 							},
 						},
 						{
-							pattern: /"(?:[^"\\\r\n$]|\\.|\$(?:(?!\{)|\{[^{}]*\}))*"/,
+							pattern:
+								/"(?:[^"\\\r\n$]|\\.|\$(?:(?!\{)|\{(?:[^{}]|\{[^{}]*\})*\}))*"/,
 							alias: 'singleline',
 							greedy: true,
 							inside: {
 								'interpolation': {
-									pattern: /((?:^|[^\\])(?:\\{2})*)\$(?:[a-z_]\w*|\{[^{}]*\})/i,
+									pattern:
+										/((?:^|[^\\])(?:\\{2})*)\$(?:[a-z_]\w*|\{(?:[^{}]|\{[^{}]*\})*\})/i,
 									lookbehind: true,
 									inside: interpolationInside,
 								},
