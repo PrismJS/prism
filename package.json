@@ -81,7 +81,7 @@
 		"@types/benchmark": "^2.1.5",
 		"@types/chai": "^5.2.3",
 		"@types/clean-css": "^4.2.11",
-		"@types/jsdom": "^21.1.7",
+		"@types/jsdom": "^28.0.3",
 		"@types/mocha": "^10.0.10",
 		"@types/node": "^22.20.5",
 		"@types/yargs": "^17.0.35",
@@ -95,9 +95,8 @@
 		"eslint-plugin-jsdoc": "^50.8.0",
 		"eslint-plugin-regexp": "^2.10.0",
 		"globals": "^16.5.0",
-		"htmlparser2": "^10.1.0",
 		"husky": "^9.1.7",
-		"jsdom": "^24.1.3",
+		"jsdom": "^28.1.0",
 		"lint-staged": "^16.4.0",
 		"magic-string": "^0.30.21",
 		"mocha": "^12.0.3",
@@ -119,7 +118,11 @@
 		"yargs": "^17.7.3"
 	},
 	"overrides": {
-		"xml2js": "^0.6.2"
+		"xml2js": "^0.6.2",
+		"mocha": {
+			"glob": "^15.0.19",
+			"minimatch": "^11.0.30"
+		}
 	},
 	"lint-staged": {
 		"*": "prettier --write --ignore-unknown"
