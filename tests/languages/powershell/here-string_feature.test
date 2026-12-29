@@ -68,8 +68,7 @@ $s = @"
 	["variable", "$parts"],
 	" = ",
 	["variable", "$address"],
-	["operator", "-"],
-	"split ",
+	["operator", "-split"],
 	["string", "'@'"],
 
 	["variable", "$user"],

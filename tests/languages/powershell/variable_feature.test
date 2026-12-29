@@ -1,5 +1,11 @@
 $foo $bar_baz $var4u $1 $true_as $falsey
 
+$env:PATH $script:count $Global:a
+${save-items} ${Env:ProgramFiles(x86)} ${this`{value`}is}
+"$env:USERNAME: ${my var}"
+$a::b $_.Name
+"The value of `$a and `${a} is $a"
+
 ----------------------------------------------------
 
 [
@@ -8,8 +14,33 @@ $foo $bar_baz $var4u $1 $true_as $falsey
 	["variable", "$var4u"],
 	["variable", "$1"],
 	["variable", "$true_as"],
-	["variable", "$falsey"]
+	["variable", "$falsey"],
+
+	["variable", "$env:PATH"],
+	["variable", "$script:count"],
+	["variable", "$Global:a"],
+	["variable", "${save-items}"],
+	["variable", "${Env:ProgramFiles(x86)}"],
+	["variable", "${this`{value`}is}"],
+	["string", [
+		"\"",
+		["variable", "$env:USERNAME"],
+		": ",
+		["variable", "${my var}"],
+		"\""
+	]],
+	["variable", "$a"],
+	"::b ",
+	["variable", "$_"],
+	["punctuation", "."],
+	"Name\r\n",
+	["string", [
+		"\"The value of `$a and `${a} is ",
+		["variable", "$a"],
+		"\""
+	]]
 ]
+
 ----------------------------------------------------
 
 Testing variables

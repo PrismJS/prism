@@ -3,6 +3,11 @@
 -is -isNot -as
 -= += *= /= %= - + * / % -- ++
 
+-ceq -cne -cgt -cge -clt -cle -clike -cnotlike -cmatch -cnotmatch
+-ccontains -cnotcontains -cin -cnotin -creplace -csplit
+-ieq -inotlike -imatch -iin -ireplace -isplit
+-split -f -bnot
+
 ----------------------------------------------------
 
 [
@@ -47,9 +52,35 @@
 	["operator", "/"],
 	["operator", "%"],
 	["operator", "--"],
-	["operator", "++"]
+	["operator", "++"],
 
+	["operator", "-ceq"],
+	["operator", "-cne"],
+	["operator", "-cgt"],
+	["operator", "-cge"],
+	["operator", "-clt"],
+	["operator", "-cle"],
+	["operator", "-clike"],
+	["operator", "-cnotlike"],
+	["operator", "-cmatch"],
+	["operator", "-cnotmatch"],
+	["operator", "-ccontains"],
+	["operator", "-cnotcontains"],
+	["operator", "-cin"],
+	["operator", "-cnotin"],
+	["operator", "-creplace"],
+	["operator", "-csplit"],
+	["operator", "-ieq"],
+	["operator", "-inotlike"],
+	["operator", "-imatch"],
+	["operator", "-iin"],
+	["operator", "-ireplace"],
+	["operator", "-isplit"],
+	["operator", "-split"],
+	["operator", "-f"],
+	["operator", "-bnot"]
 ]
+
 ----------------------------------------------------
 
 Testing operators.
