@@ -7,8 +7,10 @@ export default {
 	alias: ['hbs', 'mustache'],
 	grammar: {
 		'handlebars': {
-			// A `{{!-- comment --}}` can contain `}}`
-			pattern: /\{\{~?!(?=--)[\s\S]*?--~?\}\}|\{\{\{[\s\S]+?\}\}\}|\{\{[\s\S]+?\}\}/,
+			// A `{{!-- comment --}}` can contain `}}`, but not the start of another comment,
+			// because in Mustache `{{!-- comment }}` is complete
+			pattern:
+				/\{\{~?!(?=--)(?:(?!\{\{~?!)[\s\S])*?--~?\}\}|\{\{\{[\s\S]+?\}\}\}|\{\{[\s\S]+?\}\}/,
 			inside: {
 				'comment': /^\{\{~?![\s\S]+/,
 				'delimiter': {

@@ -13,6 +13,7 @@ bar
 {{~!-- {{foo}} --~}}
 {{!-- foo --}}{{!-- bar --}}
 {{!--}} foo {{!-- bar --}}
+{{!-- foo }} bar {{!-- baz --}}
 
 ----------------------------------------------------
 
@@ -30,7 +31,10 @@ bar
 	["handlebars", [["comment", "{{!-- bar --}}"]]],
 	["handlebars", [["comment", "{{!--}}"]]],
 	" foo ",
-	["handlebars", [["comment", "{{!-- bar --}}"]]]
+	["handlebars", [["comment", "{{!-- bar --}}"]]],
+	["handlebars", [["comment", "{{!-- foo }}"]]],
+	" bar ",
+	["handlebars", [["comment", "{{!-- baz --}}"]]]
 ]
 
 ----------------------------------------------------
