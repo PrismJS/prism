@@ -18,6 +18,7 @@ x %`% y %`% z
 `` + `foo`
 `a``b`
 'string with `backtick`' + `a'b`
+r"(`)" + `r"(a)"`
 x <- `unclosed
 
 ----------------------------------------------------
@@ -195,6 +196,14 @@ x <- `unclosed
 	["identifier", [
 		["punctuation", "`"],
 		"a'b",
+		["punctuation", "`"]
+	]],
+
+	["raw-string", "r\"(`)\""],
+	["operator", "+"],
+	["identifier", [
+		["punctuation", "`"],
+		"r\"(a)\"",
 		["punctuation", "`"]
 	]],
 

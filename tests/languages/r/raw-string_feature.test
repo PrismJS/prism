@@ -1,0 +1,46 @@
+r"()"
+r"(c:\path\to\"file")"
+R'(single 'quoted' raw)'
+r"[brackets]"
+R'{braces}'
+r"|pipes|"
+r"--(contains )" and )-" inside)--"
+R'---[multi
+line raw string]---'
+foo.r"(not a raw string)"
+bar_r"(not a raw string)"
+αr"(not a raw string)"
+r"(a)" + r"(b)"
+r"(a # b)" # comment
+r"--(contains )---" extra)--"
+r"(\)"
+"str r'(not raw)'"
+# comment r"(not raw)"
+r"(a]"
+
+----------------------------------------------------
+
+[
+	["raw-string", "r\"()\""],
+	["raw-string", "r\"(c:\\path\\to\\\"file\")\""],
+	["raw-string", "R'(single 'quoted' raw)'"],
+	["raw-string", "r\"[brackets]\""],
+	["raw-string", "R'{braces}'"],
+	["raw-string", "r\"|pipes|\""],
+	["raw-string", "r\"--(contains )\" and )-\" inside)--\""],
+	["raw-string", "R'---[multi\r\nline raw string]---'"],
+	"\r\nfoo.r", ["string", "\"(not a raw string)\""],
+	"\r\nbar_r", ["string", "\"(not a raw string)\""],
+	"\r\nαr", ["string", "\"(not a raw string)\""],
+	["raw-string", "r\"(a)\""], ["operator", "+"], ["raw-string", "r\"(b)\""],
+	["raw-string", "r\"(a # b)\""], ["comment", "# comment"],
+	["raw-string", "r\"--(contains )---\" extra)--\""],
+	["raw-string", "r\"(\\)\""],
+	["string", "\"str r'(not raw)'\""],
+	["comment", "# comment r\"(not raw)\""],
+	"\r\nr", ["string", "\"(a]\""]
+]
+
+----------------------------------------------------
+
+Checks for raw string literals.
