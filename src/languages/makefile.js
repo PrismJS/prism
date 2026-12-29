@@ -17,7 +17,8 @@ export default {
 		},
 
 		'target': {
-			pattern: /^(?:[^:=\s]|[ \t]+(?![\s:]))+(?=\s*:(?!=))/m,
+			// A line that starts with a tab is part of a recipe
+			pattern: /^(?!\t)(?:[^:=\s]|[ \t]+(?![\s:]))+(?=\s*:(?!:{0,2}=))/m,
 			alias: 'symbol',
 			inside: {
 				'variable': /\$+(?:(?!\$)[^(){}:#=\s]+|(?=[({]))/,

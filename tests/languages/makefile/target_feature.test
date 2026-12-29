@@ -2,6 +2,11 @@ edit :
 %oo:
 $(foo):
 
+run: app
+	docker run -p 8080:80 app
+	$(CC) -o $@ $(SRC:.c=.o)
+FOO ::= 1
+
 ----------------------------------------------------
 
 [
@@ -15,9 +20,32 @@ $(foo):
 		["variable", "$"],
 		"(foo)"
 	]],
-	["punctuation", ":"]
+	["punctuation", ":"],
+
+	["target", ["run"]],
+	["punctuation", ":"],
+	" app\r\n\tdocker run -p 8080",
+	["punctuation", ":"],
+	"80 app\r\n\t",
+	["variable", "$"],
+	["punctuation", "("],
+	"CC",
+	["punctuation", ")"],
+	" -o ",
+	["variable", "$@"],
+	["variable", "$"],
+	["punctuation", "("],
+	"SRC",
+	["punctuation", ":"],
+	".c",
+	["operator", "="],
+	".o",
+	["punctuation", ")"],
+	"\r\nFOO ",
+	["operator", "::="],
+	" 1"
 ]
 
 ----------------------------------------------------
 
-Checks for targets, optionally containing interpolation.
+Checks for targets, optionally containing interpolation. Recipe lines and variables are not targets.
