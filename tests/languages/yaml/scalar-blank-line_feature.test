@@ -1,0 +1,63 @@
+run: |
+  echo one
+
+  name: 'two' # x
+  
+    - three
+
+next: 1
+first: |
+
+  a: 1
+
+list:
+  - text: >
+      # one
+
+
+      [two]
+
+    next: 2
+
+# - run: |
+  - 3
+
+----------------------------------------------------
+
+[
+	["key", "run"],
+	["punctuation", ":"],
+	["punctuation", "|"],
+	["scalar", "\r\n  echo one\r\n\r\n  name: 'two' # x\r\n  \r\n    - three"],
+
+	["key", "next"],
+	["punctuation", ":"],
+	["number", "1"],
+
+	["key", "first"],
+	["punctuation", ":"],
+	["punctuation", "|"],
+	["scalar", "\r\n\r\n  a: 1"],
+
+	["key", "list"],
+	["punctuation", ":"],
+
+	["punctuation", "-"],
+	["key", "text"],
+	["punctuation", ":"],
+	["punctuation", ">"],
+	["scalar", "\r\n      # one\r\n\r\n\r\n      [two]"],
+
+	["key", "next"],
+	["punctuation", ":"],
+	["number", "2"],
+
+	["comment", "# - run: |"],
+
+	["punctuation", "-"],
+	["number", "3"]
+]
+
+----------------------------------------------------
+
+Checks that a block scalar continues after blank lines and ends at a less indented line, and that a commented-out block scalar does not include the code after it.

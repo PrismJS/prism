@@ -1,0 +1,93 @@
+strip: |-
+  a: 1
+keep: >+
+  b: 2
+indentation: |2
+  c: 3
+indentation-strip: >2-
+  d: 4
+keep-indentation: |+2
+  e: 5
+comment: >- # note
+  f: 6
+own-line:
+  |
+  g: 7
+list:
+  - |-
+    h: 8
+map:
+  empty: |-
+  next: 9
+
+----------------------------------------------------
+
+[
+	["key", "strip"],
+	["punctuation", ":"],
+	["punctuation", "|"],
+	["punctuation", "-"],
+	["scalar", "\r\n  a: 1"],
+
+	["key", "keep"],
+	["punctuation", ":"],
+	["punctuation", ">"],
+	"+",
+	["scalar", "\r\n  b: 2"],
+
+	["key", "indentation"],
+	["punctuation", ":"],
+	["punctuation", "|"],
+	"2",
+	["scalar", "\r\n  c: 3"],
+
+	["key", "indentation-strip"],
+	["punctuation", ":"],
+	["punctuation", ">"],
+	"2-",
+	["scalar", "\r\n  d: 4"],
+
+	["key", "keep-indentation"],
+	["punctuation", ":"],
+	["punctuation", "|"],
+	"+2",
+	["scalar", "\r\n  e: 5"],
+
+	["key", "comment"],
+	["punctuation", ":"],
+	["punctuation", ">"],
+	["punctuation", "-"],
+	["comment", "# note"],
+	["scalar", "\r\n  f: 6"],
+
+	["key", "own-line"],
+	["punctuation", ":"],
+	["punctuation", "|"],
+	["scalar", "\r\n  g: 7"],
+
+	["key", "list"],
+	["punctuation", ":"],
+
+	["punctuation", "-"],
+	["punctuation", "|"],
+	["punctuation", "-"],
+	["scalar", "\r\n    h: 8"],
+
+	["key", "map"],
+	["punctuation", ":"],
+
+	["key", "empty"],
+	["punctuation", ":"],
+	["punctuation", "|"],
+	["punctuation", "-"],
+
+	["key", "next"],
+	["punctuation", ":"],
+	["number", "9"]
+]
+
+----------------------------------------------------
+
+Checks that a block scalar is highlighted after a header with chomping and indentation indicators or a comment, and that an empty block scalar does not include the next key.
+
+See https://yaml.org/spec/1.2.2/#811-block-scalar-headers
