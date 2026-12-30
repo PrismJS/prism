@@ -12,7 +12,6 @@ pre[class*="language-"] {
 	color: black;
 	background: none;
 	font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
-	font-size: 1em;
 	text-align: left;
 	white-space: pre;
 	word-spacing: normal;
@@ -39,6 +38,7 @@ pre[class*="language-"] {
 }
 
 pre[class*="language-"] > code {
+	font-size: 1em;
 	position: relative;
 	z-index: 1;
 	border-left: 10px solid #358ccb;

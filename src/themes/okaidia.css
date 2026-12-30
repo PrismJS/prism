@@ -13,7 +13,6 @@ pre[class*="language-"] {
 	background: none;
 	text-shadow: 0 1px rgba(0, 0, 0, 0.3);
 	font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
-	font-size: 1em;
 	text-align: left;
 	white-space: pre;
 	word-spacing: normal;
@@ -37,6 +36,10 @@ pre[class*="language-"] {
 	margin: 0.5em 0;
 	overflow: auto;
 	border-radius: 0.3em;
+}
+
+pre[class*="language-"] > code {
+	font-size: 1em;
 }
 
 :not(pre) > code[class*="language-"],
