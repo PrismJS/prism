@@ -16,6 +16,15 @@ export default {
 			// https://docs.oracle.com/en/database/oracle/oracle-database/21/lnpls/plsql-language-fundamentals.html#GUID-96A42F7C-7A71-4B90-8255-CA9C8BD9722E
 			'operator': /:=?|=>|[<>^~!]=|\.\.|\|\||\*\*|[-+*/%<>=@]/,
 			$insert: {
+				// https://docs.oracle.com/en/database/oracle/oracle-database/21/lnpls/plsql-language-fundamentals.html
+				'quoted-string': {
+					$before: 'string',
+					// q'[foo]', nq'{foo}', q'!foo!'
+					pattern:
+						/\bn?q'(?:\[[\s\S]*?\]|\{[\s\S]*?\}|\([\s\S]*?\)|<[\s\S]*?>|([^\s[{(<])[\s\S]*?\1)'/i,
+					greedy: true,
+					alias: 'string',
+				},
 				'label': {
 					$before: 'operator',
 					pattern: /<<\s*\w+\s*>>/,

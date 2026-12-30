@@ -1,0 +1,30 @@
+q'[it's]'
+q'{it's}'
+q'(it's)'
+q'<it's>'
+q'!it's!'
+Q'"it's"'
+nq'|it's|'
+q'[a]b' c]'
+q'[foo
+bar]'
+'foo' || 'it''s'
+
+----------------------------------------------------
+
+[
+	["quoted-string", "q'[it's]'"],
+	["quoted-string", "q'{it's}'"],
+	["quoted-string", "q'(it's)'"],
+	["quoted-string", "q'<it's>'"],
+	["quoted-string", "q'!it's!'"],
+	["quoted-string", "Q'\"it's\"'"],
+	["quoted-string", "nq'|it's|'"],
+	["quoted-string", "q'[a]b' c]'"],
+	["quoted-string", "q'[foo\r\nbar]'"],
+	["string", "'foo'"], ["operator", "||"], ["string", "'it''s'"]
+]
+
+----------------------------------------------------
+
+Checks for strings with alternative quoting.
