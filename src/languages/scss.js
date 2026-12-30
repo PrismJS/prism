@@ -8,7 +8,9 @@ export default {
 		return {
 			// An unclosed `/*` runs to the end of the code, but not when a quote or `)` follows it on its line,
 			// as in `@import "./components/*.scss";` or `url(/img/*.png)`, where it is inside a string or a URL.
-			'comment': /(?<!\\)(?:\/\*(?:[\s\S]*?\*\/|(?=[^"')\r\n]*(?![^\r\n]))[\s\S]*)|\/\/.*)/,
+			// A `//` at the start of a URL, as in `url(https://example.com)`, starts no comment either.
+			'comment':
+				/(?<!\\)(?:\/\*(?:[\s\S]*?\*\/|(?=[^"')\r\n]*(?![^\r\n]))[\s\S]*)|(?<!\burl\((?:https?:)?)\/\/.*)/i,
 			'atrule': {
 				pattern:
 					/(?=@)(?<=(?:^|[{;]|(?<!#\{[^{}]*)\})\s*)@[\w-](?:\([^()]+\)|#\{[^{}]*\}|"(?:\\(?:\r\n|[\s\S])|[^"\\\r\n])*"|'(?:\\(?:\r\n|[\s\S])|[^'\\\r\n])*'|\\(?:[\s\S]|$)|[^;{}\s"'()\\]|\s+(?!\s))*?(?=\s*(?:[;{}]|$))/,
@@ -18,7 +20,7 @@ export default {
 				},
 			},
 			// url, compassified
-			'url': /(?<![-a-z])(?:[-a-z]+-)?url(?=\()/i,
+			'url': [/(?<=\burl\()[^\s"'()$#]+(?=\))/i, /(?<![-a-z])(?:[-a-z]+-)?url(?=\()/i],
 			// CSS selector regex is not appropriate for Sass
 			// since there can be lot more things (var, @ directive, nesting..)
 			// a selector must start at the end of a property or after a brace (end of other rules or nesting)

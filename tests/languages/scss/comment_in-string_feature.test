@@ -22,7 +22,7 @@ a { b: url(/img/*.png); }
 	["punctuation", ":"],
 	["url", "url"],
 	["punctuation", "("],
-	"/img/*.png",
+	["url", "/img/*.png"],
 	["punctuation", ")"],
 	["punctuation", ";"],
 	["punctuation", "}"]
