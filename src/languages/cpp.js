@@ -80,16 +80,6 @@ export default {
 			},
 		});
 
-		// Without this, the digits between two separators are a character literal: 1'000'000
-		const macro = /** @type {GrammarToken & { inside: Grammar }} */ (cpp['macro']);
-		insertBefore(macro.inside, 'expression', {
-			'number': {
-				pattern:
-					/(?<![\w.])(?:0b[01]+(?:'[01]+)+|0x[\da-f.]*(?:'[\da-f.]+)+(?:p[+-]?\d+(?:'\d+)*)?|\.?\d[\d.]*(?:'[\d.]+)+(?:e[+-]?\d+(?:'\d+)*)?)[fluz]{0,4}/i,
-				greedy: true,
-			},
-		});
-
 		insertBefore(cpp, 'keyword', {
 			'generic-function': {
 				// `;` ends a statement, so `<` in `operator<` can't pair with a `>` after it.
@@ -143,8 +133,3 @@ export default {
 		return cpp;
 	},
 };
-
-/**
- * @typedef {import('../types.d.ts').Grammar} Grammar
- * @typedef {import('../types.d.ts').GrammarToken} GrammarToken
- */
