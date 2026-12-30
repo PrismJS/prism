@@ -101,12 +101,24 @@ describe('Compound language ids (outer:inner)', () => {
 		// one selector over both versions would pair the deleted `/*` with the inserted `*/`
 		const html = Prism.highlight(' a\n-/*\n b\n+*/\n c', 'diff:javascript');
 
-		// an unchanged line is in both versions, and the last selector's reading wins:
-		// here the inserted one, where it is code
+		// an unchanged line is in both versions, and when they disagree it is left untokenized
 		assert.include(html, '<span class="token prefix unchanged"> </span>b');
 		assert.notInclude(
 			html,
 			'<span class="token prefix unchanged"> </span><span class="token comment">b'
+		);
+	});
+
+	it('should leave an unchanged diff line untokenized when selectors disagree', ({ Prism }) => {
+		// the opening backtick closes only in the deleted document
+		const html = Prism.highlight(' const t = `hi\n-  there`;\n const x = 1;', 'diff:javascript');
+
+		// the conflicting unchanged line is left untokenized instead of taking the inserted reading
+		assert.include(html, '<span class="token prefix unchanged"> </span>const t = `hi');
+		// the later unchanged line agrees in both documents and stays highlighted
+		assert.include(
+			html,
+			'<span class="token prefix unchanged"> </span><span class="token keyword">const</span> x'
 		);
 	});
 
