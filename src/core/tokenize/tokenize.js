@@ -2,6 +2,7 @@ import { LinkedList } from '../linked-list.js';
 import singleton from '../prism.js';
 import { embed } from './embed.js';
 import { _matchGrammar } from './match.js';
+import { resolve } from './util.js';
 
 /**
  * This is the heart of Prism, and the most low-level function you can use. It accepts a string of text as input
@@ -16,6 +17,7 @@ import { _matchGrammar } from './match.js';
  * @param {Grammar} grammar An object containing the tokens to use.
  *
  * Usually a language definition like `Prism.languages.markup`.
+ * @param {Grammar} [self] The closest enclosing language grammar.
  * @returns {TokenStream} An array of strings and tokens, a token stream.
  * @example
  * let code = `var foo = 0;`;
@@ -26,7 +28,7 @@ import { _matchGrammar } from './match.js';
  *     }
  * });
  */
-export function tokenize (text, grammar) {
+export function tokenize (text, grammar, self = grammar) {
 	const prism = this ?? singleton;
 	const { $tokenize, $inner } = grammar;
 	if ($tokenize) {
@@ -34,7 +36,12 @@ export function tokenize (text, grammar) {
 	}
 	if ($inner != null) {
 		// Parts of the result are highlighted as the inner language
-		return embed(text, grammar, prism);
+		return embed(text, grammar, prism, self);
+	}
+
+	const resolved = resolve.call(prism, grammar, self);
+	if (!resolved) {
+		return [text];
 	}
 
 	const tokenList = new LinkedList();
@@ -44,7 +51,8 @@ export function tokenize (text, grammar) {
 		prism,
 		text,
 		tokenList,
-		/** @type {GrammarTokens} */ (grammar),
+		/** @type {GrammarTokens} */ (resolved.grammar),
+		resolved.self,
 		tokenList.head,
 		0
 	);

@@ -79,7 +79,7 @@ export default {
 						'expression': {
 							// Not `#`, because `#x` in a macro is the stringify operator
 							pattern: /[^\s#].*/,
-							inside: 'c',
+							inside: '$self',
 						},
 					},
 				},

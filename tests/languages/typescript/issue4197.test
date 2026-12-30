@@ -1,0 +1,17 @@
+`${x as string}`
+
+----------------------------------------------------
+
+[
+	["template-string", [
+		["template-punctuation", "`"],
+		["interpolation", [
+			["interpolation-punctuation", "${"],
+			"x ",
+			["keyword", "as"],
+			["builtin", "string"],
+			["interpolation-punctuation", "}"]
+		]],
+		["template-punctuation", "`"]
+	]]
+]

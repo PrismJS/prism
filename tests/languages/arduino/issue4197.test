@@ -1,0 +1,23 @@
+#define X f<byte>()
+
+----------------------------------------------------
+
+[
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "define"],
+		["macro-name", "X"],
+		["expression", [
+			["generic-function", [
+				["function", "f"],
+				["generic", [
+					["operator", "<"],
+					["keyword", "byte"],
+					["operator", ">"]
+				]]
+			]],
+			["punctuation", "("],
+			["punctuation", ")"]
+		]]
+	]]
+]

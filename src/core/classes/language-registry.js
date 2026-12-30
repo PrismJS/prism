@@ -26,6 +26,9 @@ export default class LanguageRegistry extends ComponentRegistry {
 	/** @type {WeakMap<LanguageProto, Language>} */
 	defs = new WeakMap();
 
+	/** @type {WeakSet<Grammar>} Resolved language grammars, as distinct from inline grammars. */
+	grammars = new WeakSet();
+
 	/**
 	 * Add a language definition to the registry.
 	 * This does not necessarily resolve the language.
@@ -212,7 +215,7 @@ export default class LanguageRegistry extends ComponentRegistry {
 	}
 }
 
-/** @import { LanguageProto, Languages } from '../../types.d.ts' */
+/** @import { Grammar, LanguageProto, Languages } from '../../types.d.ts' */
 
 /**
  * @typedef {object} ResolvedRef

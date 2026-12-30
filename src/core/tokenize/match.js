@@ -8,16 +8,14 @@ import { resolve, tokenizeByNamedGroups } from './util.js';
  * @param {string} text
  * @param {LinkedList<string | Token>} tokenList
  * @param {GrammarTokens} grammar
+ * @param {Grammar} self
  * @param {LinkedListHeadNode<string | Token> | LinkedListMiddleNode<string | Token>} startNode
  * @param {number} startPos
  * @param {RematchOptions} [rematch]
  * @returns {void}
  */
-export function _matchGrammar (text, tokenList, grammar, startNode, startPos, rematch) {
+export function _matchGrammar (text, tokenList, grammar, self, startNode, startPos, rematch) {
 	const prism = this ?? singleton;
-
-	// @ts-ignore
-	grammar = resolve.call(prism, grammar);
 
 	for (const token in grammar) {
 		const tokenValue = grammar[token];
@@ -39,7 +37,7 @@ export function _matchGrammar (text, tokenList, grammar, startNode, startPos, re
 
 			const patternObj = toGrammarToken(patterns[j]);
 			let { pattern, lookbehind = false, greedy = false, alias, inside } = patternObj;
-			const insideGrammar = resolve.call(prism, inside);
+			const resolved = resolve.call(prism, inside, self);
 
 			let flagsToAdd = '';
 
@@ -160,35 +158,27 @@ export function _matchGrammar (text, tokenList, grammar, startNode, startPos, re
 				if (byGroups?.some(arg => typeof arg === 'object')) {
 					content = byGroups
 						.map(arg => {
-							let content = typeof arg === 'string' ? arg : arg.content;
+							const text = typeof arg === 'string' ? arg : arg.content;
 							const type = typeof arg === 'string' ? undefined : arg.type;
 
-							if (insideGrammar) {
-								let localInsideGrammar = type ? insideGrammar[type] : insideGrammar;
-
-								if (typeof localInsideGrammar === 'function') {
-									// Late resolving
-									localInsideGrammar = resolve.call(
-										prism,
-										localInsideGrammar(match.groups)
-									);
-								}
-
-								if (localInsideGrammar) {
-									// @ts-ignore
-									content = tokenize.call(prism, content, localInsideGrammar);
-								}
+							let local = resolved;
+							if (type && resolved) {
+								// A named group can choose its grammar based on the match.
+								const group = /** @type {GroupGrammar} */ (resolved.grammar[type]);
+								const ref =
+									typeof group === 'function' ? group(match.groups) : group;
+								local = resolve.call(prism, ref, resolved.self);
 							}
 
-							return typeof arg === 'object' && arg.type
-								? new Token(arg.type, content)
-								: content;
+							const content = local
+								? tokenize.call(prism, text, local.grammar, local.self)
+								: text;
+							return type ? new Token(type, content) : content;
 						})
 						.flat(); // Flatten tokens like ['foo']
 				}
-				else if (insideGrammar) {
-					// @ts-ignore
-					content = tokenize.call(prism, content, insideGrammar);
+				else if (resolved) {
+					content = tokenize.call(prism, content, resolved.grammar, resolved.self);
 				}
 
 				const wrapped = new Token(token, content, alias, matchStr);
@@ -212,6 +202,7 @@ export function _matchGrammar (text, tokenList, grammar, startNode, startPos, re
 						text,
 						tokenList,
 						grammar,
+						self,
 						currentNode.prev,
 						pos,
 						nestedRematch
@@ -259,6 +250,10 @@ function toGrammarToken (pattern) {
 }
 
 /**
+ * @typedef {GrammarRef | ((groups: RegExpExecArray['groups']) => GrammarRef)} GroupGrammar
+ */
+
+/**
  * @typedef {object} RematchOptions
  * @property {string} cause
  * @property {number} reach
@@ -266,7 +261,7 @@ function toGrammarToken (pattern) {
 
 /**
  * @import { Prism } from '../prism.js';
- * @import { Grammar, GrammarToken, GrammarTokens, TokenStream, RegExpLike } from '../../types.d.ts';
+ * @import { Grammar, GrammarRef, GrammarToken, GrammarTokens, TokenStream, RegExpLike } from '../../types.d.ts';
  */
 
 /**

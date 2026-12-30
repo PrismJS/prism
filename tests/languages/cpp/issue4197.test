@@ -1,0 +1,14 @@
+#define N nullptr
+
+----------------------------------------------------
+
+[
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "define"],
+		["macro-name", "N"],
+		["expression", [
+			["keyword", "nullptr"]
+		]]
+	]]
+]

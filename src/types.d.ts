@@ -216,7 +216,7 @@ export interface GrammarToken {
 	 * Note: This can cause infinite recursion. Be careful when you embed different languages or even the same language into
 	 * each another.
 	 */
-	inside?: string | Grammar | null;
+	inside?: GrammarRef;
 }
 
 export type GrammarTokens = Partial<
@@ -225,9 +225,9 @@ export type GrammarTokens = Partial<
 
 export type GrammarSpecial = {
 	/**
-	 * An optional grammar object that will be appended to this grammar.
+	 * A grammar to append to this grammar. Use `$self` to append the enclosing language.
 	 */
-	$rest?: Grammar | string | null;
+	$rest?: GrammarRef;
 	/**
 	 * An inner language for parts of the tokenized code.
 	 *
@@ -245,7 +245,10 @@ export type GrammarSpecial = {
 };
 
 /**
- * A reference to a grammar: a language id, a grammar object, or a function returning one.
+ * A language id, a grammar object, or a function returning a grammar.
+ * `$self` refers to the closest enclosing language, including any extensions.
+ * Inline grammars keep that language. Embedding another language by id or by
+ * its resolved grammar switches to that language.
  */
 export type GrammarRef = Grammar | string | (() => Grammar) | null | undefined;
 

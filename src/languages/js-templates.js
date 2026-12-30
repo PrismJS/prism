@@ -35,7 +35,7 @@ function createTemplate (language, tag) {
 								pattern: /^\$\{|\}$/,
 								alias: 'punctuation',
 							},
-							$rest: 'javascript',
+							$rest: '$self',
 						},
 					},
 					$inner: language,

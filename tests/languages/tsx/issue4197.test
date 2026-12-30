@@ -1,0 +1,30 @@
+<View value={`${x as string}`} />
+
+----------------------------------------------------
+
+[
+	["tag", [
+		["punctuation", "<"],
+		["tag", [
+			["class-name", "View"]
+		]],
+		["attr-name", ["value"]],
+		["script", [
+			["script-punctuation", "="],
+			["punctuation", "{"],
+			["template-string", [
+				["template-punctuation", "`"],
+				["interpolation", [
+					["interpolation-punctuation", "${"],
+					"x ",
+					["keyword", "as"],
+					["builtin", "string"],
+					["interpolation-punctuation", "}"]
+				]],
+				["template-punctuation", "`"]
+			]],
+			["punctuation", "}"]
+		]],
+		["punctuation", "/>"]
+	]]
+]

@@ -1,0 +1,18 @@
+"#{uninitialized Int32}"
+
+----------------------------------------------------
+
+[
+	["string-literal", [
+		["string", "\""],
+		["interpolation", [
+			["delimiter", "#{"],
+			["content", [
+				["keyword", "uninitialized"],
+				" Int32"
+			]],
+			["delimiter", "}"]
+		]],
+		["string", "\""]
+	]]
+]
