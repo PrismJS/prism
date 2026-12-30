@@ -1,0 +1,106 @@
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "${HERE}"
+echo "done"
+echo "${name:-"default"}"
+echo "$(echo "a $(echo "b")") c"
+echo "$( (printf '%s' "inner") )"
+
+----------------------------------------------------
+
+[
+	["assign-left", ["HERE"]],
+	["operator", ["="]],
+	["string", [
+		"\"",
+		["variable", [
+			["variable", "$("],
+			["builtin", "cd"],
+			["string", [
+				"\"",
+				["variable", [
+					["variable", "$("],
+					["function", "dirname"],
+					["string", [
+						"\"",
+						["variable", [
+							"${",
+							["environment", "BASH_SOURCE"],
+							["punctuation", "["],
+							"0",
+							["punctuation", "]"],
+							"}"
+						]],
+						"\""
+					]],
+					["variable", ")"]
+				]],
+				"\""
+			]],
+			["operator", ["&&"]],
+			["builtin", "pwd"],
+			["variable", ")"]
+		]],
+		"\""
+	]],
+
+	["builtin", "cd"],
+	["string", [
+		"\"",
+		["variable", ["${HERE}"]],
+		"\""
+	]],
+
+	["builtin", "echo"],
+	["string", ["\"done\""]],
+
+	["builtin", "echo"],
+	["string", [
+		"\"",
+		["variable", [
+			"${name",
+			["operator", ":-"],
+			"\"default\"}"
+		]],
+		"\""
+	]],
+
+	["builtin", "echo"],
+	["string", [
+		"\"",
+		["variable", [
+			["variable", "$("],
+			["builtin", "echo"],
+			["string", [
+				"\"a ",
+				["variable", [
+					["variable", "$("],
+					["builtin", "echo"],
+					["string", ["\"b\""]],
+					["variable", ")"]
+				]],
+				"\""
+			]],
+			["variable", ")"]
+		]],
+		" c\""
+	]],
+
+	["builtin", "echo"],
+	["string", [
+		"\"",
+		["variable", [
+			["variable", "$("],
+			["punctuation", "("],
+			"printf ",
+			["string", "'%s'"],
+			["string", ["\"inner\""]],
+			["punctuation", ")"],
+			["variable", ")"]
+		]],
+		"\""
+	]]
+]
+
+----------------------------------------------------
+
+Checks that a double quote inside of a command substitution or parameter expansion in a string does not end the string.
