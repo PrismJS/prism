@@ -34,6 +34,52 @@ export default {
 		const tableLine = /\|?[ \t]*:?-{3,}:?[ \t]*(?:\|[ \t]*:?-{3,}:?[ \t]*)+\|?(?:\n|\r\n?)/
 			.source;
 
+		const fencedCode = {
+			'code-block': {
+				pattern: /^(.*(?:\n|\r\n?))[\s\S]+?(?=(?:\n|\r\n?).*$)/,
+				lookbehind: true,
+			},
+			'code-language': {
+				pattern: /^( *`+[ \t]*)(?:\{[^{}]*\}|[\w+#:-]+)/,
+				lookbehind: true,
+			},
+			'punctuation': /`+/,
+			/** @type {Grammar['$tokenize']} */
+			$tokenize (code, grammar, Prism) {
+				const tokens = Prism.tokenize(code, withoutTokenize(grammar));
+				const codeLang = tokens.find(
+					t => typeof t !== 'string' && t.type === 'code-language'
+				);
+				const codeBlock = tokens.find(
+					t => typeof t !== 'string' && t.type === 'code-block'
+				);
+				if (typeof codeLang !== 'object' || typeof codeBlock !== 'object') {
+					return tokens;
+				}
+
+				let lang = getTextContent(codeLang);
+				// Extract language code from curly braces like {r pressure, echo=FALSE} → r
+				if (lang.startsWith('{') && lang.endsWith('}')) {
+					const match = lang.slice(1, -1).match(/^\s*([a-z+#:-]+)/i);
+					if (match) {
+						// Not match[0] — that would keep the whitespace `\s*` skipped
+						lang = match[1];
+					}
+				}
+				// Apply transformations: c++ → cpp, c# → csharp, f# → fsharp, etc.
+				lang = lang.replace(/\b#/g, 'sharp').replace(/\b\+\+/g, 'pp');
+				lang = lang.toLowerCase();
+
+				codeBlock.addAlias('language-' + lang);
+				const blockGrammar = Prism.languageRegistry.getLanguage(lang)?.resolvedGrammar;
+				if (blockGrammar) {
+					codeBlock.content = Prism.tokenize(getTextContent(codeBlock), blockGrammar);
+				}
+
+				return tokens;
+			},
+		};
+
 		const markdown = {
 			'front-matter-block': {
 				pattern: /(^(?:\s*[\r\n])?)---(?!.)[\s\S]*?[\r\n]---(?!.)/,
@@ -102,54 +148,23 @@ export default {
 					// ```
 					pattern: /^ {0,3}(`{3,})[^\n\r`]*(?:\n|\r\n?)[\s\S]*?^ {0,3}\1`*[ \t]*$/m,
 					greedy: true,
+					inside: fencedCode,
+				},
+				{
+					// > ```optional language
+					// > code block
+					// > ```
+					// The text without the `>` markers is a plain fenced block, highlighted as one whole.
+					pattern:
+						/(?<=^>(?:[\t ]*>)*[\t ]? {0,3})(`{3,})[^\n\r`]*(?:(?:\n|\r\n?)>.*)*?(?:\n|\r\n?)>(?:[\t ]*>)*[\t ]? {0,3}\1`*[ \t]*$/m,
+					greedy: true,
 					inside: {
-						'code-block': {
-							pattern: /^(.*(?:\n|\r\n?))[\s\S]+?(?=(?:\n|\r\n?).*$)/,
-							lookbehind: true,
+						// The space after `>` is part of the marker, not of the code
+						'blockquote': {
+							pattern: /^>(?:[\t ]*>)*[\t ]?/m,
+							alias: 'punctuation',
 						},
-						'code-language': {
-							pattern: /^( *`+[ \t]*)(?:\{[^{}]*\}|[\w+#:-]+)/,
-							lookbehind: true,
-						},
-						'punctuation': /`+/,
-						/** @type {Grammar['$tokenize']} */
-						$tokenize (code, grammar, Prism) {
-							const tokens = Prism.tokenize(code, withoutTokenize(grammar));
-							const codeLang = tokens.find(
-								t => typeof t !== 'string' && t.type === 'code-language'
-							);
-							const codeBlock = tokens.find(
-								t => typeof t !== 'string' && t.type === 'code-block'
-							);
-							if (typeof codeLang !== 'object' || typeof codeBlock !== 'object') {
-								return tokens;
-							}
-
-							let lang = getTextContent(codeLang);
-							// Extract language code from curly braces like {r pressure, echo=FALSE} → r
-							if (lang.startsWith('{') && lang.endsWith('}')) {
-								const match = lang.slice(1, -1).match(/^\s*([a-z+#:-]+)/i);
-								if (match) {
-									// Not match[0] — that would keep the whitespace `\s*` skipped
-									lang = match[1];
-								}
-							}
-							// Apply transformations: c++ → cpp, c# → csharp, f# → fsharp, etc.
-							lang = lang.replace(/\b#/g, 'sharp').replace(/\b\+\+/g, 'pp');
-							lang = lang.toLowerCase();
-
-							codeBlock.addAlias('language-' + lang);
-							const blockGrammar =
-								Prism.languageRegistry.getLanguage(lang)?.resolvedGrammar;
-							if (blockGrammar) {
-								codeBlock.content = Prism.tokenize(
-									getTextContent(codeBlock),
-									blockGrammar
-								);
-							}
-
-							return tokens;
-						},
+						$inner: fencedCode,
 					},
 				},
 			],
