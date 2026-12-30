@@ -290,11 +290,13 @@ export default {
 				// [example](http://example.com "Optional title")
 				// [example][id]
 				// [example] [id]
-				pattern: createInline(
-					/!?\[(?:(?!\])<inner>)+\](?:\([^\s)]+(?:[\t ]+"(?:\\.|[^"\\])*")?\)|[ \t]?\[(?:(?!\])<inner>)+\])/
-						.source
+				// Not `createInline`: its group takes the character before the link, which can be the end of the previous link.
+				pattern: RegExp(
+					/(?<=(?<!\\)(?:\\\\)*)!?\[(?:(?!\])<inner>)+\](?:\([^\s)]+(?:[\t ]+"(?:\\.|[^"\\])*")?\)|[ \t]?\[(?:(?!\])<inner>)+\])/.source.replace(
+						/<inner>/g,
+						() => inner
+					)
 				),
-				lookbehind: true,
 				greedy: true,
 				inside: {
 					'operator': /^!/,
