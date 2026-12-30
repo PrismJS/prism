@@ -1,0 +1,32 @@
+use net with { Net, TLS }
+use fs with { IO, FS }
+
+----------------------------------------------------
+
+[
+	["keyword", "use"],
+	" net ",
+	["capability-list", [
+		["keyword", "with"],
+		["punctuation", "{"],
+		" Net",
+		["punctuation", ","],
+		["constant", "TLS"],
+		["punctuation", "}"]
+	]],
+
+	["keyword", "use"],
+	" fs ",
+	["capability-list", [
+		["keyword", "with"],
+		["punctuation", "{"],
+		["constant", "IO"],
+		["punctuation", ","],
+		["constant", "FS"],
+		["punctuation", "}"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for capability lists in `use ... with { ... }`.

@@ -1,0 +1,40 @@
+fn f<'a, T>(x: &'a T) -> &'a T { x }
+let s: &'static str = "hi";
+
+----------------------------------------------------
+
+[
+	"fn f",
+	["operator", "<"],
+	["lifetime", "'a"],
+	["punctuation", ","],
+	["class-name", "T"],
+	["operator", ">"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ":"],
+	["operator", "&"],
+	["lifetime", "'a"],
+	["class-name", "T"],
+	["punctuation", ")"],
+	["operator", "->"],
+	["operator", "&"],
+	["lifetime", "'a"],
+	["class-name", "T"],
+	["punctuation", "{"],
+	" x ",
+	["punctuation", "}"],
+
+	"\r\nlet s",
+	["punctuation", ":"],
+	["operator", "&"],
+	["lifetime", "'static"],
+	["builtin", "str"],
+	["operator", "="],
+	["string", ["\"hi\""]],
+	["punctuation", ";"]
+]
+
+----------------------------------------------------
+
+Checks for lifetime parameters and references.

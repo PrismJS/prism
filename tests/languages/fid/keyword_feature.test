@@ -1,0 +1,129 @@
+as
+async
+await
+backward
+break
+cap
+comptime
+const
+continue
+defer
+do
+dyn
+else
+ensure
+enum
+extern
+for
+given
+grad
+guard
+handle
+if
+impl
+in
+interrupt
+is
+kernel
+layer
+loop
+match
+model
+module
+move
+mut
+on
+persist
+pub
+query
+region
+resume
+return
+sandbox
+select
+spawn
+state
+static
+struct
+system
+try
+txn
+type
+unsafe
+use
+val
+var
+void
+where
+while
+with
+yield
+
+----------------------------------------------------
+
+[
+	["keyword", "as"],
+	["keyword", "async"],
+	["keyword", "await"],
+	["keyword", "backward"],
+	["keyword", "break"],
+	["keyword", "cap"],
+	["keyword", "comptime"],
+	["keyword", "const"],
+	["keyword", "continue"],
+	["keyword", "defer"],
+	["keyword", "do"],
+	["keyword", "dyn"],
+	["keyword", "else"],
+	["keyword", "ensure"],
+	["keyword", "enum"],
+	["keyword", "extern"],
+	["keyword", "for"],
+	["keyword", "given"],
+	["keyword", "grad"],
+	["keyword", "guard"],
+	["keyword", "handle"],
+	["keyword", "if"],
+	["keyword", "impl"],
+	["keyword", "in"],
+	["keyword", "interrupt"],
+	["keyword", "is"],
+	["keyword", "kernel"],
+	["keyword", "layer"],
+	["keyword", "loop"],
+	["keyword", "match"],
+	["keyword", "model"],
+	["keyword", "module"],
+	["keyword", "move"],
+	["keyword", "mut"],
+	["keyword", "on"],
+	["keyword", "persist"],
+	["keyword", "pub"],
+	["keyword", "query"],
+	["keyword", "region"],
+	["keyword", "resume"],
+	["keyword", "return"],
+	["keyword", "sandbox"],
+	["keyword", "select"],
+	["keyword", "spawn"],
+	["keyword", "state"],
+	["keyword", "static"],
+	["keyword", "struct"],
+	["keyword", "system"],
+	["keyword", "try"],
+	["keyword", "txn"],
+	["keyword", "type"],
+	["keyword", "unsafe"],
+	["keyword", "use"],
+	["keyword", "val"],
+	["keyword", "var"],
+	["keyword", "void"],
+	["keyword", "where"],
+	["keyword", "while"],
+	["keyword", "with"],
+	["keyword", "yield"]
+]
+
+----------------------------------------------------
+
+Checks for all keywords.
