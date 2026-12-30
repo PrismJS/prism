@@ -1,11 +1,33 @@
 # standalone
 add_library() # after code
+#[[ foo
+set(x 1) ]] set(y 2)
+#[=[ foo ]] bar ]=]
+# foo [[ bar
+#[[ not closed
 
 ----------------------------------------------------
 
 [
 	["comment", "# standalone"],
-	["keyword", "add_library"], ["punctuation", "("], ["punctuation", ")"], ["comment", "# after code"]
+
+	["keyword", "add_library"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["comment", "# after code"],
+
+	["comment", "#[[ foo\r\nset(x 1) ]]"],
+	["keyword", "set"],
+	["punctuation", "("],
+	"y ",
+	["number", "2"],
+	["punctuation", ")"],
+
+	["comment", "#[=[ foo ]] bar ]=]"],
+
+	["comment", "# foo [[ bar"],
+
+	["comment", "#[[ not closed"]
 ]
 
 ----------------------------------------------------
