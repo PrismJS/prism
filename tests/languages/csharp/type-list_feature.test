@@ -18,6 +18,12 @@ public record Teacher(string FirstName, string LastName, int Grade)
 	: Person(FirstName, LastName), IFoo<int>;
 public record Student(string FirstName, string LastName, int Grade)
 	: Person(FirstName, LastName);
+public readonly record struct Point(int X, int Y) : IFoo, IBar<int>;
+public sealed record class Pupil(string Name) : Person(Name);
+
+// primary constructors
+public class Service(ILogger logger) : Base(logger), IFoo;
+public struct Range(int start) : IFoo {}
 
 ----------------------------------------------------
 
@@ -292,7 +298,96 @@ public record Student(string FirstName, string LastName, int Grade)
 			["punctuation", ")"]
 		]]
 	]],
-	["punctuation", ";"]
+	["punctuation", ";"],
+
+	["keyword", "public"],
+	["keyword", "readonly"],
+	["keyword", "record"],
+	["keyword", "struct"],
+	["class-name", ["Point"]],
+	["punctuation", "("],
+	["class-name", [
+		["keyword", "int"]
+	]],
+	" X",
+	["punctuation", ","],
+	["class-name", [
+		["keyword", "int"]
+	]],
+	" Y",
+	["punctuation", ")"],
+	["punctuation", ":"],
+	["type-list", [
+		["class-name", ["IFoo"]],
+		["punctuation", ","],
+		["class-name", [
+			"IBar",
+			["punctuation", "<"],
+			["keyword", "int"],
+			["punctuation", ">"]
+		]]
+	]],
+	["punctuation", ";"],
+
+	["keyword", "public"],
+	["keyword", "sealed"],
+	["keyword", "record"],
+	["keyword", "class"],
+	["class-name", ["Pupil"]],
+	["punctuation", "("],
+	["class-name", [
+		["keyword", "string"]
+	]],
+	" Name",
+	["punctuation", ")"],
+	["punctuation", ":"],
+	["type-list", [
+		["class-name", ["Person"]],
+		["record-arguments", [
+			["punctuation", "("],
+			"Name",
+			["punctuation", ")"]
+		]]
+	]],
+	["punctuation", ";"],
+
+	["comment", "// primary constructors"],
+
+	["keyword", "public"],
+	["keyword", "class"],
+	["class-name", ["Service"]],
+	["punctuation", "("],
+	["class-name", ["ILogger"]],
+	" logger",
+	["punctuation", ")"],
+	["punctuation", ":"],
+	["type-list", [
+		["class-name", ["Base"]],
+		["record-arguments", [
+			["punctuation", "("],
+			"logger",
+			["punctuation", ")"]
+		]],
+		["punctuation", ","],
+		["class-name", ["IFoo"]]
+	]],
+	["punctuation", ";"],
+
+	["keyword", "public"],
+	["keyword", "struct"],
+	["class-name", ["Range"]],
+	["punctuation", "("],
+	["class-name", [
+		["keyword", "int"]
+	]],
+	" start",
+	["punctuation", ")"],
+	["punctuation", ":"],
+	["type-list", [
+		["class-name", ["IFoo"]]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"]
 ]
 
 ----------------------------------------------------
