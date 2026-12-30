@@ -8,6 +8,9 @@ interface Bar<out T>
 record Foo<A, B>
 
 record TestData(string Name);
+record struct Foo;
+record class Foo<A>;
+public readonly record struct Point(int X, int Y);
 
 // not variables
 public static RGBColor FromRainbow(Rainbow colorBand) =>
@@ -73,6 +76,39 @@ try {} catch (ArgumentException e) {}
 		["keyword", "string"]
 	]],
 	" Name",
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["keyword", "record"],
+	["keyword", "struct"],
+	["class-name", ["Foo"]],
+	["punctuation", ";"],
+
+	["keyword", "record"],
+	["keyword", "class"],
+	["class-name", [
+		"Foo",
+		["punctuation", "<"],
+		"A",
+		["punctuation", ">"]
+	]],
+	["punctuation", ";"],
+
+	["keyword", "public"],
+	["keyword", "readonly"],
+	["keyword", "record"],
+	["keyword", "struct"],
+	["class-name", ["Point"]],
+	["punctuation", "("],
+	["class-name", [
+		["keyword", "int"]
+	]],
+	" X",
+	["punctuation", ","],
+	["class-name", [
+		["keyword", "int"]
+	]],
+	" Y",
 	["punctuation", ")"],
 	["punctuation", ";"],
 

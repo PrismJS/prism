@@ -224,7 +224,11 @@ export default {
 					// Type declarations
 					// class Foo<A, B>
 					// interface Foo<out A, B>
-					pattern: re(/(\b<<0>>\s+)<<1>>/.source, [typeDeclarationKeywords, genericName]),
+					// record struct Foo<A, B>
+					pattern: re(/(\b<<0>>\s+)(?!<<0>>)<<1>>/.source, [
+						typeDeclarationKeywords,
+						genericName,
+					]),
 					lookbehind: true,
 					inside: typeInside,
 				},
@@ -346,9 +350,10 @@ export default {
 					'type-list': {
 						// The list of types inherited or of generic constraints
 						// class Foo<F> : Bar, IList<FooBar>
+						// record struct Foo(int A) : IBar
 						// where F : Bar, IList<int>
 						pattern: re(
-							/\b((?:<<0>>\s+<<1>>|record\s+<<1>>\s*<<5>>|where\s+<<2>>)\s*:\s*)(?:<<3>>|<<4>>|<<1>>\s*<<5>>|<<6>>)(?:\s*,\s*(?:<<3>>|<<4>>|<<6>>))*(?=\s*(?:where|[{;]|=>|$))/
+							/\b((?:<<0>>\s+<<1>>|(?:class|record|struct)\s+<<1>>\s*<<5>>|where\s+<<2>>)\s*:\s*)(?:<<3>>|<<4>>|<<1>>\s*<<5>>|<<6>>)(?:\s*,\s*(?:<<3>>|<<4>>|<<6>>))*(?=\s*(?:where|[{;]|=>|$))/
 								.source,
 							[
 								typeDeclarationKeywords,
