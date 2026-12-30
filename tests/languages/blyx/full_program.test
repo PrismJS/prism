@@ -1,0 +1,160 @@
+use std::io;
+
+const MAX_ITEMS: i64 = 1024;
+
+struct Point {
+	x: f64,
+	y: f64,
+}
+
+fn add(a: i64, b: i64) -> i64 {
+	return a + b;
+}
+
+fn main() {
+	let mut total = 0;
+	for i in 1..=5 {
+		total += i;
+	}
+	let msg = "hello\nworld";
+	let ch = 'A';
+	let mask = 0xFF | 0b1010 | 0o77;
+	let ratio = 1.5e2;
+	let ok = true && !false;
+	println!(msg, total, mask, ratio, ok, ch);
+}
+
+----------------------------------------------------
+
+[
+	["keyword", "use"],
+	["namespace", [
+		"std",
+		["punctuation", "::"]
+	]],
+	"io",
+	["punctuation", ";"],
+
+	["keyword", "const"],
+	["constant", "MAX_ITEMS"],
+	["punctuation", ":"],
+	["keyword", "i64"],
+	["operator", "="],
+	["number", "1024"],
+	["punctuation", ";"],
+
+	["keyword", "struct"], ["type-definition", "Point"], ["punctuation", "{"],
+	"\r\n\tx", ["punctuation", ":"], ["keyword", "f64"], ["punctuation", ","],
+	"\r\n\ty", ["punctuation", ":"], ["keyword", "f64"], ["punctuation", ","],
+	["punctuation", "}"],
+
+	["keyword", "fn"],
+	["function-definition", "add"],
+	["punctuation", "("],
+	"a",
+	["punctuation", ":"],
+	["keyword", "i64"],
+	["punctuation", ","],
+	" b",
+	["punctuation", ":"],
+	["keyword", "i64"],
+	["punctuation", ")"],
+	["punctuation", "->"],
+	["keyword", "i64"],
+	["punctuation", "{"],
+
+	["keyword", "return"],
+	" a ",
+	["operator", "+"],
+	" b",
+	["punctuation", ";"],
+
+	["punctuation", "}"],
+
+	["keyword", "fn"],
+	["function-definition", "main"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", "{"],
+
+	["keyword", "let"],
+	["keyword", "mut"],
+	" total ",
+	["operator", "="],
+	["number", "0"],
+	["punctuation", ";"],
+
+	["keyword", "for"],
+	" i ",
+	["keyword", "in"],
+	["number", "1"],
+	["punctuation", "..="],
+	["number", "5"],
+	["punctuation", "{"],
+
+	"\r\n\t\ttotal ",
+	["operator", "+="],
+	" i",
+	["punctuation", ";"],
+
+	["punctuation", "}"],
+
+	["keyword", "let"],
+	" msg ",
+	["operator", "="],
+	["string", "\"hello\\nworld\""],
+	["punctuation", ";"],
+
+	["keyword", "let"],
+	" ch ",
+	["operator", "="],
+	["char", "'A'"],
+	["punctuation", ";"],
+
+	["keyword", "let"],
+	" mask ",
+	["operator", "="],
+	["number", "0xFF"],
+	["operator", "|"],
+	["number", "0b1010"],
+	["operator", "|"],
+	["number", "0o77"],
+	["punctuation", ";"],
+
+	["keyword", "let"],
+	" ratio ",
+	["operator", "="],
+	["number", "1.5e2"],
+	["punctuation", ";"],
+
+	["keyword", "let"],
+	" ok ",
+	["operator", "="],
+	["boolean", "true"],
+	["operator", "&&"],
+	["operator", "!"],
+	["boolean", "false"],
+	["punctuation", ";"],
+
+	["macro", "println!"],
+	["punctuation", "("],
+	"msg",
+	["punctuation", ","],
+	" total",
+	["punctuation", ","],
+	" mask",
+	["punctuation", ","],
+	" ratio",
+	["punctuation", ","],
+	" ok",
+	["punctuation", ","],
+	" ch",
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks full Blyx program tokenization including keywords, types, ranges, literals, and macros.
