@@ -1,0 +1,59 @@
+int i = 12;
+double d = 12.0;
+num n = 1;
+bool b = false;
+String s = '';
+List<int> list;
+Map<String, double> map;
+int? maybe;
+int.parse('1');
+integer pointer boolean number;
+
+----------------------------------------------------
+
+[
+	["class-name", "int"], " i ", ["operator", "="], ["number", "12"], ["punctuation", ";"],
+	["class-name", "double"], " d ", ["operator", "="], ["number", "12.0"], ["punctuation", ";"],
+	["class-name", "num"], " n ", ["operator", "="], ["number", "1"], ["punctuation", ";"],
+	["class-name", "bool"], " b ", ["operator", "="], ["boolean", "false"], ["punctuation", ";"],
+	["class-name", ["String"]], " s ", ["operator", "="], ["string-literal", [["string", "''"]]], ["punctuation", ";"],
+
+	["class-name", ["List"]],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "int"],
+		["punctuation", ">"]
+	]],
+	" list",
+	["punctuation", ";"],
+
+	["class-name", ["Map"]],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", ["String"]],
+		["punctuation", ","],
+		["class-name", "double"],
+		["punctuation", ">"]
+	]],
+	" map",
+	["punctuation", ";"],
+
+	["class-name", "int"], ["operator", "?"], " maybe", ["punctuation", ";"],
+
+	["class-name", "int"],
+	["punctuation", "."],
+	["function", "parse"],
+	["punctuation", "("],
+	["string-literal", [["string", "'1'"]]],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	"\r\ninteger pointer boolean number",
+	["punctuation", ";"]
+]
+
+----------------------------------------------------
+
+Checks that the built-in types `int`, `double`, `num` and `bool` are highlighted like `String`.
+
+See https://github.com/PrismJS/prism/issues/3508
