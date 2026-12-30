@@ -134,7 +134,7 @@ export default {
 					// Only `<<-` allows tabs before the end marker.
 					// For `<<`, `\2` is empty, so `(?!\2)` always fails.
 					pattern:
-						/((?:^|[^<])<<(-?)\s*)(\w[\w-]*)\s[\s\S]*?(?:\r?\n|\r)(?:(?!\2)\t+)?\3/,
+						/((?:^|[^<])<<(-?)\s*)(\w[\w-]*)\s[\s\S]*?(?:\r?\n|\r)(?:(?!\2)\t+)?\3(?![\w-])/,
 					lookbehind: true,
 					greedy: true,
 					inside: insideString,
@@ -143,7 +143,7 @@ export default {
 				// → No expansion (so no “inside”).
 				{
 					pattern:
-						/((?:^|[^<])<<(-?)\s*)(["'])(\w[\w-]*)\3\s[\s\S]*?(?:\r?\n|\r)(?:(?!\2)\t+)?\4/,
+						/((?:^|[^<])<<(-?)\s*)(["'])(\w[\w-]*)\3\s[\s\S]*?(?:\r?\n|\r)(?:(?!\2)\t+)?\4(?![\w-])/,
 					lookbehind: true,
 					greedy: true,
 					inside: {

@@ -16,6 +16,12 @@ cat <<END-X
 $foo
 END-X
 
+cat <<-A
+	x
+	AB
+	A-B
+A
+
 echo "foo"
 
 ----------------------------------------------------
@@ -66,6 +72,10 @@ echo "foo"
 		["variable", "$foo"],
 		"\r\nEND-X"
 	]],
+
+	["function", "cat"],
+	["operator", ["<<-"]],
+	["string", ["A\r\n\tx\r\n\tAB\r\n\tA-B\r\nA"]],
 
 	["builtin", "echo"], ["string", ["\"foo\""]]
 ]
