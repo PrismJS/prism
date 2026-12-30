@@ -7,6 +7,8 @@
 0.2e+1f
 
 0xBadFace
+0xFFFFFFFFL
+0x7f_ffL
 
 0x1.8p1
 0xa.fp-2
@@ -37,6 +39,8 @@
 	["number", "0.2e+1f"],
 
 	["number", "0xBadFace"],
+	["number", "0xFFFFFFFFL"],
+	["number", "0x7f_ffL"],
 
 	["number", "0x1.8p1"],
 	["number", "0xa.fp-2"],
