@@ -4,6 +4,10 @@ FooBar : 5
 hello the-world: 23
 "\"foo# : {}[]": 23
 '''foo# : {}[]': 23
+image: service:tag
+volumes:
+  db_data:
+  Wordpress:
 
 ----------------------------------------------------
 
@@ -13,9 +17,13 @@ hello the-world: 23
 	["key", "FooBar"], ["punctuation", ":"], ["number", "5"],
 	["key", "hello the-world"], ["punctuation", ":"], ["number", "23"],
 	["key", "\"\\\"foo# : {}[]\""], ["punctuation", ":"], ["number", "23"],
-	["key", "'''foo# : {}[]'"], ["punctuation", ":"], ["number", "23"]
+	["key", "'''foo# : {}[]'"], ["punctuation", ":"], ["number", "23"],
+	["key", "image"], ["punctuation", ":"], " service:tag\r\n",
+	["key", "volumes"], ["punctuation", ":"],
+	["key", "db_data"], ["punctuation", ":"],
+	["key", "Wordpress"], ["punctuation", ":"]
 ]
 
 ----------------------------------------------------
 
-Checks for keys.
+Checks for keys, including an empty value at end of input.
