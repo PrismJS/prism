@@ -101,12 +101,12 @@ export default {
 				'keyword': {
 					'regex': {
 						pattern: RegExp(
-							// Only look behind where a regex can start, or many lines of comments take quadratic time
-							/(?=\/[^/])/.source +
+							// Only look behind where a regex can start
+							/(?=\/[^/*])/.source +
 								// lookbehind
 								// `//` comments can come between the regex and the token before it, but not the `//` of a URL
 								// eslint-disable-next-line regexp/no-dupe-characters-character-class
-								/(?<=(?:^|[^$\w\xA0-\uFFFF."'`\])\s]|\b(?:return|yield))\s*(?:(?<![\\:/])\/\/.*[\r\n]\s*)*)/
+								/(?<=(?:^|[^$\w\xA0-\uFFFF."'`\])\s]|\b(?:return|yield))\s*(?:(?<![:/])\/\/.*[\r\n]\s*)*)/
 									.source +
 								// Regex pattern:
 								// There are 2 regex patterns here. The RegExp set notation proposal added support for nested character
