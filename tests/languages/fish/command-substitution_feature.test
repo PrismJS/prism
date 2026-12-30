@@ -1,0 +1,159 @@
+echo (pwd) $(pwd)
+set data "$(cat data.txt)" "(pwd)"
+echo (basename image.jpg .jpg).png
+echo (seq 10)[2..5 1..3] (seq 10)[-1..1] $(seq 3)[1]
+set dir (dirname (status filename))
+echo "$(basename (dirname "$file with spaces")) \$(not this) $(echo \$x 'a)b' "c)d" \))"
+echo "$(string upper -- $argv[1] | string trim; and echo done)"
+
+----------------------------------------------------
+
+[
+	["builtin", "echo"],
+	["punctuation", "("],
+	["builtin", "pwd"],
+	["punctuation", ")"],
+	["punctuation", "$("],
+	["builtin", "pwd"],
+	["punctuation", ")"],
+
+	["builtin", "set"],
+	" data ",
+	["string", [
+		["double-quoted", [
+			"\"",
+			["interpolation", [
+				["punctuation", "$("],
+				["function", "cat"],
+				" data.txt",
+				["punctuation", ")"]
+			]],
+			"\""
+		]]
+	]],
+	["string", [
+		["double-quoted", ["\"(pwd)\""]]
+	]],
+
+	["builtin", "echo"],
+	["punctuation", "("],
+	["function", "basename"],
+	" image.jpg .jpg",
+	["punctuation", ")"],
+	".png\r\n",
+
+	["builtin", "echo"],
+	["punctuation", "("],
+	["function", "seq"],
+	["number", "10"],
+	["punctuation", ")"],
+	["index", [
+		["punctuation", "["],
+		["number", "2"],
+		["operator", ".."],
+		["number", "5"],
+		["number", "1"],
+		["operator", ".."],
+		["number", "3"],
+		["punctuation", "]"]
+	]],
+	["punctuation", "("],
+	["function", "seq"],
+	["number", "10"],
+	["punctuation", ")"],
+	["index", [
+		["punctuation", "["],
+		["number", "-1"],
+		["operator", ".."],
+		["number", "1"],
+		["punctuation", "]"]
+	]],
+	["punctuation", "$("],
+	["function", "seq"],
+	["number", "3"],
+	["punctuation", ")"],
+	["index", [
+		["punctuation", "["],
+		["number", "1"],
+		["punctuation", "]"]
+	]],
+
+	["builtin", "set"],
+	" dir ",
+	["punctuation", "("],
+	["function", "dirname"],
+	["punctuation", "("],
+	["builtin", "status"],
+	" filename",
+	["punctuation", ")"],
+	["punctuation", ")"],
+
+	["builtin", "echo"],
+	["string", [
+		["double-quoted", [
+			"\"",
+			["interpolation", [
+				["punctuation", "$("],
+				["function", "basename"],
+				["punctuation", "("],
+				["function", "dirname"],
+				["string", [
+					["double-quoted", [
+						"\"",
+						["variable", "$file"],
+						" with spaces\""
+					]]
+				]],
+				["punctuation", ")"],
+				["punctuation", ")"]
+			]],
+			["entity", "\\$"],
+			"(not this) ",
+			["interpolation", [
+				["punctuation", "$("],
+				["builtin", "echo"],
+				["entity", "\\$"],
+				"x ",
+				["string", ["'a)b'"]],
+				["string", [
+					["double-quoted", ["\"c)d\""]]
+				]],
+				["entity", "\\)"],
+				["punctuation", ")"]
+			]],
+			"\""
+		]]
+	]],
+
+	["builtin", "echo"],
+	["string", [
+		["double-quoted", [
+			"\"",
+			["interpolation", [
+				["punctuation", "$("],
+				["builtin", "string"],
+				" upper ",
+				["parameter", "--"],
+				["variable", "$argv"],
+				["index", [
+					["punctuation", "["],
+					["number", "1"],
+					["punctuation", "]"]
+				]],
+				["operator", "|"],
+				["builtin", "string"],
+				" trim",
+				["punctuation", ";"],
+				["keyword", "and"],
+				["builtin", "echo"],
+				" done",
+				["punctuation", ")"]
+			]],
+			"\""
+		]]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for command substitutions and their indexes. In double quotes, only `$(…)` is one; it can hold quotes and one more level of parentheses.

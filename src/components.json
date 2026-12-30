@@ -473,6 +473,10 @@
 			"title": "Firestore security rules",
 			"owner": "RunDevelopment"
 		},
+		"fish": {
+			"title": "fish",
+			"owner": "searchformyusername"
+		},
 		"flow": {
 			"title": "Flow",
 			"owner": "Golmote"

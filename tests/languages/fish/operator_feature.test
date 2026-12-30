@@ -1,0 +1,188 @@
+cmd < in > out >> log
+cmd <? maybe >? new >>? both
+cmd 2> err 2>> errlog 2>? err 10< in 3>>? x
+cmd >&2 2>&1 1>&2 <&3 3<&0 >&- 2>&- >>&2
+cmd &> all &>> all &>? all
+cmd | cmd |& cmd &| cmd >| cmd 2>| cmd 12>| cmd
+a && b || c; sleep 1 &
+! true; if ! test -f x; end
+ls *.txt **.fish a*b**c ~ ~/x ~root
+echo a2>out (pwd)2>out x1<in foo&bar a&&b
+echo wow! ! $file~ a~b --dir=~ test ! -f x
+
+----------------------------------------------------
+
+[
+	["function", "cmd"],
+	["operator", ["<"]],
+	" in ",
+	["operator", [">"]],
+	" out ",
+	["operator", [">>"]],
+	" log\r\n",
+
+	["function", "cmd"],
+	["operator", ["<?"]],
+	" maybe ",
+	["operator", [">?"]],
+	" new ",
+	["operator", [">>?"]],
+	" both\r\n",
+
+	["function", "cmd"],
+	["operator", [
+		["file-descriptor", "2"],
+		">"
+	]],
+	" err ",
+	["operator", [
+		["file-descriptor", "2"],
+		">>"
+	]],
+	" errlog ",
+	["operator", [
+		["file-descriptor", "2"],
+		">?"
+	]],
+	" err ",
+	["operator", [
+		["file-descriptor", "10"],
+		"<"
+	]],
+	" in ",
+	["operator", [
+		["file-descriptor", "3"],
+		">>?"
+	]],
+	" x\r\n",
+
+	["function", "cmd"],
+	["operator", [
+		">&",
+		["file-descriptor", "2"]
+	]],
+	["operator", [
+		["file-descriptor", "2"],
+		">&",
+		["file-descriptor", "1"]
+	]],
+	["operator", [
+		["file-descriptor", "1"],
+		">&",
+		["file-descriptor", "2"]
+	]],
+	["operator", [
+		"<&",
+		["file-descriptor", "3"]
+	]],
+	["operator", [
+		["file-descriptor", "3"],
+		"<&",
+		["file-descriptor", "0"]
+	]],
+	["operator", [
+		">&",
+		["file-descriptor", "-"]
+	]],
+	["operator", [
+		["file-descriptor", "2"],
+		">&",
+		["file-descriptor", "-"]
+	]],
+	["operator", [
+		">>&",
+		["file-descriptor", "2"]
+	]],
+
+	["function", "cmd"],
+	["operator", ["&>"]],
+	" all ",
+	["operator", ["&>>"]],
+	" all ",
+	["operator", ["&>?"]],
+	" all\r\n",
+
+	["function", "cmd"],
+	["operator", "|"],
+	["function", "cmd"],
+	["operator", "|&"],
+	["function", "cmd"],
+	["operator", "&|"],
+	["function", "cmd"],
+	["operator", [">|"]],
+	["function", "cmd"],
+	["operator", [
+		["file-descriptor", "2"],
+		">|"
+	]],
+	["function", "cmd"],
+	["operator", [
+		["file-descriptor", "12"],
+		">|"
+	]],
+	["function", "cmd"],
+
+	["function", "a"],
+	["operator", "&&"],
+	["function", "b"],
+	["operator", "||"],
+	["function", "c"],
+	["punctuation", ";"],
+	["function", "sleep"],
+	["number", "1"],
+	["operator", "&"],
+
+	["operator", "!"],
+	["boolean", "true"],
+	["punctuation", ";"],
+	["keyword", "if"],
+	["operator", "!"],
+	["builtin", "test"],
+	["parameter", "-f"],
+	" x",
+	["punctuation", ";"],
+	["keyword", "end"],
+
+	["function", "ls"],
+	["operator", "*"],
+	".txt ",
+	["operator", "**"],
+	".fish a",
+	["operator", "*"],
+	"b",
+	["operator", "**"],
+	"c ",
+	["operator", "~"],
+	["operator", "~"],
+	"/x ",
+	["operator", "~"],
+	"root\r\n",
+
+	["builtin", "echo"],
+	" a2",
+	["operator", [">"]],
+	"out ",
+	["punctuation", "("],
+	["builtin", "pwd"],
+	["punctuation", ")"],
+	"2",
+	["operator", [">"]],
+	"out x1",
+	["operator", ["<"]],
+	"in foo&bar a",
+	["operator", "&&"],
+	["function", "b"],
+
+	["builtin", "echo"],
+	" wow! ! ",
+	["variable", "$file"],
+	"~ a~b ",
+	["parameter", "--dir"],
+	"=~ test ! ",
+	["parameter", "-f"],
+	" x"
+]
+
+----------------------------------------------------
+
+Checks for redirections, pipes, combiners, the background `&`, `!`, wildcards and `~`. A file descriptor is a number at the start of a word. `&` inside a word, `!` as an argument and `~` inside a word are plain text.

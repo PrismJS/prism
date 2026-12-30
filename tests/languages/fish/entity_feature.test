@@ -1,0 +1,67 @@
+echo \a\e\f\n\r\t\v
+echo \x41 \x9z \X7f \0 \011 \1777 \u9 \u00e9f \U1F600 \U0001F6000 \cA \ci
+echo \ \$\\\*\?\~\#\(\)\{\}\[\]\<\>\&\|\;\"\'
+echo foo\ bar \q
+
+----------------------------------------------------
+
+[
+	["builtin", "echo"],
+	["entity", "\\a"],
+	["entity", "\\e"],
+	["entity", "\\f"],
+	["entity", "\\n"],
+	["entity", "\\r"],
+	["entity", "\\t"],
+	["entity", "\\v"],
+
+	["builtin", "echo"],
+	["entity", "\\x41"],
+	["entity", "\\x9"],
+	"z ",
+	["entity", "\\X7f"],
+	["entity", "\\0"],
+	["entity", "\\011"],
+	["entity", "\\177"],
+	"7 ",
+	["entity", "\\u9"],
+	["entity", "\\u00e9"],
+	"f ",
+	["entity", "\\U1F600"],
+	["entity", "\\U0001F600"],
+	"0 ",
+	["entity", "\\cA"],
+	["entity", "\\ci"],
+
+	["builtin", "echo"],
+	["entity", "\\ "],
+	["entity", "\\$"],
+	["entity", "\\\\"],
+	["entity", "\\*"],
+	["entity", "\\?"],
+	["entity", "\\~"],
+	["entity", "\\#"],
+	["entity", "\\("],
+	["entity", "\\)"],
+	["entity", "\\{"],
+	["entity", "\\}"],
+	["entity", "\\["],
+	["entity", "\\]"],
+	["entity", "\\<"],
+	["entity", "\\>"],
+	["entity", "\\&"],
+	["entity", "\\|"],
+	["entity", "\\;"],
+	["entity", "\\\""],
+	["entity", "\\'"],
+
+	["builtin", "echo"],
+	" foo",
+	["entity", "\\ "],
+	"bar ",
+	["entity", "\\q"]
+]
+
+----------------------------------------------------
+
+Checks for escaped characters outside of quotes. A numeric escape ends after its last digit.

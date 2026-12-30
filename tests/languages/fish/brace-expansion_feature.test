@@ -1,0 +1,128 @@
+echo input.{c,h,txt} *.{c,h} file{,.bak}
+echo {$dogs,$cats[1]}dog {a,'b c',"d $e"}x {a\,b,c\ d}
+echo {a,{b,c},d} {{a,b},{c,d}}
+echo foo-{} HEAD@{2} a,b {a,b
+
+----------------------------------------------------
+
+[
+	["builtin", "echo"],
+	" input.",
+	["brace-expansion", [
+		["punctuation", "{"],
+		"c",
+		["punctuation", ","],
+		"h",
+		["punctuation", ","],
+		"txt",
+		["punctuation", "}"]
+	]],
+	["operator", "*"],
+	".",
+	["brace-expansion", [
+		["punctuation", "{"],
+		"c",
+		["punctuation", ","],
+		"h",
+		["punctuation", "}"]
+	]],
+	" file",
+	["brace-expansion", [
+		["punctuation", "{"],
+		["punctuation", ","],
+		".bak",
+		["punctuation", "}"]
+	]],
+
+	["builtin", "echo"],
+	["brace-expansion", [
+		["punctuation", "{"],
+		["variable", "$dogs"],
+		["punctuation", ","],
+		["variable", "$cats"],
+		["index", [
+			["punctuation", "["],
+			["number", "1"],
+			["punctuation", "]"]
+		]],
+		["punctuation", "}"]
+	]],
+	"dog ",
+	["brace-expansion", [
+		["punctuation", "{"],
+		"a",
+		["punctuation", ","],
+		["string", ["'b c'"]],
+		["punctuation", ","],
+		["string", [
+			["double-quoted", [
+				"\"d ",
+				["variable", "$e"],
+				"\""
+			]]
+		]],
+		["punctuation", "}"]
+	]],
+	"x ",
+	["brace-expansion", [
+		["punctuation", "{"],
+		"a",
+		["entity", "\\,"],
+		"b",
+		["punctuation", ","],
+		"c",
+		["entity", "\\ "],
+		"d",
+		["punctuation", "}"]
+	]],
+
+	["builtin", "echo"],
+	["brace-expansion", [
+		["punctuation", "{"],
+		"a",
+		["punctuation", ","],
+		["punctuation", "{"],
+		"b",
+		["punctuation", ","],
+		"c",
+		["punctuation", "}"],
+		["punctuation", ","],
+		"d",
+		["punctuation", "}"]
+	]],
+	["brace-expansion", [
+		["punctuation", "{"],
+		["punctuation", "{"],
+		"a",
+		["punctuation", ","],
+		"b",
+		["punctuation", "}"],
+		["punctuation", ","],
+		["punctuation", "{"],
+		"c",
+		["punctuation", ","],
+		"d",
+		["punctuation", "}"],
+		["punctuation", "}"]
+	]],
+
+	["builtin", "echo"],
+	" foo-",
+	["brace-expansion", [
+		["punctuation", "{"],
+		["punctuation", "}"]
+	]],
+	" HEAD@",
+	["brace-expansion", [
+		["punctuation", "{"],
+		"2",
+		["punctuation", "}"]
+	]],
+	" a,b ",
+	["punctuation", "{"],
+	"a,b"
+]
+
+----------------------------------------------------
+
+Checks for brace expansions. A comma is punctuation only between braces.

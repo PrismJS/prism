@@ -1,0 +1,78 @@
+# a comment
+set -gx EDITOR emacs # I don't like "vim".
+echo hi;#one
+echo (#two
+pwd)
+sleep 1 &#three
+echo foo#bar (pwd)#baz "s"#qux $v#quux
+echo \#no foo\ #no
+echo foo\\ #four
+# ends in a backslash \
+# still a comment
+echo "not # a comment" 'nor # this'
+
+----------------------------------------------------
+
+[
+	["comment", "# a comment"],
+
+	["builtin", "set"],
+	["parameter", "-gx"],
+	" EDITOR emacs ",
+	["comment", "# I don't like \"vim\"."],
+
+	["builtin", "echo"],
+	" hi",
+	["punctuation", ";"],
+	["comment", "#one"],
+
+	["builtin", "echo"],
+	["punctuation", "("],
+	["comment", "#two"],
+
+	["builtin", "pwd"],
+	["punctuation", ")"],
+
+	["function", "sleep"],
+	["number", "1"],
+	["operator", "&"],
+	["comment", "#three"],
+
+	["builtin", "echo"],
+	" foo#bar ",
+	["punctuation", "("],
+	["builtin", "pwd"],
+	["punctuation", ")"],
+	"#baz ",
+	["string", [
+		["double-quoted", ["\"s\""]]
+	]],
+	"#qux ",
+	["variable", "$v"],
+	"#quux\r\n",
+
+	["builtin", "echo"],
+	["entity", "\\#"],
+	"no foo",
+	["entity", "\\ "],
+	"#no\r\n",
+
+	["builtin", "echo"],
+	" foo",
+	["entity", "\\\\"],
+	["comment", "#four"],
+
+	["comment", "# ends in a backslash \\"],
+
+	["comment", "# still a comment"],
+
+	["builtin", "echo"],
+	["string", [
+		["double-quoted", ["\"not # a comment\""]]
+	]],
+	["string", ["'nor # this'"]]
+]
+
+----------------------------------------------------
+
+Checks for comments. `#` starts one only at the start of a word, so not inside a word, after an escaped space, or in a string.

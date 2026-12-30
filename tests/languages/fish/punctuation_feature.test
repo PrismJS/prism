@@ -1,0 +1,44 @@
+echo a; echo b
+echo (pwd) $(pwd)
+[ -f a ]
+{ echo a }
+echo a \
+b
+
+----------------------------------------------------
+
+[
+	["builtin", "echo"],
+	" a",
+	["punctuation", ";"],
+	["builtin", "echo"],
+	" b\r\n",
+
+	["builtin", "echo"],
+	["punctuation", "("],
+	["builtin", "pwd"],
+	["punctuation", ")"],
+	["punctuation", "$("],
+	["builtin", "pwd"],
+	["punctuation", ")"],
+
+	["builtin", "["],
+	["parameter", "-f"],
+	" a ",
+	["punctuation", "]"],
+
+	["punctuation", "{"],
+	["builtin", "echo"],
+	" a ",
+	["punctuation", "}"],
+
+	["builtin", "echo"],
+	" a ",
+	["punctuation", "\\"],
+
+	"\r\nb"
+]
+
+----------------------------------------------------
+
+Checks for punctuation. A backslash at the end of a line continues it.
