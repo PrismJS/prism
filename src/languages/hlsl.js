@@ -6,7 +6,25 @@ export default {
 	id: 'hlsl',
 	base: c,
 	grammar ({ base }) {
+		const macro =
+			/** @type {import('../types.d.ts').GrammarToken & { inside: import('../types.d.ts').Grammar }} */ (
+				base['macro']
+			);
+		const expression = /** @type {import('../types.d.ts').GrammarToken} */ (
+			macro.inside['expression']
+		);
+
 		return {
+			'macro': {
+				...macro,
+				inside: {
+					...macro.inside,
+					'expression': {
+						...expression,
+						inside: 'hlsl',
+					},
+				},
+			},
 			// Regarding keywords and class names:
 			// The list of all keywords was split into 'keyword' and 'class-name' tokens based on whether they are capitalized.
 			// https://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-appendix-keywords
