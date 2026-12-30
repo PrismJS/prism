@@ -1,0 +1,67 @@
+Match all
+Match host *.example.com user alice
+Match originalhost=web-* !web-0
+Match exec "test -f ~/.ssh/use_proxy"
+match canonical final tagged special localuser bob
+Match Address 192.0.2.0/24 Group wheel LocalAddress 10.0.0.1 LocalPort 22 RDomain none
+
+----------------------------------------------------
+
+[
+	["match-section", [
+		["keyword", "Match"],
+		["property", "all"]
+	]],
+	["match-section", [
+		["keyword", "Match"],
+		["property", "host"],
+		["operator", "*"],
+		".example.com ",
+		["property", "user"],
+		" alice"
+	]],
+	["match-section", [
+		["keyword", "Match"],
+		["property", "originalhost"],
+		["punctuation", "="],
+		"web-",
+		["operator", "*"],
+		["operator", "!"],
+		"web-0"
+	]],
+	["match-section", [
+		["keyword", "Match"],
+		["property", "exec"],
+		["string", [
+			"\"test -f ",
+			["variable", "~"],
+			"/.ssh/use_proxy\""
+		]]
+	]],
+	["match-section", [
+		["keyword", "match"],
+		["property", "canonical"],
+		["property", "final"],
+		["property", "tagged"],
+		" special ",
+		["property", "localuser"],
+		" bob"
+	]],
+	["match-section", [
+		["keyword", "Match"],
+		["property", "Address"],
+		" 192.0.2.0/24 ",
+		["property", "Group"],
+		" wheel ",
+		["property", "LocalAddress"],
+		" 10.0.0.1 ",
+		["property", "LocalPort"],
+		" 22 ",
+		["property", "RDomain"],
+		" none"
+	]]
+]
+
+----------------------------------------------------
+
+Checks for Match sections and criteria keywords from ssh_config and sshd_config.

@@ -1,0 +1,74 @@
+IdentityFile ~/.ssh/id_ed25519
+IdentityFile=~/.ssh/id_rsa
+Include ~
+IdentityFile ${HOME}/.ssh/id_ed25519
+ProxyCommand ssh -W %h:%p bastion
+ControlPath ~/.ssh/sockets/%C-%r@%h-%p
+LocalCommand echo %% %d %f %H %i %j %K %k %L %l %n %T %t %u
+
+----------------------------------------------------
+
+[
+	["directive", [
+		["property", "IdentityFile"],
+		["variable", "~"],
+		"/.ssh/id_ed25519"
+	]],
+	["directive", [
+		["property", "IdentityFile"],
+		["punctuation", "="],
+		["variable", "~"],
+		"/.ssh/id_rsa"
+	]],
+	["directive", [
+		["property", "Include"],
+		["variable", "~"]
+	]],
+	["directive", [
+		["property", "IdentityFile"],
+		["variable", "${HOME}"],
+		"/.ssh/id_ed25519"
+	]],
+	["directive", [
+		["property", "ProxyCommand"],
+		" ssh -W ",
+		["variable", "%h"],
+		":",
+		["variable", "%p"],
+		" bastion"
+	]],
+	["directive", [
+		["property", "ControlPath"],
+		["variable", "~"],
+		"/.ssh/sockets/",
+		["variable", "%C"],
+		"-",
+		["variable", "%r"],
+		"@",
+		["variable", "%h"],
+		"-",
+		["variable", "%p"]
+	]],
+	["directive", [
+		["property", "LocalCommand"],
+		" echo ",
+		["variable", "%%"],
+		["variable", "%d"],
+		["variable", "%f"],
+		["variable", "%H"],
+		["variable", "%i"],
+		["variable", "%j"],
+		["variable", "%K"],
+		["variable", "%k"],
+		["variable", "%L"],
+		["variable", "%l"],
+		["variable", "%n"],
+		["variable", "%T"],
+		["variable", "%t"],
+		["variable", "%u"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for tilde home directory, environment variable, and OpenSSH percent tokens.

@@ -1,0 +1,40 @@
+IdentityFile "C:\Users\alice\.ssh\id_ed25519"
+IdentityFile="~/.ssh/id_ed25519"
+ProxyCommand "ssh -W %h:%p bastion"
+LocalCommand "echo yes 22 *"
+
+----------------------------------------------------
+
+[
+	["directive", [
+		["property", "IdentityFile"],
+		["string", ["\"C:\\Users\\alice\\.ssh\\id_ed25519\""]]
+	]],
+	["directive", [
+		["property", "IdentityFile"],
+		["punctuation", "="],
+		["string", [
+			"\"",
+			["variable", "~"],
+			"/.ssh/id_ed25519\""
+		]]
+	]],
+	["directive", [
+		["property", "ProxyCommand"],
+		["string", [
+			"\"ssh -W ",
+			["variable", "%h"],
+			":",
+			["variable", "%p"],
+			" bastion\""
+		]]
+	]],
+	["directive", [
+		["property", "LocalCommand"],
+		["string", ["\"echo yes 22 *\""]]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for double-quoted strings, Windows paths, and embedded variables.
