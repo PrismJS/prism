@@ -1,0 +1,138 @@
+sq: a [b] c
+curly: a {b} c
+comma: a, b
+pipe: x | y
+gt: x > y
+question: why? a ? b
+- a [b], c {d}
+flow-seq: [a, b]
+flow-map: {a: 1, b: 2}
+nested: [a, [b, c], {d: e}]
+multi-line: {
+  a: 1,
+  b: [x, y]
+}
+literal: |
+  text
+folded: >
+  text
+? complex key
+: value
+- [a, b]
+
+----------------------------------------------------
+
+[
+	["key", "sq"],
+	["punctuation", ":"],
+	" a [b] c\r\n",
+
+	["key", "curly"],
+	["punctuation", ":"],
+	" a {b} c\r\n",
+
+	["key", "comma"],
+	["punctuation", ":"],
+	" a, b\r\n",
+
+	["key", "pipe"],
+	["punctuation", ":"],
+	" x | y\r\n",
+
+	["key", "gt"],
+	["punctuation", ":"],
+	" x > y\r\n",
+
+	["key", "question"],
+	["punctuation", ":"],
+	" why? a ? b\r\n",
+
+	["punctuation", "-"],
+	" a [b], c {d}\r\n",
+
+	["key", "flow-seq"],
+	["punctuation", ":"],
+	["punctuation", "["],
+	"a",
+	["punctuation", ","],
+	" b",
+	["punctuation", "]"],
+
+	["key", "flow-map"],
+	["punctuation", ":"],
+	["punctuation", "{"],
+	["key", "a"],
+	["punctuation", ":"],
+	["number", "1"],
+	["punctuation", ","],
+	["key", "b"],
+	["punctuation", ":"],
+	["number", "2"],
+	["punctuation", "}"],
+
+	["key", "nested"],
+	["punctuation", ":"],
+	["punctuation", "["],
+	"a",
+	["punctuation", ","],
+	["punctuation", "["],
+	"b",
+	["punctuation", ","],
+	" c",
+	["punctuation", "]"],
+	["punctuation", ","],
+	["punctuation", "{"],
+	["key", "d"],
+	["punctuation", ":"],
+	" e",
+	["punctuation", "}"],
+	["punctuation", "]"],
+
+	["key", "multi-line"],
+	["punctuation", ":"],
+	["punctuation", "{"],
+
+	["key", "a"],
+	["punctuation", ":"],
+	["number", "1"],
+	["punctuation", ","],
+
+	["key", "b"],
+	["punctuation", ":"],
+	["punctuation", "["],
+	"x",
+	["punctuation", ","],
+	" y",
+	["punctuation", "]"],
+
+	["punctuation", "}"],
+
+	["key", "literal"],
+	["punctuation", ":"],
+	["punctuation", "|"],
+	["scalar", "\r\n  text"],
+
+	["key", "folded"],
+	["punctuation", ":"],
+	["punctuation", ">"],
+	["scalar", "\r\n  text"],
+
+	["punctuation", "?"],
+	["key", "complex key"],
+
+	["punctuation", ":"],
+	" value\r\n",
+
+	["punctuation", "-"],
+	["punctuation", "["],
+	"a",
+	["punctuation", ","],
+	" b",
+	["punctuation", "]"]
+]
+
+----------------------------------------------------
+
+Checks that `[`, `]`, `{`, `}`, `,`, `|`, `>` and `?` inside a plain scalar are not highlighted as punctuation, while flow collections, block scalar indicators and complex keys still are.
+
+See https://github.com/PrismJS/prism/issues/2563
