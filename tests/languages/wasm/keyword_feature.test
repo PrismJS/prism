@@ -159,6 +159,12 @@ f64.reinterpret/i64
 memory.size
 memory.grow
 
+local.get
+local.set
+local.tee
+global.get
+global.set
+
 anyfunc
 block
 br
@@ -361,6 +367,12 @@ unreachable
 
 	["keyword", ["memory", ["punctuation", "."], "size"]],
 	["keyword", ["memory", ["punctuation", "."], "grow"]],
+
+	["keyword", ["local", ["punctuation", "."], "get"]],
+	["keyword", ["local", ["punctuation", "."], "set"]],
+	["keyword", ["local", ["punctuation", "."], "tee"]],
+	["keyword", ["global", ["punctuation", "."], "get"]],
+	["keyword", ["global", ["punctuation", "."], "set"]],
 	
 	["keyword", "anyfunc"],
 	["keyword", "block"],
