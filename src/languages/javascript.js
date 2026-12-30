@@ -101,9 +101,13 @@ export default {
 				'keyword': {
 					'regex': {
 						pattern: RegExp(
-							// lookbehind
-							// eslint-disable-next-line regexp/no-dupe-characters-character-class
-							/((?:^|[^$\w\xA0-\uFFFF."'\])\s]|\b(?:return|yield))\s*)/.source +
+							// Only look behind where a regex can start, or many lines of comments take quadratic time
+							/(?=\/[^/])/.source +
+								// lookbehind
+								// `//` comments can come between the regex and the token before it, but not the `//` of a URL
+								// eslint-disable-next-line regexp/no-dupe-characters-character-class
+								/(?<=(?:^|[^$\w\xA0-\uFFFF."'`\])\s]|\b(?:return|yield))\s*(?:(?<![\\:/])\/\/.*[\r\n]\s*)*)/
+									.source +
 								// Regex pattern:
 								// There are 2 regex patterns here. The RegExp set notation proposal added support for nested character
 								// classes if the `v` flag is present. Unfortunately, nested CCs are both context-free and incompatible
@@ -121,7 +125,6 @@ export default {
 								/(?=(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/)*(?:$|[\r\n,.;:})\]]|\/\/))/
 									.source
 						),
-						lookbehind: true,
 						greedy: true,
 						inside: {
 							'regex-source': {

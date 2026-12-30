@@ -1,0 +1,126 @@
+/./g; // remove this comment to fix the highlighting
+/./g;
+
+const patterns = [
+	/foo/, // first
+	/bar/, // second
+
+	// third
+	//
+	/baz/
+];
+
+return ( // comment
+	/regex/
+);
+
+// not a regex
+a // dividend
+/ b / // divisor
+c;
+a // https://example.com
+/ b / // divisor
+c;
+a /// dividend
+/ b / // divisor
+c;
+`a`
+/ b / // divisor
+c;
+
+----------------------------------------------------
+
+[
+	["regex", [
+		["regex-delimiter", "/"],
+		["regex-source", "."],
+		["regex-delimiter", "/"],
+		["regex-flags", "g"]
+	]],
+	["punctuation", ";"],
+	["comment", "// remove this comment to fix the highlighting"],
+
+	["regex", [
+		["regex-delimiter", "/"],
+		["regex-source", "."],
+		["regex-delimiter", "/"],
+		["regex-flags", "g"]
+	]],
+	["punctuation", ";"],
+
+	["keyword", "const"], " patterns ", ["operator", "="], ["punctuation", "["],
+	["regex", [
+		["regex-delimiter", "/"],
+		["regex-source", "foo"],
+		["regex-delimiter", "/"]
+	]],
+	["punctuation", ","],
+	["comment", "// first"],
+	["regex", [
+		["regex-delimiter", "/"],
+		["regex-source", "bar"],
+		["regex-delimiter", "/"]
+	]],
+	["punctuation", ","],
+	["comment", "// second"],
+
+	["comment", "// third"],
+	["comment", "//"],
+	["regex", [
+		["regex-delimiter", "/"],
+		["regex-source", "baz"],
+		["regex-delimiter", "/"]
+	]],
+	["punctuation", "]"],
+	["punctuation", ";"],
+
+	["keyword", "return"], ["punctuation", "("], ["comment", "// comment"],
+	["regex", [
+		["regex-delimiter", "/"],
+		["regex-source", "regex"],
+		["regex-delimiter", "/"]
+	]],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["comment", "// not a regex"],
+	"\r\na ",
+	["comment", "// dividend"],
+	["operator", "/"],
+	" b ",
+	["operator", "/"],
+	["comment", "// divisor"],
+	"\r\nc",
+	["punctuation", ";"],
+	"\r\na ",
+	["comment", "// https://example.com"],
+	["operator", "/"],
+	" b ",
+	["operator", "/"],
+	["comment", "// divisor"],
+	"\r\nc",
+	["punctuation", ";"],
+	"\r\na ",
+	["comment", "/// dividend"],
+	["operator", "/"],
+	" b ",
+	["operator", "/"],
+	["comment", "// divisor"],
+	"\r\nc",
+	["punctuation", ";"],
+	["template-string", [
+		["template-punctuation", "`"],
+		["string", "a"],
+		["template-punctuation", "`"]
+	]],
+	["operator", "/"],
+	" b ",
+	["operator", "/"],
+	["comment", "// divisor"],
+	"\r\nc",
+	["punctuation", ";"]
+]
+
+----------------------------------------------------
+
+Checks for regexes after a line comment. See #3491
