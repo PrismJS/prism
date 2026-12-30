@@ -1,7 +1,7 @@
 import fs from 'fs';
 import { copyFile, mkdir, readFile, rm, writeFile } from 'fs/promises';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import commonjs from '@rollup/plugin-commonjs';
 import rollupTerser from '@rollup/plugin-terser';
 import CleanCSS from 'clean-css';
@@ -46,7 +46,7 @@ async function loadComponent (id) {
 	else {
 		file = path.join(SRC_DIR, `languages/${id}.js`);
 	}
-	const exports = await import(file);
+	const exports = await import(pathToFileURL(file).href);
 	return exports.default;
 }
 
