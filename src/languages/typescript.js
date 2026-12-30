@@ -41,6 +41,33 @@ export default {
 		Object.assign(typeInside, typescript);
 		delete typeInside['class-name'];
 
+		const name = /(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*/.source;
+		// strings, comments and arrows are skipped as a whole, so their `>` and `{` don't end the list early
+		// (comments stop at `<` to keep the backtracking linear)
+		const chunk =
+			/[^<>'"`/=]|=>|=(?!>)|'(?:\\[\s\S]|[^'\\\r\n])*'|"(?:\\[\s\S]|[^"\\\r\n])*"|`(?:\\[\s\S]|[^\\`])*`|\/\*(?:[^*<]|\*(?!\/))*\*\/|\/\/[^<\r\n]*(?![^\r\n])/
+				.source;
+		const generic = `(?:\\s*<(?:${chunk}|<(?:${chunk}|<(?:${chunk})*>)*>)*>)?`;
+		const type = `${name}(?:\\s*\\.\\s*${name})*${generic}`;
+
+		insertBefore(typescript, 'class-name', {
+			// two or more types after `extends` or `implements`, e.g. interface Foo extends Bar, Baz<T> {
+			'type-list': {
+				pattern: RegExp(
+					`(\\b(?:extends|implements)\\s+)${type}(?:\\s*,\\s*${type})+(?=\\s*\\{)`
+				),
+				lookbehind: true,
+				greedy: true,
+				inside: {
+					'class-name': {
+						pattern: RegExp(name + generic),
+						inside: typeInside,
+					},
+					'punctuation': /[.,]/,
+				},
+			},
+		});
+
 		insertBefore(typescript, 'function', {
 			'decorator': {
 				pattern: /@[$\w\xA0-\uFFFF]+/,

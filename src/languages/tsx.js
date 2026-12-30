@@ -12,12 +12,14 @@ export default {
 		const {
 			decorator,
 			'generic-function': genericFunction,
+			'type-list': typeList,
 			...typescript
 		} = /** @type {import('../types.d.ts').GrammarTokens} */ (languages.typescript);
 
 		return {
 			...typescript,
 			$insertBefore: {
+				'class-name': { 'type-list': typeList },
 				'function': { 'decorator': decorator, 'generic-function': genericFunction },
 			},
 			// doesn't work with TS because TS is too complex

@@ -1,0 +1,188 @@
+interface Foo extends FirstClass, SecondClass {}
+
+class Foo extends Bar implements Baz<string>, ns.Qux<T, U>,
+	Quux {}
+
+interface Foo extends Bar {}
+
+const foo = <T extends Foo, U>(x) => {};
+
+interface Foo extends Bar, Omit<Baz, "a"> {}
+
+interface Foo extends Bar, Baz<"-> {"> {}
+
+myextends Foo, Bar {}
+
+extendsFoo, Bar {}
+
+interface Foo extends Bar, Baz<{
+	a: '>', // >
+	b: `>`, /* > */
+	c: <U = any>() => U
+}> {}
+
+----------------------------------------------------
+
+[
+	["keyword", "interface"],
+	["class-name", ["Foo"]],
+	["keyword", "extends"],
+	["type-list", [
+		["class-name", ["FirstClass"]],
+		["punctuation", ","],
+		["class-name", ["SecondClass"]]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "class"],
+	["class-name", ["Foo"]],
+	["keyword", "extends"],
+	["class-name", ["Bar"]],
+	["keyword", "implements"],
+	["type-list", [
+		["class-name", [
+			"Baz",
+			["operator", "<"],
+			["builtin", "string"],
+			["operator", ">"]
+		]],
+		["punctuation", ","],
+		["class-name", ["ns"]],
+		["punctuation", "."],
+		["class-name", [
+			"Qux",
+			["operator", "<"],
+			["constant", "T"],
+			["punctuation", ","],
+			["constant", "U"],
+			["operator", ">"]
+		]],
+		["punctuation", ","],
+
+		["class-name", ["Quux"]]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "interface"],
+	["class-name", ["Foo"]],
+	["keyword", "extends"],
+	["class-name", ["Bar"]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "const"],
+	" foo ",
+	["operator", "="],
+	["operator", "<"],
+	["constant", "T"],
+	["keyword", "extends"],
+	["class-name", ["Foo"]],
+	["punctuation", ","],
+	["constant", "U"],
+	["operator", ">"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+	["operator", "=>"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+	["punctuation", ";"],
+
+	["keyword", "interface"],
+	["class-name", ["Foo"]],
+	["keyword", "extends"],
+	["type-list", [
+		["class-name", ["Bar"]],
+		["punctuation", ","],
+		["class-name", [
+			"Omit",
+			["operator", "<"],
+			"Baz",
+			["punctuation", ","],
+			["string", "\"a\""],
+			["operator", ">"]
+		]]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "interface"],
+	["class-name", ["Foo"]],
+	["keyword", "extends"],
+	["type-list", [
+		["class-name", ["Bar"]],
+		["punctuation", ","],
+		["class-name", [
+			"Baz",
+			["operator", "<"],
+			["string", "\"-> {\""],
+			["operator", ">"]
+		]]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	"\r\n\r\nmyextends Foo",
+	["punctuation", ","],
+	" Bar ",
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	"\r\n\r\nextendsFoo",
+	["punctuation", ","],
+	" Bar ",
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "interface"],
+	["class-name", ["Foo"]],
+	["keyword", "extends"],
+	["type-list", [
+		["class-name", ["Bar"]],
+		["punctuation", ","],
+		["class-name", [
+			"Baz",
+			["operator", "<"],
+			["punctuation", "{"],
+
+			"\r\n\ta",
+			["operator", ":"],
+			["string", "'>'"],
+			["punctuation", ","],
+			["comment", "// >"],
+
+			"\r\n\tb",
+			["operator", ":"],
+			["template-string", [
+				["template-punctuation", "`"],
+				["string", ">"],
+				["template-punctuation", "`"]
+			]],
+			["punctuation", ","],
+			["comment", "/* > */"],
+
+			"\r\n\tc",
+			["operator", ":"],
+			["operator", "<"],
+			["constant", "U"],
+			["operator", "="],
+			["builtin", "any"],
+			["operator", ">"],
+			["punctuation", "("],
+			["punctuation", ")"],
+			["operator", "=>"],
+			["constant", "U"],
+
+			["punctuation", "}"],
+			["operator", ">"]
+		]]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks for lists of types after `extends` and `implements`.
