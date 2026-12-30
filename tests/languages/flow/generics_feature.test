@@ -1,0 +1,62 @@
+let a: Array<string> = f();
+let b: Map<string, Array<number>> = f();
+let c: Array<string | number> = [];
+type Foo<T> = Array<T>;
+a < b && c > d;
+a<b && c>d;
+
+----------------------------------------------------
+
+[
+	["keyword", "let"], ["literal-property", "a"], ["operator", ":"], " Array",
+	["generics", [
+		["punctuation", "<"],
+		["type", "string"],
+		["punctuation", ">"]
+	]],
+	["operator", "="], ["function", "f"], ["punctuation", "("], ["punctuation", ")"], ["punctuation", ";"],
+
+	["keyword", "let"], ["literal-property", "b"], ["operator", ":"], " Map",
+	["generics", [
+		["punctuation", "<"],
+		["type", "string"],
+		["punctuation", ","],
+		" Array",
+		["punctuation", "<"],
+		["type", "number"],
+		["punctuation", ">"],
+		["punctuation", ">"]
+	]],
+	["operator", "="], ["function", "f"], ["punctuation", "("], ["punctuation", ")"], ["punctuation", ";"],
+
+	["keyword", "let"], ["literal-property", "c"], ["operator", ":"], " Array",
+	["generics", [
+		["punctuation", "<"],
+		["type", "string"],
+		["operator", "|"],
+		["type", "number"],
+		["punctuation", ">"]
+	]],
+	["operator", "="], ["punctuation", "["], ["punctuation", "]"], ["punctuation", ";"],
+
+	["keyword", "type"], " Foo",
+	["generics", [
+		["punctuation", "<"],
+		"T",
+		["punctuation", ">"]
+	]],
+	["operator", "="], " Array",
+	["generics", [
+		["punctuation", "<"],
+		"T",
+		["punctuation", ">"]
+	]],
+	["punctuation", ";"],
+
+	"a ", ["operator", "<"], " b ", ["operator", "&&"], " c ", ["operator", ">"], " d", ["punctuation", ";"],
+	"a", ["operator", "<"], "b ", ["operator", "&&"], " c", ["operator", ">"], "d", ["punctuation", ";"]
+]
+
+----------------------------------------------------
+
+Checks for generic type argument angle brackets highlighted as punctuation instead of operator, without affecting comparisons.

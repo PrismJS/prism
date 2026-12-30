@@ -6,6 +6,13 @@ export default {
 	id: 'flow',
 	base: javascript,
 	grammar ({ base }) {
+		const type = {
+			pattern:
+				/\b(?:[Bb]oolean|Function|[Nn]umber|[Ss]tring|[Ss]ymbol|any|mixed|null|void)\b/,
+			alias: 'class-name',
+		};
+		const genericContent = /(?:[\w\s$,.?:]|&(?!&)|\|(?!\|))/.source;
+
 		return {
 			'keyword': [
 				{
@@ -20,11 +27,32 @@ export default {
 				...toArray(/** @type {import('../types.d.ts').GrammarTokens} */ (base).keyword),
 			],
 			$insert: {
+				'generics': {
+					$before: 'constant',
+					pattern: RegExp(
+						/([\w$])</.source +
+							'(?:' +
+							genericContent +
+							'|<' +
+							'(?:' +
+							genericContent +
+							'|<' +
+							'(?:' +
+							genericContent +
+							'|<' +
+							genericContent +
+							'*>)*>)*>)*>'
+					),
+					lookbehind: true,
+					inside: {
+						'type': type,
+						'punctuation': /[<>(),.:]/,
+						'operator': /[?&|]/,
+					},
+				},
 				'type': {
 					$before: 'keyword',
-					pattern:
-						/\b(?:[Bb]oolean|Function|[Nn]umber|[Ss]tring|[Ss]ymbol|any|mixed|null|void)\b/,
-					alias: 'class-name',
+					...type,
 				},
 				'flow-punctuation': {
 					$before: 'operator',
