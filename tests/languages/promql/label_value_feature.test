@@ -1,0 +1,73 @@
+http_requests_total{code=~"5[0-9]{2}", path="/users/{id}"}[5m]
+rate(up{instance=~"${instance}", job='}'}[1h30m])
+up{pod=~`web-\d{3}`, note="# {a \"b\"}"}
+up{ # only the "api" job {
+	job="api"
+}
+
+----------------------------------------------------
+
+[
+	"http_requests_total",
+	["context-labels", [
+		["punctuation", "{"],
+		["label-key", "code"],
+		["punctuation", "=~"],
+		["label-value", "\"5[0-9]{2}\""],
+		["punctuation", ","],
+		["label-key", "path"],
+		["punctuation", "="],
+		["label-value", "\"/users/{id}\""],
+		["punctuation", "}"]
+	]],
+	["context-range", [
+		["punctuation", "["],
+		["range-duration", "5m"],
+		["punctuation", "]"]
+	]],
+
+	["function", "rate"],
+	["punctuation", "("],
+	"up",
+	["context-labels", [
+		["punctuation", "{"],
+		["label-key", "instance"],
+		["punctuation", "=~"],
+		["label-value", "\"${instance}\""],
+		["punctuation", ","],
+		["label-key", "job"],
+		["punctuation", "="],
+		["label-value", "'}'"],
+		["punctuation", "}"]
+	]],
+	["context-range", [
+		["punctuation", "["],
+		["range-duration", "1h30m"],
+		["punctuation", "]"]
+	]],
+	["punctuation", ")"],
+
+	"\r\nup",
+	["context-labels", [
+		["punctuation", "{"],
+		["label-key", "pod"],
+		["punctuation", "=~"],
+		["label-value", "`web-\\d{3}`"],
+		["punctuation", ","],
+		["label-key", "note"],
+		["punctuation", "="],
+		["label-value", "\"# {a \\\"b\\\"}\""],
+		["punctuation", "}"]
+	]],
+
+	"\r\nup",
+	["context-labels", [
+		["punctuation", "{"], ["comment", "# only the \"api\" job {"],
+		["label-key", "job"], ["punctuation", "="], ["label-value", "\"api\""],
+		["punctuation", "}"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for label values and comments that contain braces.

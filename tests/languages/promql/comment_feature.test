@@ -1,9 +1,24 @@
 # These examples are taken from ...
+up # the "api" {target} by (job)
+up{job="#1"} # don't sum
 
 ----------------------------------------------------
 
 [
-	["comment", "# These examples are taken from ..."]
+	["comment", "# These examples are taken from ..."],
+
+	"\r\nup ",
+	["comment", "# the \"api\" {target} by (job)"],
+
+	"\r\nup",
+	["context-labels", [
+		["punctuation", "{"],
+		["label-key", "job"],
+		["punctuation", "="],
+		["label-value", "\"#1\""],
+		["punctuation", "}"]
+	]],
+	["comment", "# don't sum"]
 ]
 
 ----------------------------------------------------

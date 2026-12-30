@@ -1,0 +1,33 @@
+label_replace(up, "host", "#$1", 'instance', "(.*) by (x):[0-9]{4}")
+count_values(`a "b" {c}`, up)
+"a \"b\" # {c}"
+
+----------------------------------------------------
+
+[
+	["function", "label_replace"],
+	["punctuation", "("],
+	"up",
+	["punctuation", ","],
+	["string", "\"host\""],
+	["punctuation", ","],
+	["string", "\"#$1\""],
+	["punctuation", ","],
+	["string", "'instance'"],
+	["punctuation", ","],
+	["string", "\"(.*) by (x):[0-9]{4}\""],
+	["punctuation", ")"],
+
+	["keyword", "count_values"],
+	["punctuation", "("],
+	["string", "`a \"b\" {c}`"],
+	["punctuation", ","],
+	" up",
+	["punctuation", ")"],
+
+	["string", "\"a \\\"b\\\" # {c}\""]
+]
+
+----------------------------------------------------
+
+Checks for strings outside of label matchers.
