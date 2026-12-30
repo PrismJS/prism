@@ -3,6 +3,7 @@
 
 set x 1 ;# foo
 if {$x} { # bar
+} else {#baz
 }
 .b configure -bg #ffffff -fg black
 list {#fff #000}
@@ -28,6 +29,10 @@ bind Entry <Alt-KeyPress> {# nothing}
 	["punctuation", "{"],
 	["comment", "# bar"],
 
+	["punctuation", "}"],
+	["builtin", "else"],
+	["punctuation", "{"],
+	["comment", "#baz"],
 	["punctuation", "}"],
 
 	"\r\n.b configure ",
