@@ -15,6 +15,15 @@ for (let i = 0; i < 8; i++) {
 	brackets = `[[({](?:[^[\\](){}'"#]|${string}|${comment}|${brackets})*[\\])}]`;
 }
 
+// Since Python 3.12, the strings in an interpolation can use the same quotes as the f-string around them.
+const nestedString = /"(?:\\.|[^"\\\r\n])*"|'(?:\\.|[^'\\\r\n])*'/.source;
+let nested = `(?:[^{}"'\\r\\n]|${nestedString})`;
+for (let i = 0; i < 3; i++) {
+	// Braces nest; this supports 4 levels.
+	nested = `(?:[^{}"'\\r\\n]|${nestedString}|\\{${nested}*\\})`;
+}
+const interpolation = `\\{(?!\\{)${nested}+\\}`;
+
 /** @type {import('../types.d.ts').LanguageProto<'python'>} */
 export default {
 	id: 'python',
@@ -25,8 +34,10 @@ export default {
 			greedy: true,
 		},
 		'string-interpolation': {
-			pattern:
-				/\b(?:[ft]|[ft]r|r[ft])(?:("""|''')[\s\S]*?\1|("|')(?:\\(?:\r\n|[\s\S])|(?!\2)[^\\\r\n])*\2)/i,
+			pattern: RegExp(
+				`\\b(?:[ft]|[ft]r|r[ft])(?:("""|''')[\\s\\S]*?\\1|("|')(?:\\\\(?:\\r\\n|[\\s\\S])|\\{\\{|${interpolation}|(?!\\2|\\{\\{|${interpolation})[^\\\\\\r\\n])*\\2)`,
+				'i'
+			),
 			greedy: true,
 			inside: {
 				'interpolation': {
