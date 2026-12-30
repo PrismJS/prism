@@ -1,0 +1,45 @@
+curl -X PUT -d '
+{
+  "cert": "'"${server_cert}"'",
+  "key": "'"${server_key}"'"
+}'
+echo 'a'"$b"'c' "done" # comment
+
+----------------------------------------------------
+
+[
+	["function", "curl"],
+	["parameter", "-X"],
+	" PUT ",
+	["parameter", "-d"],
+	["string", "'\r\n{\r\n  \"cert\": \"'"],
+	["string", [
+		"\"",
+		["variable", ["${server_cert}"]],
+		"\""
+	]],
+	["string", "'\",\r\n  \"key\": \"'"],
+	["string", [
+		"\"",
+		["variable", ["${server_key}"]],
+		"\""
+	]],
+	["string", "'\"\r\n}'"],
+
+	["builtin", "echo"],
+	["string", "'a'"],
+	["string", [
+		"\"",
+		["variable", "$b"],
+		"\""
+	]],
+	["string", "'c'"],
+	["string", ["\"done\""]],
+	["comment", "# comment"]
+]
+
+----------------------------------------------------
+
+Checks that strings spliced together with different quotes, as in '"'"${var}"'"', pair the right quotes.
+
+See https://github.com/PrismJS/prism/issues/3683
