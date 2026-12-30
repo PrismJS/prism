@@ -3,7 +3,8 @@ export default {
 	id: 'tcl',
 	grammar: {
 		'comment': {
-			pattern: /(^|[^\\])#.*/,
+			// `#` only starts a comment at the start of a command, e.g. not in `-bg #fff` or `{#fff #000}`
+			pattern: /(^[\t ]*(?:%[\t ]+)?|;[\t ]*|\{(?:[\t ]+|(?=#(?:\s|[^\r\n}]*$))))#.*/m,
 			lookbehind: true,
 		},
 		'string': {
