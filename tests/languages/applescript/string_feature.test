@@ -1,11 +1,17 @@
 ""
 "foo bar"
+"foo -- bar" -- "baz"
+"foo # bar" # "baz"
+"foo (* bar" (* "baz" *)
 
 ----------------------------------------------------
 
 [
 	["string", "\"\""],
-	["string", "\"foo bar\""]
+	["string", "\"foo bar\""],
+	["string", "\"foo -- bar\""], ["comment", "-- \"baz\""],
+	["string", "\"foo # bar\""], ["comment", "# \"baz\""],
+	["string", "\"foo (* bar\""], ["comment", "(* \"baz\" *)"]
 ]
 
 ----------------------------------------------------

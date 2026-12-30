@@ -4,6 +4,8 @@
 'fo\'o'
 ``
 `fo\`o`
+db "foo ; bar" ; "baz"
+db 'foo ; bar' ; don't
 
 ----------------------------------------------------
 
@@ -13,7 +15,9 @@
 	["string", "''"],
 	["string", "'fo\\'o'"],
 	["string", "``"],
-	["string", "`fo\\`o`"]
+	["string", "`fo\\`o`"],
+	"\r\ndb ", ["string", "\"foo ; bar\""], ["comment", "; \"baz\""],
+	"\r\ndb ", ["string", "'foo ; bar'"], ["comment", "; don't"]
 ]
 
 ----------------------------------------------------

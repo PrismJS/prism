@@ -2,8 +2,20 @@
 export default {
 	id: 'ada',
 	grammar: {
-		'comment': /--.*/,
-		'string': /"(?:""|[^"\r\f\n])*"/,
+		'comment': {
+			pattern: /--.*/,
+			greedy: true,
+		},
+		'char': {
+			// Don't match the parenthesis of a qualified expression, such as Character'('a')
+			pattern: /(^|[^\w)])'.'/,
+			lookbehind: true,
+			greedy: true,
+		},
+		'string': {
+			pattern: /"(?:""|[^"\r\f\n])*"/,
+			greedy: true,
+		},
 		'number': [
 			{
 				pattern:
@@ -22,7 +34,6 @@ export default {
 		'boolean': /\b(?:false|true)\b/i,
 		'operator': /<[=>]?|>=?|=>?|:=|\/=?|\*\*?|[&+-]/,
 		'punctuation': /\.\.?|[,;():]/,
-		'char': /'.'/,
 		'variable': /\b[a-z](?:\w)*\b/i,
 	},
 };

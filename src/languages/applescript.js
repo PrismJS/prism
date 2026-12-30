@@ -4,11 +4,19 @@ export default {
 	grammar: {
 		'comment': [
 			// Allow one level of nesting
-			/\(\*(?:\(\*(?:[^*]|\*(?!\)))*\*\)|(?!\(\*)[\s\S])*?\*\)/,
-			/--.+/,
-			/#.+/,
+			{
+				pattern: /\(\*(?:\(\*(?:[^*]|\*(?!\)))*\*\)|(?!\(\*)[\s\S])*?\*\)/,
+				greedy: true,
+			},
+			{
+				pattern: /(?:--|#).+/,
+				greedy: true,
+			},
 		],
-		'string': /"(?:\\.|[^"\\\r\n])*"/,
+		'string': {
+			pattern: /"(?:\\.|[^"\\\r\n])*"/,
+			greedy: true,
+		},
 		'number': /(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:e-?\d+)?\b/i,
 		'operator': [
 			/[&=≠≤≥*+\-\/÷^]|[<>]=?/,

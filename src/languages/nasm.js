@@ -2,8 +2,14 @@
 export default {
 	id: 'nasm',
 	grammar: {
-		'comment': /;.*$/m,
-		'string': /(["'`])(?:\\.|(?!\1)[^\\\r\n])*\1/,
+		'comment': {
+			pattern: /;.*/,
+			greedy: true,
+		},
+		'string': {
+			pattern: /(["'`])(?:\\.|(?!\1)[^\\\r\n])*\1/,
+			greedy: true,
+		},
 		'label': {
 			pattern: /(^\s*)[A-Za-z._?$][\w.?$@~#]*:/m,
 			lookbehind: true,
