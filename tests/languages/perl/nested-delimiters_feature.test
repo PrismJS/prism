@@ -1,0 +1,43 @@
+my $sql = q{ SELECT "{a}" FROM t }; my $n = 1;
+qq{ if ($x) { print "a"; } };
+qw(a (b) c)
+qx[echo [a [b]]]
+q<a <b> "c>
+q{ \{ {a} \} }
+q{1{2{3{4{5}4}3}2}1}
+m{^\d{4}"$}x
+qr(a(?:b|(c))")i
+s{(\d{2})"}{$h->{$1}}ge
+tr[a[b]][c[d]]
+q{ ( [ < }
+
+----------------------------------------------------
+
+[
+	["keyword", "my"],
+	["variable", "$sql"],
+	["operator", "="],
+	["string", "q{ SELECT \"{a}\" FROM t }"],
+	["punctuation", ";"],
+	["keyword", "my"],
+	["variable", "$n"],
+	["operator", "="],
+	["number", "1"],
+	["punctuation", ";"],
+	["string", "qq{ if ($x) { print \"a\"; } }"],
+	["punctuation", ";"],
+	["string", "qw(a (b) c)"],
+	["string", "qx[echo [a [b]]]"],
+	["string", "q<a <b> \"c>"],
+	["string", "q{ \\{ {a} \\} }"],
+	["string", "q{1{2{3{4{5}4}3}2}1}"],
+	["regex", "m{^\\d{4}\"$}x"],
+	["regex", "qr(a(?:b|(c))\")i"],
+	["regex", "s{(\\d{2})\"}{$h->{$1}}ge"],
+	["regex", "tr[a[b]][c[d]]"],
+	["string", "q{ ( [ < }"]
+]
+
+----------------------------------------------------
+
+Checks for brackets nested inside quote-like operators that use the same bracket as the delimiter.
