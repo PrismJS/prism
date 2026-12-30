@@ -37,12 +37,12 @@ export default {
 		'property': [/[-\w\.]+(?=\s*=(?!=))/, /"(?:\\[\s\S]|[^\\"])+"(?=\s*[:=])/],
 		'string': {
 			pattern:
-				/"(?:[^\\$"]|\\[\s\S]|\$(?:(?=")|\$+(?!\$)|[^"${])|\$\{(?:[^{}"]|"(?:[^\\"]|\\[\s\S])*")*\})*"/,
+				/"(?:[^\\$%"]|\\[\s\S]|([$%])(?:(?!\1?\{)|\1\{|\{(?:[^{}"]|"(?:[^\\"]|\\[\s\S])*"|\{[^{}]*\})*\}))*"/,
 			greedy: true,
 			inside: {
 				'interpolation': {
-					pattern: /(^|[^$])\$\{(?:[^{}"]|"(?:[^\\"]|\\[\s\S])*")*\}/,
-					lookbehind: true,
+					pattern:
+						/(?:(?<!\$)\$|(?<!%)%)\{(?:[^{}"]|"(?:[^\\"]|\\[\s\S])*"|\{[^{}]*\})*\}/,
 					inside: {
 						'type': {
 							pattern:
@@ -50,7 +50,8 @@ export default {
 							lookbehind: true,
 							alias: 'variable',
 						},
-						'keyword': /\b(?:count|data|local|module|path|self|terraform|var)\b/i,
+						'keyword':
+							/\b(?:count|data|else|endfor|endif|for|if|in|local|module|path|self|terraform|var)\b/i,
 						'function': /\w+(?=\()/,
 						'string': {
 							pattern: /"(?:\\[\s\S]|[^\\"])*"/,

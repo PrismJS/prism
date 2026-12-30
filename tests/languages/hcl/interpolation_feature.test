@@ -18,6 +18,11 @@
 "${data}"
 "${local}"
 
+greeting = "Hello, %{ if var.name != "" }${var.name}%{ else }unnamed%{ endif }!"
+ips = "%{ for ip in var.ips ~}${ip}, %{~ endfor }"
+json = "${jsonencode({ name = "x" })}"
+escaped = "50% $${foo} %%{ if }"
+
 ----------------------------------------------------
 
 [
@@ -245,7 +250,101 @@
 			["punctuation", "}"]
 		]],
 		"\""
-	]]
+	]],
+
+	["property", "greeting"],
+	["punctuation", "="],
+	["string", [
+		"\"Hello, ",
+		["interpolation", [
+			["punctuation", "%"],
+			["punctuation", "{"],
+			["keyword", "if"],
+			["keyword", "var"],
+			["punctuation", "."],
+			["type", "name"],
+			["punctuation", "!"],
+			["punctuation", "="],
+			["string", "\"\""],
+			["punctuation", "}"]
+		]],
+		["interpolation", [
+			["punctuation", "$"],
+			["punctuation", "{"],
+			["keyword", "var"],
+			["punctuation", "."],
+			["type", "name"],
+			["punctuation", "}"]
+		]],
+		["interpolation", [
+			["punctuation", "%"],
+			["punctuation", "{"],
+			["keyword", "else"],
+			["punctuation", "}"]
+		]],
+		"unnamed",
+		["interpolation", [
+			["punctuation", "%"],
+			["punctuation", "{"],
+			["keyword", "endif"],
+			["punctuation", "}"]
+		]],
+		"!\""
+	]],
+	["property", "ips"],
+	["punctuation", "="],
+	["string", [
+		"\"",
+		["interpolation", [
+			["punctuation", "%"],
+			["punctuation", "{"],
+			["keyword", "for"],
+			" ip ",
+			["keyword", "in"],
+			["keyword", "var"],
+			["punctuation", "."],
+			["type", "ips"],
+			["punctuation", "~"],
+			["punctuation", "}"]
+		]],
+		["interpolation", [
+			["punctuation", "$"],
+			["punctuation", "{"],
+			"ip",
+			["punctuation", "}"]
+		]],
+		", ",
+		["interpolation", [
+			["punctuation", "%"],
+			["punctuation", "{"],
+			["punctuation", "~"],
+			["keyword", "endfor"],
+			["punctuation", "}"]
+		]],
+		"\""
+	]],
+	["property", "json"],
+	["punctuation", "="],
+	["string", [
+		"\"",
+		["interpolation", [
+			["punctuation", "$"],
+			["punctuation", "{"],
+			["function", "jsonencode"],
+			["punctuation", "("],
+			["punctuation", "{"],
+			" name ",
+			["punctuation", "="],
+			["string", "\"x\""],
+			["punctuation", "}"],
+			["punctuation", ")"],
+			["punctuation", "}"]
+		]],
+		"\""
+	]],
+	["property", "escaped"],
+	["punctuation", "="],
+	["string", ["\"50% $${foo} %%{ if }\""]]
 ]
 
 ----------------------------------------------------
