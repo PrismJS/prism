@@ -88,7 +88,7 @@ export default {
 				'string': {
 					'triple-quoted-string': {
 						// http://openjdk.java.net/jeps/355#Description
-						pattern: /"""[ \t]*[\r\n](?:(?:"|"")?(?:\\.|[^"\\]))*"""/,
+						pattern: /"""[ \t]*[\r\n](?:(?:"|"")?(?:\\[\s\S]|[^"\\]))*"""/,
 						greedy: true,
 						alias: 'string',
 					},

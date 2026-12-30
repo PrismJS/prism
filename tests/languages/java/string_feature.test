@@ -18,6 +18,10 @@ jumps over the lazy dog
 String empty = """
 """;
 
+String joined = """
+One \
+two""";
+
 ----------------------------------------------------
 
 [
@@ -43,6 +47,12 @@ String empty = """
 	" empty ",
 	["operator", "="],
 	["triple-quoted-string", "\"\"\"\r\n\"\"\""],
+	["punctuation", ";"],
+
+	["class-name", ["String"]],
+	" joined ",
+	["operator", "="],
+	["triple-quoted-string", "\"\"\"\r\nOne \\\r\ntwo\"\"\""],
 	["punctuation", ";"]
 ]
 
