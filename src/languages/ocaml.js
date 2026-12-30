@@ -6,7 +6,8 @@ export default {
 
 		return {
 			'comment': {
-				pattern: /\(\*[\s\S]*?\*\)/,
+				// Allow one level of nesting
+				pattern: /\(\*(?:[^(*]|\((?!\*)|\*(?!\))|\(\*(?:[^*]|\*(?!\)))*\*\))*\*\)/,
 				greedy: true,
 			},
 			'char': {

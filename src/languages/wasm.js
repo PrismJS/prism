@@ -3,7 +3,8 @@ export default {
 	id: 'wasm',
 	grammar: {
 		'comment': [
-			/\(;[\s\S]*?;\)/,
+			// Allow one level of nesting
+			/\(;(?:[^(;]|\((?!;)|;(?!\))|\(;(?:[^;]|;(?!\)))*;\))*;\)/,
 			{
 				pattern: /;;.*/,
 				greedy: true,

@@ -18,6 +18,20 @@ export default {
 		};
 
 		return {
+			'comment': [
+				{
+					// Allow one level of nesting
+					pattern:
+						/(^|[^\\])\/\*(?:[^/*]|\/(?!\*)|\*(?!\/)|\/\*(?:[^*]|\*(?!\/))*(?:\*\/|$))*(?:\*\/|$)/,
+					lookbehind: true,
+					greedy: true,
+				},
+				{
+					pattern: /(^|[^\\:])\/\/.*/,
+					lookbehind: true,
+					greedy: true,
+				},
+			],
 			'keyword': {
 				// The lookbehind prevents wrong highlighting of e.g. kotlin.properties.get
 				pattern:

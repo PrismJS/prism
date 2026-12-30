@@ -113,7 +113,8 @@ export default {
 	grammar () {
 		return {
 			'xquery-comment': {
-				pattern: /\(:[\s\S]*?:\)/,
+				// Allow one level of nesting
+				pattern: /\(:(?:[^(:]|\((?!:)|:(?!\))|\(:(?:[^:]|:(?!\)))*:\))*:\)/,
 				greedy: true,
 				alias: 'comment',
 			},

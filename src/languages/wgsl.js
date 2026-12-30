@@ -3,7 +3,9 @@ export default {
 	id: 'wgsl',
 	grammar: {
 		'comment': {
-			pattern: /\/\/.*|\/\*[\s\S]*?(?:\*\/|$)/,
+			// Allow one level of nesting
+			pattern:
+				/\/\/.*|\/\*(?:[^/*]|\/(?!\*)|\*(?!\/)|\/\*(?:[^*]|\*(?!\/))*(?:\*\/|$))*(?:\*\/|$)/,
 			greedy: true,
 		},
 		'builtin-attribute': {

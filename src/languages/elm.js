@@ -2,7 +2,8 @@
 export default {
 	id: 'elm',
 	grammar: {
-		'comment': /--.*|\{-[\s\S]*?-\}/,
+		// Allow one level of nesting
+		'comment': /--.*|\{-(?:[^-{]|-(?!\})|\{(?!-)|\{-(?:[^-]|-(?!\}))*-\})*-\}/,
 		'char': {
 			pattern: /'(?:[^\\'\r\n]|\\(?:[abfnrtv\\']|\d+|x[0-9a-fA-F]+|u\{[0-9a-fA-F]+\}))'/,
 			greedy: true,
