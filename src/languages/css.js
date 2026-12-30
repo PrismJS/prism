@@ -5,19 +5,37 @@ export default {
 	grammar ({ getOptionalLanguage }) {
 		const string =
 			/(?:"(?:\\(?:\r\n|[\s\S])|[^"\\\r\n])*"|'(?:\\(?:\r\n|[\s\S])|[^'\\\r\n])*')/;
+		const comment = /\/\*[^*]*\*+(?:[^/*][^*]*\*+)*\//.source;
+		// a string holding `/*` is left to the pattern below, so `inside` cannot read it as a comment
+		const selectorString = string.source.replace(/\[\^(["'])/g, '(?!/\\*)[^$1');
+		// no `/*` and no `url(`, so that `url(/img/*.png)` starts no comment
+		const selectorPart = `(?:(?!/\\*|\\*/|\\b[uU][rR][lL]\\()[^{};"'\\s\\\\]|\\\\[^;{}]|\\s+(?![\\s{])|${selectorString})`;
 
 		return {
 			// An unclosed `/*` runs to the end of the code, but not when a quote or `)` follows it on its line,
 			// as in `@import "./components/*.css";` or `url(/img/*.png)`, where it is inside a string or a URL.
 			'comment': /\/\*(?:[\s\S]*?\*\/|(?=[^"')\r\n]*(?![^\r\n]))[\s\S]*)/,
-			'selector': {
-				pattern: RegExp(
-					'(?=[^{}\\s@])(?<=(?:^|[{};])\\s*)(?:[^{};"\'\\s\\\\]|\\\\[^;{}]|\\s+(?![\\s{])|' + // before at-rules, so that `a[title="x;@y"]` starts no at-rule inside its string
-						string.source +
-						')+(?=\\s*\\{)'
-				),
-				inside: 'css-selector',
-			},
+			'selector': [
+				{
+					// with comments between its parts, e.g. `a, /* 1 */ b {`, but not inside `[…]`, where `attribute` would hide them
+					pattern: RegExp(
+						`(?=[^{}\\s@])(?!/\\*)(?<=(?:^|[{};])(?:\\s|${comment})*)${selectorPart}+(?:${comment}(?![^\\[\\]{};/"']*\\])${selectorPart}*)+(?=\\s*\\{)`
+					),
+					greedy: true,
+					inside: {
+						'comment': /\/\*[\s\S]*?\*\//,
+						$rest: 'css-selector',
+					},
+				},
+				{
+					pattern: RegExp(
+						'(?=[^{}\\s@])(?<=(?:^|[{};])\\s*)(?:[^{};"\'\\s\\\\]|\\\\[^;{}]|\\s+(?![\\s{])|' + // before at-rules, so that `a[title="x;@y"]` starts no at-rule inside its string
+							string.source +
+							')+(?=\\s*\\{)'
+					),
+					inside: 'css-selector',
+				},
+			],
 			'atrule': {
 				pattern: RegExp(
 					/(?=@)(?<=(?:^|[{};]|(?<![\\\r])\n|(?<!\\)\r)\s*)@[\w-]/.source + // an escaped line break is not a line start

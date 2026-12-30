@@ -3,7 +3,7 @@
 -42
 -3.14159
 .5
--.5
+-.5;
 
 /* complex example */
 foo {
@@ -21,6 +21,7 @@ foo {
 	["number", "-3.14159"],
 	["number", ".5"],
 	["number", "-.5"],
+	["punctuation", ";"],
 
 	["comment", "/* complex example */"],
 	["selector", [
