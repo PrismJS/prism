@@ -17,9 +17,11 @@ function identity<T>(arg:T):T {
 
 	["keyword", "function"],
 	["function", "identity"],
-	["operator", "<"],
-	["class-name", "T"],
-	["operator", ">"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ">"]
+	]],
 	["punctuation", "("],
 	"arg",
 	["operator", ":"],

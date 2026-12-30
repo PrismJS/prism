@@ -5,6 +5,9 @@ export default {
 	id: 'groovy',
 	base: clike,
 	grammar () {
+		const keyword =
+			/\b(?:abstract|as|assert|boolean|break|byte|case|catch|char|class|const|continue|def|default|do|double|else|enum|extends|final|finally|float|for|goto|if|implements|import|in|instanceof|int|interface|long|native|new|package|private|protected|public|return|short|static|strictfp|super|switch|synchronized|this|throw|throws|trait|transient|try|void|volatile|while)\b/;
+
 		const interpolation = {
 			pattern: /((?:^|[^\\$])(?:\\{2})*)\$(?:\w+|\{[^{}]*\})/,
 			lookbehind: true,
@@ -26,8 +29,7 @@ export default {
 				pattern: /'''(?:[^\\]|\\[\s\S])*?'''|'(?:\\.|[^\\'\r\n])*'/,
 				greedy: true,
 			},
-			'keyword':
-				/\b(?:abstract|as|assert|boolean|break|byte|case|catch|char|class|const|continue|def|default|do|double|else|enum|extends|final|finally|float|for|goto|if|implements|import|in|instanceof|int|interface|long|native|new|package|private|protected|public|return|short|static|strictfp|super|switch|synchronized|this|throw|throws|trait|transient|try|void|volatile|while)\b/,
+			'keyword': keyword,
 			'number':
 				/\b(?:0b[01_]+|0x[\da-f_]+(?:\.[\da-f_p\-]+)?|[\d_]+(?:\.[\d_]+)?(?:e[+-]?\d+)?)[glidf]?\b/i,
 			'operator': {
@@ -36,6 +38,22 @@ export default {
 				lookbehind: true,
 			},
 			'punctuation': /\.+|[{}[\];(),:$]/,
+			$insertBefore: {
+				'class-name': {
+					'generics': {
+						// `<` has to touch the name before it, so that `a < b` stays a comparison
+						pattern:
+							/(\b[a-z_]\w*|\b(?:def|final|private|protected|public|static|synchronized)\s+)<(?:[\w\s,.?&[\]]|<(?:[\w\s,.?&[\]]|<(?:[\w\s,.?&[\]]|<[\w\s,.?&[\]]*>)*>)*>)*>(?![\w>])/i,
+						lookbehind: true,
+						inside: {
+							'keyword': keyword,
+							'class-name': /\b[A-Z]\w*/,
+							'operator': /[?&]/,
+							'punctuation': /[<>,.[\]]/,
+						},
+					},
+				},
+			},
 			$insert: {
 				'shebang': {
 					$before: 'string',

@@ -1,0 +1,209 @@
+val a: List<String> = f<String>()
+val b: Map<K, List<Map<String, Int?>>> = mapOf()
+fun <reified T : Foo> g(x: Array<out T>, y: List<*>): Set<in kotlin.Int> {}
+val <T> List<T>.first: T
+val c: List<@Composable (List<A>, B) -> Unit>
+
+// not type arguments
+if (a < b && c > d) {}
+if (a<b && c>d) {}
+f(a<b, c>d)
+if (a<b) f(c>0)
+while (i<n) {}
+a<b>>c
+
+----------------------------------------------------
+
+[
+	["keyword", "val"],
+	" a",
+	["operator", ":"],
+	" List",
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "String"],
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	" f",
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "String"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	["punctuation", ")"],
+
+	["keyword", "val"],
+	" b",
+	["operator", ":"],
+	" Map",
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "K"],
+		["punctuation", ","],
+		["class-name", "List"],
+		["punctuation", "<"],
+		["class-name", "Map"],
+		["punctuation", "<"],
+		["class-name", "String"],
+		["punctuation", ","],
+		["class-name", "Int"],
+		["operator", "?"],
+		["punctuation", ">"],
+		["punctuation", ">"],
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	["function", "mapOf"],
+	["punctuation", "("],
+	["punctuation", ")"],
+
+	["keyword", "fun"],
+	["generics", [
+		["punctuation", "<"],
+		["keyword", "reified"],
+		["class-name", "T"],
+		["punctuation", ":"],
+		["class-name", "Foo"],
+		["punctuation", ">"]
+	]],
+	["function", "g"],
+	["punctuation", "("],
+	"x",
+	["operator", ":"],
+	" Array",
+	["generics", [
+		["punctuation", "<"],
+		["keyword", "out"],
+		["class-name", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", ","],
+	" y",
+	["operator", ":"],
+	" List",
+	["generics", [
+		["punctuation", "<"],
+		["operator", "*"],
+		["punctuation", ">"]
+	]],
+	["punctuation", ")"],
+	["operator", ":"],
+	" Set",
+	["generics", [
+		["punctuation", "<"],
+		["keyword", "in"],
+		" kotlin",
+		["punctuation", "."],
+		["class-name", "Int"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "val"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ">"]
+	]],
+	" List",
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "."],
+	"first",
+	["operator", ":"],
+	" T\r\n",
+
+	["keyword", "val"],
+	" c",
+	["operator", ":"],
+	" List",
+	["generics", [
+		["punctuation", "<"],
+		["annotation", "@Composable"],
+		["punctuation", "("],
+		["class-name", "List"],
+		["punctuation", "<"],
+		["class-name", "A"],
+		["punctuation", ">"],
+		["punctuation", ","],
+		["class-name", "B"],
+		["punctuation", ")"],
+		["operator", "->"],
+		["class-name", "Unit"],
+		["punctuation", ">"]
+	]],
+
+	["comment", "// not type arguments"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	"a ",
+	["operator", "<"],
+	" b ",
+	["operator", "&&"],
+	" c ",
+	["operator", ">"],
+	" d",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b ",
+	["operator", "&&"],
+	" c",
+	["operator", ">"],
+	"d",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	"d",
+	["punctuation", ")"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ")"],
+	["function", "f"],
+	["punctuation", "("],
+	"c",
+	["operator", ">"],
+	["number", "0"],
+	["punctuation", ")"],
+
+	["keyword", "while"],
+	["punctuation", "("],
+	"i",
+	["operator", "<"],
+	"n",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	"\r\na",
+	["operator", "<"],
+	"b",
+	["operator", ">"],
+	["operator", ">"],
+	"c"
+]

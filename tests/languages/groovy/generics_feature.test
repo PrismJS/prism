@@ -1,0 +1,152 @@
+List<String> a = f()
+Map<String, List<Integer[]>> b = new HashMap<>()
+def <T extends Foo & Bar> T g(List<? super T> x) {}
+static <T> void h() {}
+
+// not type arguments
+if (a < b && c > d) {}
+if (a<b && c>d) {}
+f(a<b, c>d)
+for (i = 0; i<n; j>m) {}
+a<b>>c
+
+----------------------------------------------------
+
+[
+	"List",
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "String"],
+		["punctuation", ">"]
+	]],
+	" a ",
+	["operator", "="],
+	["function", "f"],
+	["punctuation", "("],
+	["punctuation", ")"],
+
+	"\r\nMap",
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "String"],
+		["punctuation", ","],
+		["class-name", "List"],
+		["punctuation", "<"],
+		["class-name", "Integer"],
+		["punctuation", "["],
+		["punctuation", "]"],
+		["punctuation", ">"],
+		["punctuation", ">"]
+	]],
+	" b ",
+	["operator", "="],
+	["keyword", "new"],
+	["class-name", ["HashMap"]],
+	["generics", [
+		["punctuation", "<"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	["punctuation", ")"],
+
+	["keyword", "def"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["keyword", "extends"],
+		["class-name", "Foo"],
+		["operator", "&"],
+		["class-name", "Bar"],
+		["punctuation", ">"]
+	]],
+	" T ",
+	["function", "g"],
+	["punctuation", "("],
+	"List",
+	["generics", [
+		["punctuation", "<"],
+		["operator", "?"],
+		["keyword", "super"],
+		["class-name", "T"],
+		["punctuation", ">"]
+	]],
+	" x",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "static"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ">"]
+	]],
+	["keyword", "void"],
+	["function", "h"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["comment", "// not type arguments"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	"a ",
+	["operator", "<"],
+	" b ",
+	["operator", "&&"],
+	" c ",
+	["operator", ">"],
+	" d",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b ",
+	["operator", "&&"],
+	" c",
+	["operator", ">"],
+	"d",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	"d",
+	["punctuation", ")"],
+
+	["keyword", "for"],
+	["punctuation", "("],
+	"i ",
+	["operator", "="],
+	["number", "0"],
+	["punctuation", ";"],
+	" i",
+	["operator", "<"],
+	"n",
+	["punctuation", ";"],
+	" j",
+	["operator", ">"],
+	"m",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	"\r\na",
+	["operator", "<"],
+	"b",
+	["operator", ">>"],
+	"c"
+]

@@ -1,0 +1,203 @@
+var a:Array<String> = f();
+var b:Map<String, Array<Map<Int, haxe.Int64>>> = [];
+class Foo<T:Bar & Baz> extends Bar<T> {}
+var c:Array<{x:Int}->Void>;
+var d:Array<(a:Int) -> Array<T>>;
+function g<T>(x:T) {}
+
+// not type arguments
+if (a < b && c > d) {}
+if (a<b && c>d) {}
+f(a<b, c>d)
+if (a<b) { f(c>0); }
+while (i<n) {}
+a<b>>c;
+
+----------------------------------------------------
+
+[
+	["keyword", "var"],
+	" a",
+	["operator", ":"],
+	["class-name", "Array"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "String"],
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	["function", "f"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["keyword", "var"],
+	" b",
+	["operator", ":"],
+	["class-name", "Map"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "String"],
+		["punctuation", ","],
+		["class-name", "Array"],
+		["punctuation", "<"],
+		["class-name", "Map"],
+		["punctuation", "<"],
+		["class-name", "Int"],
+		["punctuation", ","],
+		" haxe",
+		["punctuation", "."],
+		["class-name", "Int64"],
+		["punctuation", ">"],
+		["punctuation", ">"],
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	["punctuation", "["],
+	["punctuation", "]"],
+	["punctuation", ";"],
+
+	["keyword", "class"],
+	["class-name", "Foo"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ":"],
+		["class-name", "Bar"],
+		["operator", "&"],
+		["class-name", "Baz"],
+		["punctuation", ">"]
+	]],
+	["keyword", "extends"],
+	["class-name", "Bar"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "var"],
+	" c",
+	["operator", ":"],
+	["class-name", "Array"],
+	["generics", [
+		["punctuation", "<"],
+		["punctuation", "{"],
+		"x",
+		["punctuation", ":"],
+		["class-name", "Int"],
+		["punctuation", "}"],
+		["operator", "->"],
+		["class-name", "Void"],
+		["punctuation", ">"]
+	]],
+	["punctuation", ";"],
+
+	["keyword", "var"],
+	" d",
+	["operator", ":"],
+	["class-name", "Array"],
+	["generics", [
+		["punctuation", "<"],
+		["punctuation", "("],
+		"a",
+		["punctuation", ":"],
+		["class-name", "Int"],
+		["punctuation", ")"],
+		["operator", "->"],
+		["class-name", "Array"],
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ">"],
+		["punctuation", ">"]
+	]],
+	["punctuation", ";"],
+
+	["keyword", "function"],
+	["function", "g"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	"x",
+	["operator", ":"],
+	["class-name", "T"],
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["comment", "// not type arguments"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	"a ",
+	["operator", "<"],
+	" b ",
+	["operator", "&&"],
+	" c ",
+	["operator", ">"],
+	" d",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b ",
+	["operator", "&&"],
+	" c",
+	["operator", ">"],
+	"d",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	"d",
+	["punctuation", ")"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["function", "f"],
+	["punctuation", "("],
+	"c",
+	["operator", ">"],
+	["number", "0"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+	["punctuation", "}"],
+
+	["keyword", "while"],
+	["punctuation", "("],
+	"i",
+	["operator", "<"],
+	"n",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	"\r\na",
+	["operator", "<"],
+	"b",
+	["operator", ">>"],
+	"c",
+	["punctuation", ";"]
+]
