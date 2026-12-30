@@ -55,8 +55,10 @@ export default {
 			'number': [
 				// Hexadecimal, octal and binary
 				/%[01]+|&[0-7]+|\$[a-f\d]+/i,
+				// Bytes
+				/\b0x[a-f\d]+\b/i,
 				// Decimal
-				/\b\d+(?:\.\d+)?(?:e[+-]?\d+)?(?:mtz|n)?/i,
+				/\b\d+(?:_\d+)*(?:\.\d+)?(?:e[+-]?\d+)?(?:mtz|n)?/i,
 			],
 			'operator': /->|=\/=|\.\.|\*\*|:=|<[<=>]?|>[>=]?|[+\-*\/]=?|[@^=|]|\b(?:and|mod|or)\b/,
 			'punctuation': /\(\.|\.\)|[()\[\]:;,.{}]/,

@@ -22,6 +22,8 @@ export default {
 				/\b(?:_|anonymous|as|assembly|assert|break|calldata|case|constant|constructor|continue|contract|default|delete|do|else|emit|enum|event|external|for|function|if|import|indexed|inherited|interface|internal|is|let|library|mapping|memory|modifier|new|payable|pragma|private|public|pure|require|returns?|revert(?=\s*(?:\(|[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*\s*\())|selfdestruct|solidity|storage|struct|suicide|switch|this|throw|using|var|view|while)\b/,
 			],
 			'operator': /=>|->|:=|=:|\*\*|\+\+|--|\|\||&&|<<=?|>>=?|[-+*/%^&|<>!=]=?|[~?]/,
+			'number':
+				/\b0x[\da-f]+(?:_[\da-f]+)*\b|(?:\b\d+(?:_\d+)*(?:\.(?:\d+(?:_\d+)*)?)?|\B\.\d+(?:_\d+)*)(?:e[+-]?\d+(?:_\d+)*)?/i,
 			$insertBefore: {
 				'keyword': {
 					'builtin':

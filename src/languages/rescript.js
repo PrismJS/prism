@@ -41,7 +41,7 @@ export default {
 				lookbehind: true,
 			},
 			'number':
-				/(?:\b0x(?:[\da-f]+(?:\.[\da-f]*)?|\.[\da-f]+)(?:p[+-]?\d+)?|(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:e[+-]?\d+)?)[ful]{0,4}/i,
+				/(?:\b0b[01][01_]*|\b0o[0-7][0-7_]*|\b0x(?:[\da-f][\da-f_]*(?:\.[\da-f]*)?|\.[\da-f]+)(?:p[+-]?\d+)?|(?:\b\d[\d_]*(?:\.\d*)?|\B\.\d+)(?:e[+-]?\d+)?)(?:n\b|[ful]{0,4})/i,
 			'boolean': /\b(?:false|true)\b/,
 			'attr-value': /[A-Za-z]\w*(?==)/,
 			'constant': {
