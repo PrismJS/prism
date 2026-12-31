@@ -50,10 +50,12 @@ type Point = (u8, u8);
 	["operator", "&"],
 	["lifetime-annotation", "'a"],
 	["class-name", "Foo"],
-	["operator", "<"],
-	["keyword", "dyn"],
-	["class-name", "Bar"],
-	["operator", ">"],
+	["generics", [
+		["punctuation", "<"],
+		["keyword", "dyn"],
+		["class-name", "Bar"],
+		["punctuation", ">"]
+	]],
 	["punctuation", ";"],
 
 	["class-name", "Option"],

@@ -14,6 +14,13 @@ export default {
 			greedy: true,
 		};
 
+		// Match up to four levels of nested type arguments.
+		const argument = /[\w\s,:'?+*]|&(?!&)|\([\w\s,:'&]*\)|\[[\w\s;]+\]/.source;
+		let generics = '<(?:' + argument + ')+>';
+		for (let i = 1; i < 4; i++) {
+			generics = '<(?:' + argument + '|' + generics + ')+>';
+		}
+
 		return {
 			'comment': [
 				{
@@ -53,6 +60,20 @@ export default {
 						alias: 'punctuation',
 					},
 					$rest: 'rust',
+				},
+			},
+
+			'generics': {
+				// Require a type name, declaration or turbofish to avoid comparisons.
+				pattern: RegExp(
+					/(\b[A-Z]\w*|\bfn\s+\w+|\bimpl|::\s*)(?!<<)/.source +
+						generics +
+						/(?![\w>]|\s+\d)/.source
+				),
+				lookbehind: true,
+				inside: {
+					'punctuation': /^<|>$/,
+					$inner: 'rust',
 				},
 			},
 
@@ -105,7 +126,11 @@ export default {
 			// functions can technically start with an upper-case letter, but this will introduce a lot of false positives
 			// and Rust's naming conventions recommend snake_case anyway.
 			// https://doc.rust-lang.org/1.0.0/style/style/naming/README.html
-			'function': /\b[a-z_]\w*(?=\s*(?:::\s*<|\())/,
+			// The lookahead needs to see the opening bracket of a tokenized turbofish.
+			'function': {
+				pattern: /\b[a-z_]\w*(?=\s*(?:::\s*<|\())/,
+				greedy: true,
+			},
 			'macro': {
 				pattern: /\b\w+!/,
 				alias: 'property',

@@ -23,9 +23,11 @@ fn foo<'a> (first: &'a str, second: &'a str) => () { }
 
 	["keyword", "fn"],
 	["function-definition", "foo"],
-	["operator", "<"],
-	["lifetime-annotation", "'a"],
-	["operator", ">"],
+	["generics", [
+		["punctuation", "<"],
+		["lifetime-annotation", "'a"],
+		["punctuation", ">"]
+	]],
 	["punctuation", "("],
 	"first",
 	["punctuation", ":"],
