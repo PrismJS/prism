@@ -1,0 +1,53 @@
+as
+assert
+auto
+case
+const
+delegate
+derive
+echo
+else
+fn
+if
+implement
+import
+let
+macro
+opaque
+panic
+pub
+test
+todo
+type
+use
+
+----------------------------------------------------
+
+[
+	["keyword", "as"],
+	["keyword", "assert"],
+	["keyword", "auto"],
+	["keyword", "case"],
+	["keyword", "const"],
+	["keyword", "delegate"],
+	["keyword", "derive"],
+	["keyword", "echo"],
+	["keyword", "else"],
+	["keyword", "fn"],
+	["keyword", "if"],
+	["keyword", "implement"],
+	["keyword", "import"],
+	["keyword", "let"],
+	["keyword", "macro"],
+	["keyword", "opaque"],
+	["keyword", "panic"],
+	["keyword", "pub"],
+	["keyword", "test"],
+	["keyword", "todo"],
+	["keyword", "type"],
+	["keyword", "use"]
+]
+
+----------------------------------------------------
+
+Checks for keywords, including the reserved ones.

@@ -1,0 +1,33 @@
+@external(erlang, "calendar", "local_time")
+@deprecated("Use new_function instead")
+@internal
+@target(javascript)
+
+----------------------------------------------------
+
+[
+	["attribute", "@external"],
+	["punctuation", "("],
+	"erlang",
+	["punctuation", ","],
+	["string", "\"calendar\""],
+	["punctuation", ","],
+	["string", "\"local_time\""],
+	["punctuation", ")"],
+
+	["attribute", "@deprecated"],
+	["punctuation", "("],
+	["string", "\"Use new_function instead\""],
+	["punctuation", ")"],
+
+	["attribute", "@internal"],
+
+	["attribute", "@target"],
+	["punctuation", "("],
+	"javascript",
+	["punctuation", ")"]
+]
+
+----------------------------------------------------
+
+Checks for attributes.

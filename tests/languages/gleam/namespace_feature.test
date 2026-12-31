@@ -1,0 +1,39 @@
+import lustre
+import gleam/bit_array as bits
+import gleam/dynamic/decode.{type Decoder, run}
+
+----------------------------------------------------
+
+[
+	["keyword", "import"],
+	["namespace", ["lustre"]],
+
+	["keyword", "import"],
+	["namespace", [
+		"gleam",
+		["punctuation", "/"],
+		"bit_array"
+	]],
+	["keyword", "as"],
+	" bits\r\n",
+
+	["keyword", "import"],
+	["namespace", [
+		"gleam",
+		["punctuation", "/"],
+		"dynamic",
+		["punctuation", "/"],
+		"decode"
+	]],
+	["punctuation", "."],
+	["punctuation", "{"],
+	["keyword", "type"],
+	["class-name", "Decoder"],
+	["punctuation", ","],
+	" run",
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks for the module in imports.

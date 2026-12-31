@@ -1,0 +1,23 @@
+""
+"\"X\" marks the spot"
+"e\u{301}"
+"multi
+line"
+"Hello, " <> "World!" // "
+
+----------------------------------------------------
+
+[
+	["string", "\"\""],
+	["string", "\"\\\"X\\\" marks the spot\""],
+	["string", "\"e\\u{301}\""],
+	["string", "\"multi\r\nline\""],
+	["string", "\"Hello, \""],
+	["operator", "<>"],
+	["string", "\"World!\""],
+	["comment", "// \""]
+]
+
+----------------------------------------------------
+
+Checks for strings.

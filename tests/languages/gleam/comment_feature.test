@@ -1,0 +1,19 @@
+// A "normal" comment
+io.println("// hello world!")
+
+----------------------------------------------------
+
+[
+	["comment", "// A \"normal\" comment"],
+
+	"\r\nio",
+	["punctuation", "."],
+	["function", "println"],
+	["punctuation", "("],
+	["string", "\"// hello world!\""],
+	["punctuation", ")"]
+]
+
+----------------------------------------------------
+
+Checks for comments.

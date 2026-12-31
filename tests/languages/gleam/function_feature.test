@@ -1,0 +1,94 @@
+pub fn main() {
+  int.to_string(3)
+}
+fn(x) { x }
+use x <- result.try(y)
+name |> string.trim |> greet
+names
+|> list.map(string.uppercase)
+|> Some
+value |> smol.Text
+use <- wisp.rescue_crashes
+use ctx <- with_context
+
+----------------------------------------------------
+
+[
+	["keyword", "pub"],
+	["keyword", "fn"],
+	["function", "main"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", "{"],
+
+	"\r\n  int",
+	["punctuation", "."],
+	["function", "to_string"],
+	["punctuation", "("],
+	["number", "3"],
+	["punctuation", ")"],
+
+	["punctuation", "}"],
+
+	["keyword", "fn"],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	" x ",
+	["punctuation", "}"],
+
+	["keyword", "use"],
+	" x ",
+	["operator", "<-"],
+	" result",
+	["punctuation", "."],
+	["function", "try"],
+	["punctuation", "("],
+	"y",
+	["punctuation", ")"],
+
+	"\r\nname ",
+	["operator", "|>"],
+	" string",
+	["punctuation", "."],
+	["function", "trim"],
+	["operator", "|>"],
+	["function", "greet"],
+
+	"\r\nnames\r\n",
+
+	["operator", "|>"],
+	" list",
+	["punctuation", "."],
+	["function", "map"],
+	["punctuation", "("],
+	"string",
+	["punctuation", "."],
+	"uppercase",
+	["punctuation", ")"],
+
+	["operator", "|>"],
+	["class-name", "Some"],
+
+	"\r\nvalue ",
+	["operator", "|>"],
+	" smol",
+	["punctuation", "."],
+	["class-name", "Text"],
+
+	["keyword", "use"],
+	["operator", "<-"],
+	" wisp",
+	["punctuation", "."],
+	["function", "rescue_crashes"],
+
+	["keyword", "use"],
+	" ctx ",
+	["operator", "<-"],
+	["function", "with_context"]
+]
+
+----------------------------------------------------
+
+Checks for functions.

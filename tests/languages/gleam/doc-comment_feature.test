@@ -1,0 +1,13 @@
+//// Module documentation
+/// Function documentation
+
+----------------------------------------------------
+
+[
+	["doc-comment", "//// Module documentation"],
+	["doc-comment", "/// Function documentation"]
+]
+
+----------------------------------------------------
+
+Checks for documentation comments.

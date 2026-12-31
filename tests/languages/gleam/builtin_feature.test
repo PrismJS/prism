@@ -1,0 +1,27 @@
+BitArray
+Bool
+Float
+Int
+List
+Nil
+Result
+String
+UtfCodepoint
+
+----------------------------------------------------
+
+[
+	["builtin", "BitArray"],
+	["builtin", "Bool"],
+	["builtin", "Float"],
+	["builtin", "Int"],
+	["builtin", "List"],
+	["builtin", "Nil"],
+	["builtin", "Result"],
+	["builtin", "String"],
+	["builtin", "UtfCodepoint"]
+]
+
+----------------------------------------------------
+
+Checks for the types that need no import.
