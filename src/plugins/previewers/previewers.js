@@ -185,6 +185,12 @@ export class PreviewerCollection {
 	 * @type {Map<string, Previewer>}
 	 */
 	byType = new Map();
+	/**
+	 * Registered mouseover listener per code block element.
+	 *
+	 * @type {WeakMap<Element, EventListener>}
+	 */
+	_listeners = new WeakMap();
 
 	/**
 	 * @param {Previewer} previewer
@@ -215,21 +221,28 @@ export class PreviewerCollection {
 		const previewers = [];
 		previewers.push(...(this.byLanguages.get(lang) ?? []));
 		previewers.push(...(this.byLanguages.get('*') ?? []));
+		const existing = this._listeners.get(elt);
 		if (previewers.length === 0) {
+			if (existing) {
+				elt.removeEventListener('mouseover', existing, false);
+				this._listeners.delete(elt);
+			}
 			return;
 		}
-		elt.addEventListener(
-			'mouseover',
-			e => {
-				const target = e.target;
-				if (target) {
-					previewers.forEach(previewer => {
-						previewer.tryShow(/** @type {Element} */ (target));
-					});
-				}
-			},
-			false
-		);
+		if (existing) {
+			elt.removeEventListener('mouseover', existing, false);
+		}
+		/** @type {EventListener} */
+		const listener = e => {
+			const target = e.target;
+			if (target) {
+				previewers.forEach(previewer => {
+					previewer.tryShow(/** @type {Element} */ (target));
+				});
+			}
+		};
+		this._listeners.set(elt, listener);
+		elt.addEventListener('mouseover', listener, false);
 	}
 }
 
