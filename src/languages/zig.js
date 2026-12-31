@@ -29,6 +29,11 @@ export default {
 				literal(IDENTIFIER)
 			);
 		const TYPE = '(?!\\s)(?:!?\\s*(?:' + PREFIX_TYPE_OP + '\\s*)*' + SUFFIX_EXPR + ')+';
+		// Skip positions inside a type chain already covered by an earlier start.
+		const TYPE_START_GUARD =
+			/(?!\s)(?=(?=!)(?<!<ID>|\bpromise\b)|(?:(?=[?*[]|\b(?:promise\b|error\.))(?<!<ID>\s*)|(?=<ID>)(?<!(?:<ID>|\berror)\.))(?<!(?:[*?!]|<PREFIX_TYPE_OP>|\bpromise\b)\s*))/.source
+				.replace(/<PREFIX_TYPE_OP>/g, literal(PREFIX_TYPE_OP))
+				.replace(/<ID>/g, literal(IDENTIFIER));
 
 		/*
 		 * A simplified grammar for Zig compile time type literals:
@@ -90,7 +95,8 @@ export default {
 					// var x: Bar;
 					// fn foo(x: bool, y: f32) void {}
 					pattern: RegExp(
-						/(:\s*)<TYPE>(?=\s*(?:<ALIGN>\s*)?[=;,)])|<TYPE>(?=\s*(?:<ALIGN>\s*)?\{)/.source
+						/(:\s*)<TYPE>(?=\s*(?:<ALIGN>\s*)?[=;,)])|<TYPE_START_GUARD><TYPE>(?=\s*(?:<ALIGN>\s*)?\{)/.source
+							.replace(/<TYPE_START_GUARD>/g, literal(TYPE_START_GUARD))
 							.replace(/<TYPE>/g, literal(TYPE))
 							.replace(/<ALIGN>/g, literal(ALIGN))
 					),
