@@ -56,11 +56,14 @@ export default {
 					'punctuation': /[.\\]/,
 				},
 			},
+			// `nil?` and `raise!` are method names, but `defined?` is a keyword
 			'keyword':
-				/\b(?:BEGIN|END|alias|and|begin|break|case|class|def|define_method|defined|do|each|else|elsif|end|ensure|extend|for|if|in|include|module|new|next|nil|not|or|prepend|private|protected|public|raise|redo|require|rescue|retry|return|self|super|then|throw|undef|unless|until|when|while|yield)\b/,
+				/\bdefined\b\??|\b(?:BEGIN|END|alias|and|begin|break|case|class|def|define_method|do|each|else|elsif|end|ensure|extend|for|if|in|include|module|new|next|nil|not|or|prepend|private|protected|public|raise|redo|require|rescue|retry|return|self|super|then|throw|undef|unless|until|when|while|yield)\b(?![?!](?!=))/,
 			'number':
 				/\b(?:0(?:[bdo][\d_]+|x[\da-f_]+)|\d[\d_]*(?:\.\d[\d_]*)?(?:e[+-]?\d[\d_]*)?)r?i?\b/i,
-			'operator': /\.{2,3}|&\.|===|<?=>|[!=]?~|(?:&&|\|\||<<|>>|\*\*|[+\-*/%<>!^&|=])=?|[?:]/,
+			// `?` and `!` right after a name are part of it
+			'operator':
+				/\.{2,3}|&\.|===|<?=>|[!=]?~|(?:&&|\|\||<<|>>|\*\*|[+\-*/%<>^&|=])=?|!=|[?!](?<!\b[a-z_]\w*[?!])|:/i,
 			'punctuation': /[(){}[\].,;]/,
 			$insertBefore: {
 				'operator': {
@@ -108,10 +111,11 @@ export default {
 						},
 					],
 					'method-definition': {
-						pattern: /(\bdef\s+)\w+(?:\s*\.\s*\w+)?/,
+						// The `=` of a setter comes right before its parameter list: `def name=(value)`
+						pattern: /(\bdef\s+)\w+(?:\s*\.\s*\w+)?(?:[?!]|=(?=\())?/,
 						lookbehind: true,
 						inside: {
-							'function': /\b\w+$/,
+							'function': /\b\w+[?!=]?$/,
 							'keyword': /^self\b/,
 							'class-name': /^\w+/,
 							'punctuation': /\./,

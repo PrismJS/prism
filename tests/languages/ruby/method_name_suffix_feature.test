@@ -1,0 +1,71 @@
+return if user.nil? && !roles.include?(role)
+save! unless defined?(foo)
+empty? ? 1 : 2
+x == 1?2:3
+a!=b
+!a
+"#{name.nil?}"
+
+----------------------------------------------------
+
+[
+	["keyword", "return"],
+	["keyword", "if"],
+	" user",
+	["punctuation", "."],
+	"nil? ",
+	["operator", "&&"],
+	["operator", "!"],
+	"roles",
+	["punctuation", "."],
+	"include?",
+	["punctuation", "("],
+	"role",
+	["punctuation", ")"],
+
+	"\r\nsave! ",
+	["keyword", "unless"],
+	["keyword", "defined?"],
+	["punctuation", "("],
+	"foo",
+	["punctuation", ")"],
+
+	"\r\nempty? ",
+	["operator", "?"],
+	["number", "1"],
+	["operator", ":"],
+	["number", "2"],
+
+	"\r\nx ",
+	["operator", "=="],
+	["number", "1"],
+	["operator", "?"],
+	["number", "2"],
+	["operator", ":"],
+	["number", "3"],
+
+	"\r\na",
+	["operator", "!="],
+	"b\r\n",
+
+	["operator", "!"],
+	"a\r\n",
+
+	["string-literal", [
+		["string", "\""],
+		["interpolation", [
+			["delimiter", "#{"],
+			["content", [
+				"name",
+				["punctuation", "."],
+				"nil?"
+			]],
+			["delimiter", "}"]
+		]],
+		["string", "\""]
+	]]
+]
+
+----------------------------------------------------
+
+Checks that `?` and `!` at the end of a method name are not operators, and that the name is not a keyword.
