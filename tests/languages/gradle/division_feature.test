@@ -1,0 +1,134 @@
+def area = (width / 2) + (height / 2)
+def percent = done * 100 / total // of 100
+def speed = path[0] / '5' / 3
+total /= 2; count /= 3
+
+// slashy strings
+def name = ~/foo/
+if (name =~ /a.b/ && name ==~ /c\/d/) {
+	return /foo/
+}
+assert name in /foo/
+name.replaceAll(/\s+/, '')
+["a" + /b/, /c/]
+/foo/
+
+----------------------------------------------------
+
+[
+	["keyword", "def"],
+	" area ",
+	["operator", "="],
+	["punctuation", "("],
+	"width ",
+	["operator", "/"],
+	["number", "2"],
+	["punctuation", ")"],
+	["operator", "+"],
+	["punctuation", "("],
+	"height ",
+	["operator", "/"],
+	["number", "2"],
+	["punctuation", ")"],
+
+	["keyword", "def"],
+	" percent ",
+	["operator", "="],
+	" done ",
+	["operator", "*"],
+	["number", "100"],
+	["operator", "/"],
+	" total ",
+	["comment", "// of 100"],
+
+	["keyword", "def"],
+	" speed ",
+	["operator", "="],
+	" path",
+	["punctuation", "["],
+	["number", "0"],
+	["punctuation", "]"],
+	["operator", "/"],
+	["string", "'5'"],
+	["operator", "/"],
+	["number", "3"],
+
+	"\r\ntotal ",
+	["operator", "/="],
+	["number", "2"],
+	["punctuation", ";"],
+	" count ",
+	["operator", "/="],
+	["number", "3"],
+
+	["comment", "// slashy strings"],
+
+	["keyword", "def"],
+	" name ",
+	["operator", "="],
+	["operator", "~"],
+	["interpolation-string", [
+		["string", "/foo/"]
+	]],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	"name ",
+	["operator", "=~"],
+	["interpolation-string", [
+		["string", "/a.b/"]
+	]],
+	["operator", "&&"],
+	" name ",
+	["operator", "==~"],
+	["interpolation-string", [
+		["string", "/c\\/d/"]
+	]],
+	["punctuation", ")"],
+	["punctuation", "{"],
+
+	"\r\n\treturn ",
+	["interpolation-string", [
+		["string", "/foo/"]
+	]],
+
+	["punctuation", "}"],
+
+	"\r\nassert name in ",
+	["interpolation-string", [
+		["string", "/foo/"]
+	]],
+
+	"\r\nname",
+	["punctuation", "."],
+	["function", "replaceAll"],
+	["punctuation", "("],
+	["interpolation-string", [
+		["string", "/\\s+/"]
+	]],
+	["punctuation", ","],
+	["string", "''"],
+	["punctuation", ")"],
+
+	["punctuation", "["],
+	["interpolation-string", [
+		["string", "\"a\""]
+	]],
+	["operator", "+"],
+	["interpolation-string", [
+		["string", "/b/"]
+	]],
+	["punctuation", ","],
+	["interpolation-string", [
+		["string", "/c/"]
+	]],
+	["punctuation", "]"],
+
+	["interpolation-string", [
+		["string", "/foo/"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks that divisions are not highlighted as slashy strings.
