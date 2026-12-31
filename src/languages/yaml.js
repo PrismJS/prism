@@ -46,8 +46,9 @@ export default {
 		 */
 		function createValuePattern (value, flags) {
 			flags = (flags || '').replace(/m/g, '') + 'm'; // add m flag
+			// Check for a non-whitespace character before the lookbehind so runs of spaces are not rescanned.
 			const pattern =
-				/(?<=(?:[:\-](?=\s)\s*|["'\]}]:\s*|[,[{]\s*)(?:\s<<prop>>[ \t]+)?)(?:<<value>>)(?=[ \t]*(?:$|,|\]|\}|(?:[\r\n]\s*)?#))/.source
+				/(?=\S)(?<=(?:[:\-](?=\s)\s*|["'\]}]:\s*|[,[{]\s*)(?:\s<<prop>>[ \t]+)?)(?:<<value>>)(?=[ \t]*(?:$|,|\]|\}|(?:[\r\n]\s*)?#))/.source
 					.replace(/<<prop>>/g, () => properties)
 					.replace(/<<value>>/g, () => value);
 			return RegExp(pattern, flags);
