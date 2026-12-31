@@ -1,0 +1,924 @@
+let a: Array<string> = f();
+let b: Map<string, Array<Set<Array<number>>>> = new Map<string, any>();
+type Box<T = string> = {| value: T |};
+function id<T: number>(x: T): T { return f<string>(x); }
+function <a, b>(x: a): b {}
+class Foo<+T, -U> extends Bar<T> implements Baz<U> {}
+const g = async <T>(x: T, y: Array<T>): Promise<T> => x;
+type Obj = { get<K>(k: K): V, <T>(x: T): T };
+let c: Array<{| a: number, +b?: ?string, ... |}>, d: Props<{||}>;
+let e: Array<?A | B & 'c'>, h: $ReadOnly<T>[], i: $Exact<T>, j: Array<*>;
+let k: Promise<(x: number) => void>, l: Module<>, m: $Keys<typeof n>['o'];
+let p: Foo<(?A) => ?B, { +a?: ?C }> | Bar<D> & Baz<E>;
+type Compact<T extends ?F>={ a: T };
+type Last = Foo<G>
+-1;
+Map<
+	string,
+	[number, -1],
+>
+
+// not type arguments
+if (a < b && c > d) {}
+if (a<b && c>d || e<f || g>(h)) {}
+if (a<b, c>"foo") {}
+if (a<b, c > d) {}
+f(a<b, c>(d + 1));
+f(a<b, c> d);
+f(a<b, c>-1);
+f(a<b, c> -1);
+f(a<b, c> +1);
+f(a<b, c> ~d);
+f(a<b, c> "str");
+f(a<b, c> /d/);
+if (a<b, flag> !ok) {}
+f(a<b, c>`d`);
+f(a<b, c>/d/);
+f(a<b[0], c => d>(e));
+f(a<b*c, D>(e));
+x<y ? a : b>(c);
+x<y?a:b>(c);
+x<y ?a:b>(c);
+x<y? a : b>(c);
+x<y[0] ?-1:b>(c);
+f(a<b -c, D>(e));
+x ? a<b : c>(d);
+for (let i=0; i<n; j>(m)) {}
+a<b
+foo = C>(d)
+a<b // c>(d)
+a<b /* c */, d>(e);
+a<=b, c>=d, a<<b, c>>d, a>>>b;
+"Array<string>", 'Array<string>', `Array<string>`, /Array<string>/;
+// Array<string>
+/* Array<string> */
+
+----------------------------------------------------
+
+[
+	["keyword", "let"],
+	["literal-property", "a"],
+	["operator", ":"],
+	" Array",
+	["generics", [
+		["punctuation", "<"],
+		["type", "string"],
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	["function", "f"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["keyword", "let"],
+	["literal-property", "b"],
+	["operator", ":"],
+	" Map",
+	["generics", [
+		["punctuation", "<"],
+		["type", "string"],
+		["punctuation", ","],
+		" Array",
+		["generics", [
+			["punctuation", "<"],
+			"Set",
+			["generics", [
+				["punctuation", "<"],
+				"Array",
+				["generics", [
+					["punctuation", "<"],
+					["type", "number"],
+					["punctuation", ">"]
+				]],
+				["punctuation", ">"]
+			]],
+			["punctuation", ">"]
+		]],
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	["keyword", "new"],
+	["class-name", ["Map"]],
+	["generics", [
+		["punctuation", "<"],
+		["type", "string"],
+		["punctuation", ","],
+		["type", "any"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["keyword", "type"],
+	" Box",
+	["generics", [
+		["punctuation", "<"],
+		["constant", "T"],
+		["operator", "="],
+		["type", "string"],
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	["flow-punctuation", "{|"],
+	" value",
+	["operator", ":"],
+	["constant", "T"],
+	["flow-punctuation", "|}"],
+	["punctuation", ";"],
+
+	["keyword", "function"],
+	" id",
+	["generics", [
+		["punctuation", "<"],
+		["constant", "T"],
+		["operator", ":"],
+		["type", "number"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	"x",
+	["operator", ":"],
+	["constant", "T"],
+	["punctuation", ")"],
+	["operator", ":"],
+	["constant", "T"],
+	["punctuation", "{"],
+	["keyword", "return"],
+	" f",
+	["generics", [
+		["punctuation", "<"],
+		["type", "string"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	"x",
+	["punctuation", ")"],
+	["punctuation", ";"],
+	["punctuation", "}"],
+
+	["keyword", "function"],
+	["generics", [
+		["punctuation", "<"],
+		"a",
+		["punctuation", ","],
+		" b",
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	"x",
+	["operator", ":"],
+	" a",
+	["punctuation", ")"],
+	["operator", ":"],
+	" b ",
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "class"],
+	["class-name", ["Foo"]],
+	["generics", [
+		["punctuation", "<"],
+		["operator", "+"],
+		["constant", "T"],
+		["punctuation", ","],
+		["operator", "-"],
+		["constant", "U"],
+		["punctuation", ">"]
+	]],
+	["keyword", "extends"],
+	["class-name", ["Bar"]],
+	["generics", [
+		["punctuation", "<"],
+		["constant", "T"],
+		["punctuation", ">"]
+	]],
+	["keyword", "implements"],
+	["class-name", ["Baz"]],
+	["generics", [
+		["punctuation", "<"],
+		["constant", "U"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "const"],
+	" g ",
+	["operator", "="],
+	" async ",
+	["generics", [
+		["punctuation", "<"],
+		["constant", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	"x",
+	["operator", ":"],
+	["constant", "T"],
+	["punctuation", ","],
+	["literal-property", "y"],
+	["operator", ":"],
+	" Array",
+	["generics", [
+		["punctuation", "<"],
+		["constant", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", ")"],
+	["operator", ":"],
+	" Promise",
+	["generics", [
+		["punctuation", "<"],
+		["constant", "T"],
+		["punctuation", ">"]
+	]],
+	["operator", "=>"],
+	" x",
+	["punctuation", ";"],
+
+	["keyword", "type"],
+	" Obj ",
+	["operator", "="],
+	["punctuation", "{"],
+	" get",
+	["generics", [
+		["punctuation", "<"],
+		["constant", "K"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	"k",
+	["operator", ":"],
+	["constant", "K"],
+	["punctuation", ")"],
+	["operator", ":"],
+	["constant", "V"],
+	["punctuation", ","],
+	["generics", [
+		["punctuation", "<"],
+		["constant", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	"x",
+	["operator", ":"],
+	["constant", "T"],
+	["punctuation", ")"],
+	["operator", ":"],
+	["constant", "T"],
+	["punctuation", "}"],
+	["punctuation", ";"],
+
+	["keyword", "let"],
+	["literal-property", "c"],
+	["operator", ":"],
+	" Array",
+	["generics", [
+		["punctuation", "<"],
+		["flow-punctuation", "{|"],
+		" a",
+		["operator", ":"],
+		["type", "number"],
+		["punctuation", ","],
+		["operator", "+"],
+		"b",
+		["operator", "?"],
+		["operator", ":"],
+		["operator", "?"],
+		["type", "string"],
+		["punctuation", ","],
+		["operator", "..."],
+		["flow-punctuation", "|}"],
+		["punctuation", ">"]
+	]],
+	["punctuation", ","],
+	["literal-property", "d"],
+	["operator", ":"],
+	" Props",
+	["generics", [
+		["punctuation", "<"],
+		["flow-punctuation", "{|"],
+		["flow-punctuation", "|}"],
+		["punctuation", ">"]
+	]],
+	["punctuation", ";"],
+
+	["keyword", "let"],
+	["literal-property", "e"],
+	["operator", ":"],
+	" Array",
+	["generics", [
+		["punctuation", "<"],
+		["operator", "?"],
+		["constant", "A"],
+		["operator", "|"],
+		["constant", "B"],
+		["operator", "&"],
+		["string", "'c'"],
+		["punctuation", ">"]
+	]],
+	["punctuation", ","],
+	["literal-property", "h"],
+	["operator", ":"],
+	" $ReadOnly",
+	["generics", [
+		["punctuation", "<"],
+		["constant", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "["],
+	["punctuation", "]"],
+	["punctuation", ","],
+	["literal-property", "i"],
+	["operator", ":"],
+	["keyword", "$Exact"],
+	["generics", [
+		["punctuation", "<"],
+		["constant", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", ","],
+	["literal-property", "j"],
+	["operator", ":"],
+	" Array",
+	["generics", [
+		["punctuation", "<"],
+		["operator", "*"],
+		["punctuation", ">"]
+	]],
+	["punctuation", ";"],
+
+	["keyword", "let"],
+	["literal-property", "k"],
+	["operator", ":"],
+	" Promise",
+	["generics", [
+		["punctuation", "<"],
+		["punctuation", "("],
+		"x",
+		["operator", ":"],
+		["type", "number"],
+		["punctuation", ")"],
+		["operator", "=>"],
+		["type", "void"],
+		["punctuation", ">"]
+	]],
+	["punctuation", ","],
+	["literal-property", "l"],
+	["operator", ":"],
+	" Module",
+	["generics", [
+		["punctuation", "<"],
+		["punctuation", ">"]
+	]],
+	["punctuation", ","],
+	["literal-property", "m"],
+	["operator", ":"],
+	["keyword", "$Keys"],
+	["generics", [
+		["punctuation", "<"],
+		["keyword", "typeof"],
+		" n",
+		["punctuation", ">"]
+	]],
+	["punctuation", "["],
+	["string", "'o'"],
+	["punctuation", "]"],
+	["punctuation", ";"],
+
+	["keyword", "let"],
+	["literal-property", "p"],
+	["operator", ":"],
+	" Foo",
+	["generics", [
+		["punctuation", "<"],
+		["punctuation", "("],
+		["operator", "?"],
+		["constant", "A"],
+		["punctuation", ")"],
+		["operator", "=>"],
+		["operator", "?"],
+		["constant", "B"],
+		["punctuation", ","],
+		["punctuation", "{"],
+		["operator", "+"],
+		"a",
+		["operator", "?"],
+		["operator", ":"],
+		["operator", "?"],
+		["constant", "C"],
+		["punctuation", "}"],
+		["punctuation", ">"]
+	]],
+	["operator", "|"],
+	" Bar",
+	["generics", [
+		["punctuation", "<"],
+		["constant", "D"],
+		["punctuation", ">"]
+	]],
+	["operator", "&"],
+	" Baz",
+	["generics", [
+		["punctuation", "<"],
+		["constant", "E"],
+		["punctuation", ">"]
+	]],
+	["punctuation", ";"],
+
+	["keyword", "type"],
+	" Compact",
+	["generics", [
+		["punctuation", "<"],
+		["constant", "T"],
+		["keyword", "extends"],
+		["operator", "?"],
+		["constant", "F"],
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	["punctuation", "{"],
+	["literal-property", "a"],
+	["operator", ":"],
+	["constant", "T"],
+	["punctuation", "}"],
+	["punctuation", ";"],
+
+	["keyword", "type"],
+	" Last ",
+	["operator", "="],
+	" Foo",
+	["generics", [
+		["punctuation", "<"],
+		["constant", "G"],
+		["punctuation", ">"]
+	]],
+
+	["operator", "-"],
+	["number", "1"],
+	["punctuation", ";"],
+
+	"\r\nMap",
+	["generics", [
+		["punctuation", "<"],
+
+		["type", "string"],
+		["punctuation", ","],
+
+		["punctuation", "["],
+		["type", "number"],
+		["punctuation", ","],
+		["operator", "-"],
+		["number", "1"],
+		["punctuation", "]"],
+		["punctuation", ","],
+
+		["punctuation", ">"]
+	]],
+
+	["comment", "// not type arguments"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	"a ",
+	["operator", "<"],
+	" b ",
+	["operator", "&&"],
+	" c ",
+	["operator", ">"],
+	" d",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b ",
+	["operator", "&&"],
+	" c",
+	["operator", ">"],
+	"d ",
+	["operator", "||"],
+	" e",
+	["operator", "<"],
+	"f ",
+	["operator", "||"],
+	" g",
+	["operator", ">"],
+	["punctuation", "("],
+	"h",
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["string", "\"foo\""],
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c ",
+	["operator", ">"],
+	" d",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["punctuation", "("],
+	"d ",
+	["operator", "+"],
+	["number", "1"],
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	" d",
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["operator", "-"],
+	["number", "1"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["operator", "-"],
+	["number", "1"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["operator", "+"],
+	["number", "1"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["operator", "~"],
+	"d",
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["string", "\"str\""],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["regex", [
+		["regex-delimiter", "/"],
+		["regex-source", "d"],
+		["regex-delimiter", "/"]
+	]],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" flag",
+	["operator", ">"],
+	["operator", "!"],
+	"ok",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["template-string", [
+		["template-punctuation", "`"],
+		["string", "d"],
+		["template-punctuation", "`"]
+	]],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["regex", [
+		["regex-delimiter", "/"],
+		["regex-source", "d"],
+		["regex-delimiter", "/"]
+	]],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", "["],
+	["number", "0"],
+	["punctuation", "]"],
+	["punctuation", ","],
+	" c ",
+	["operator", "=>"],
+	" d",
+	["operator", ">"],
+	["punctuation", "("],
+	"e",
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["operator", "*"],
+	"c",
+	["punctuation", ","],
+	["constant", "D"],
+	["operator", ">"],
+	["punctuation", "("],
+	"e",
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	"\r\nx",
+	["operator", "<"],
+	"y ",
+	["operator", "?"],
+	" a ",
+	["operator", ":"],
+	" b",
+	["operator", ">"],
+	["punctuation", "("],
+	"c",
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	"\r\nx",
+	["operator", "<"],
+	"y",
+	["operator", "?"],
+	"a",
+	["operator", ":"],
+	"b",
+	["operator", ">"],
+	["punctuation", "("],
+	"c",
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	"\r\nx",
+	["operator", "<"],
+	"y ",
+	["operator", "?"],
+	"a",
+	["operator", ":"],
+	"b",
+	["operator", ">"],
+	["punctuation", "("],
+	"c",
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	"\r\nx",
+	["operator", "<"],
+	"y",
+	["operator", "?"],
+	" a ",
+	["operator", ":"],
+	" b",
+	["operator", ">"],
+	["punctuation", "("],
+	"c",
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	"\r\nx",
+	["operator", "<"],
+	"y",
+	["punctuation", "["],
+	["number", "0"],
+	["punctuation", "]"],
+	["operator", "?"],
+	["operator", "-"],
+	["number", "1"],
+	["operator", ":"],
+	"b",
+	["operator", ">"],
+	["punctuation", "("],
+	"c",
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b ",
+	["operator", "-"],
+	"c",
+	["punctuation", ","],
+	["constant", "D"],
+	["operator", ">"],
+	["punctuation", "("],
+	"e",
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	"\r\nx ",
+	["operator", "?"],
+	" a",
+	["operator", "<"],
+	"b ",
+	["operator", ":"],
+	" c",
+	["operator", ">"],
+	["punctuation", "("],
+	"d",
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["keyword", "for"],
+	["punctuation", "("],
+	["keyword", "let"],
+	" i",
+	["operator", "="],
+	["number", "0"],
+	["punctuation", ";"],
+	" i",
+	["operator", "<"],
+	"n",
+	["punctuation", ";"],
+	" j",
+	["operator", ">"],
+	["punctuation", "("],
+	"m",
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	"\r\na",
+	["operator", "<"],
+	"b\r\nfoo ",
+	["operator", "="],
+	["constant", "C"],
+	["operator", ">"],
+	["punctuation", "("],
+	"d",
+	["punctuation", ")"],
+
+	"\r\na",
+	["operator", "<"],
+	"b ",
+	["comment", "// c>(d)"],
+
+	"\r\na",
+	["operator", "<"],
+	"b ",
+	["comment", "/* c */"],
+	["punctuation", ","],
+	" d",
+	["operator", ">"],
+	["punctuation", "("],
+	"e",
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	"\r\na",
+	["operator", "<="],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">="],
+	"d",
+	["punctuation", ","],
+	" a",
+	["operator", "<<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">>"],
+	"d",
+	["punctuation", ","],
+	" a",
+	["operator", ">>>"],
+	"b",
+	["punctuation", ";"],
+
+	["string", "\"Array<string>\""],
+	["punctuation", ","],
+	["string", "'Array<string>'"],
+	["punctuation", ","],
+	["template-string", [
+		["template-punctuation", "`"],
+		["string", "Array<string>"],
+		["template-punctuation", "`"]
+	]],
+	["punctuation", ","],
+	["regex", [
+		["regex-delimiter", "/"],
+		["regex-source", "Array<string>"],
+		["regex-delimiter", "/"]
+	]],
+	["punctuation", ";"],
+
+	["comment", "// Array<string>"],
+
+	["comment", "/* Array<string> */"]
+]
+
+----------------------------------------------------
+
+Checks for generics, and that comparisons and other operators aren't mistaken for them.

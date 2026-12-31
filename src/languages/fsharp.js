@@ -1,5 +1,20 @@
 import clike from './clike.js';
 
+// Brackets nest, and the `>` of `->` and `:>` closes nothing.
+// Keywords that can't be in a type, and numbers outside of units of measure, are only in comparisons.
+const typeArgument =
+	/(?!\b(?:(?!1\s*[/>])\d|(?:begin|do|done|elif|else|end|endif|for|fun|function|if|in|let|match|of|then|type|use|while|with(?!\s+[gs]et\b))\b))[\w\s,.*#]|'(?!.')|->|:>|:(?![:=>])|\/(?!\/)|\^(?:-?\d|\(-?\d+\/\d+\)|(?=[a-zA-Z_]))|\|(?=\s*null\b)|\[[\s,]*\]|\[<[\w\s.;()]+>\]|\(\s*[-+*/%<>=&|^~.!@]+\s*\)/
+		.source;
+let typeArguments = typeArgument;
+for (let i = 0; i < 3; i++) {
+	typeArguments =
+		`${typeArgument}|` +
+		/(?<=[\w'])<(?:<self>)+>|\((?!\*|\s*[-+*/%<>=&|^~.!@]+\s*\))(?:<self>)*\)|\{\|(?:<self>|;)*\|\}/.source.replace(
+			/<self>/g,
+			() => typeArguments
+		);
+}
+
 /** @type {import('../types.d.ts').LanguageProto<'fsharp'>} */
 export default {
 	id: 'fsharp',
@@ -53,6 +68,25 @@ export default {
 							lookbehind: true,
 							alias: 'keyword',
 						},
+					},
+				},
+				// Type arguments, type parameters, and units of measure
+				'generics': {
+					$before: 'keyword',
+					// `<` has to touch the name or number before it, so that `a < b` stays a comparison.
+					// Only `<'` can have a space before it, because type variables aren't compared.
+					pattern: RegExp(
+						/(?=<)(?:(?<=(?<![\w'])[a-zA-Z_][\w']*)<|(?<=\w[ \t]+)<(?=')|(?<=(?<![\w'.])\d[\w.]*)<(?=[^<>,]*>))/
+							.source +
+							/(?=\s*[\w'^#({[])(?![^\s'][^<>']*[^<>'\s][ \t]+>)/.source +
+							`(?:${typeArguments})+>` +
+							/(?<=[\w\s')\]}>]>)(?![\w"'=<>!~@$%&+]|-(?!>))/.source
+					),
+					greedy: true, // to see the string after `>` in `a<b, c>"d"`
+					inside: {
+						'punctuation': /^<|>$/,
+						'operator': /#/, // flexible types, e.g. `seq<#seq<int>>`
+						$inner: 'fsharp',
 					},
 				},
 				'computation-expression': {

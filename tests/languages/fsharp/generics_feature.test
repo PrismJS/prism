@@ -1,0 +1,538 @@
+let a : List<int> = f<int> ()
+let b = Dictionary<string, Map<string, List<int list>>>()
+let c : Result<'T, 'E> * seq<int * string -> _> = d
+type Box<'T> = Box of 'T
+type Pair<'a,'b when 'a : comparison and 'b :> IDisposable> = Pair
+member _.Foo<'T>(x: 'T) = typeof<'T>.Name
+interface ITest <'T> with
+let inline add< ^T when ^T : (static member (+) : ^T * ^T -> ^T) > (x: ^T) = x
+let g (x: seq<#seq<int[]>>) = [|typeof<int>|]
+let h = id<struct {| X: int; Y: string | null |}>
+Map<
+	string,
+	int
+>
+
+// units of measure
+type Vector<[<Measure>] 'u> = { x: float<'u>; y: float<m/s^2> }
+let i = 1.0<kg> + 2.0<kg m^-1> * 3<m^(1/2)> - 4.5f<_>
+
+// not type arguments
+if a < b && c > d then e
+if a<b && c>d then e
+if a<b then c else d>(e)
+(a<b, c>d)
+(a<b, c > d)
+(a<b, c>"d")
+(a<b, c>'d')
+(a<b, c>-1)
+(a<0, b>(c))
+a<b // c>(d)
+a<b (* c *), d>(e)
+a<>b
+a<=b>=c
+a<<b>>c
+a<<<b>>>c
+a<|b|>c
+f <!> a<*>(b) <* c
+<@ a<b @>, <@@ c>(d) @@>
+"List<int>", @"List<int>", """List<int>"""
+// List<int>
+(* List<int> *)
+
+----------------------------------------------------
+
+[
+	["keyword", "let"],
+	" a ",
+	["punctuation", ":"],
+	["class-name", ["List"]],
+	["generics", [
+		["punctuation", "<"],
+		"int",
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	" f",
+	["generics", [
+		["punctuation", "<"],
+		"int",
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	["punctuation", ")"],
+
+	["keyword", "let"],
+	" b ",
+	["operator", "="],
+	" Dictionary",
+	["generics", [
+		["punctuation", "<"],
+		"string",
+		["punctuation", ","],
+		" Map",
+		["generics", [
+			["punctuation", "<"],
+			"string",
+			["punctuation", ","],
+			" List",
+			["generics", [
+				["punctuation", "<"],
+				"int list",
+				["punctuation", ">"]
+			]],
+			["punctuation", ">"]
+		]],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	["punctuation", ")"],
+
+	["keyword", "let"],
+	" c ",
+	["punctuation", ":"],
+	["class-name", ["Result"]],
+	["generics", [
+		["punctuation", "<"],
+		"'T",
+		["punctuation", ","],
+		" 'E",
+		["punctuation", ">"]
+	]],
+	["operator", "*"],
+	" seq",
+	["generics", [
+		["punctuation", "<"],
+		"int ",
+		["operator", "*"],
+		" string ",
+		["operator", "->"],
+		" _",
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	" d\r\n",
+
+	["keyword", "type"],
+	["class-name", ["Box"]],
+	["generics", [
+		["punctuation", "<"],
+		"'T",
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	" Box ",
+	["keyword", "of"],
+	" 'T\r\n",
+
+	["keyword", "type"],
+	["class-name", ["Pair"]],
+	["generics", [
+		["punctuation", "<"],
+		"'a",
+		["punctuation", ","],
+		"'b ",
+		["keyword", "when"],
+		" 'a ",
+		["punctuation", ":"],
+		["class-name", ["comparison"]],
+		["keyword", "and"],
+		" 'b ",
+		["operator", ":>"],
+		["class-name", ["IDisposable"]],
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	" Pair\r\n",
+
+	["keyword", "member"],
+	" _",
+	["punctuation", "."],
+	"Foo",
+	["generics", [
+		["punctuation", "<"],
+		"'T",
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	"x",
+	["punctuation", ":"],
+	" 'T",
+	["punctuation", ")"],
+	["operator", "="],
+	" typeof",
+	["generics", [
+		["punctuation", "<"],
+		"'T",
+		["punctuation", ">"]
+	]],
+	["punctuation", "."],
+	"Name\r\n",
+
+	["keyword", "interface"],
+	["class-name", ["ITest"]],
+	["generics", [
+		["punctuation", "<"],
+		"'T",
+		["punctuation", ">"]
+	]],
+	["keyword", "with"],
+
+	["keyword", "let"],
+	["keyword", "inline"],
+	" add",
+	["generics", [
+		["punctuation", "<"],
+		["operator", "^"],
+		"T ",
+		["keyword", "when"],
+		["operator", "^"],
+		"T ",
+		["punctuation", ":"],
+		["punctuation", "("],
+		["keyword", "static"],
+		["keyword", "member"],
+		["punctuation", "("],
+		["operator", "+"],
+		["punctuation", ")"],
+		["punctuation", ":"],
+		["operator", "^"],
+		"T ",
+		["operator", "*"],
+		["operator", "^"],
+		"T ",
+		["operator", "->"],
+		["operator", "^"],
+		"T",
+		["punctuation", ")"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	"x",
+	["punctuation", ":"],
+	["operator", "^"],
+	"T",
+	["punctuation", ")"],
+	["operator", "="],
+	" x\r\n",
+
+	["keyword", "let"],
+	" g ",
+	["punctuation", "("],
+	"x",
+	["punctuation", ":"],
+	["class-name", ["seq"]],
+	["generics", [
+		["punctuation", "<"],
+		["operator", "#"],
+		"seq",
+		["generics", [
+			["punctuation", "<"],
+			"int",
+			["punctuation", "["],
+			["punctuation", "]"],
+			["punctuation", ">"]
+		]],
+		["punctuation", ">"]
+	]],
+	["punctuation", ")"],
+	["operator", "="],
+	["punctuation", "["],
+	["operator", "|"],
+	"typeof",
+	["generics", [
+		["punctuation", "<"],
+		"int",
+		["punctuation", ">"]
+	]],
+	["operator", "|"],
+	["punctuation", "]"],
+
+	["keyword", "let"],
+	" h ",
+	["operator", "="],
+	" id",
+	["generics", [
+		["punctuation", "<"],
+		["keyword", "struct"],
+		["punctuation", "{"],
+		["operator", "|"],
+		" X",
+		["punctuation", ":"],
+		["class-name", ["int"]],
+		["punctuation", ";"],
+		" Y",
+		["punctuation", ":"],
+		["class-name", ["string"]],
+		["operator", "|"],
+		["keyword", "null"],
+		["operator", "|"],
+		["punctuation", "}"],
+		["punctuation", ">"]
+	]],
+
+	"\r\nMap",
+	["generics", [
+		["punctuation", "<"],
+		"\r\n\tstring", ["punctuation", ","],
+		"\r\n\tint\r\n",
+		["punctuation", ">"]
+	]],
+
+	["comment", "// units of measure"],
+
+	["keyword", "type"],
+	["class-name", ["Vector"]],
+	["generics", [
+		["punctuation", "<"],
+		["annotation", [
+			["punctuation", "[<"],
+			["class-name", "Measure"],
+			["punctuation", ">]"]
+		]],
+		" 'u",
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	["punctuation", "{"],
+	" x",
+	["punctuation", ":"],
+	["class-name", ["float"]],
+	["generics", [
+		["punctuation", "<"],
+		"'u",
+		["punctuation", ">"]
+	]],
+	["punctuation", ";"],
+	" y",
+	["punctuation", ":"],
+	["class-name", ["float"]],
+	["generics", [
+		["punctuation", "<"],
+		"m",
+		["operator", "/"],
+		"s",
+		["operator", "^"],
+		["number", "2"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "}"],
+
+	["keyword", "let"],
+	" i ",
+	["operator", "="],
+	["number", "1.0"],
+	["generics", [
+		["punctuation", "<"],
+		"kg",
+		["punctuation", ">"]
+	]],
+	["operator", "+"],
+	["number", "2.0"],
+	["generics", [
+		["punctuation", "<"],
+		"kg m",
+		["operator", "^"],
+		["operator", "-"],
+		["number", "1"],
+		["punctuation", ">"]
+	]],
+	["operator", "*"],
+	["number", "3"],
+	["generics", [
+		["punctuation", "<"],
+		"m",
+		["operator", "^"],
+		["punctuation", "("],
+		["number", "1"],
+		["operator", "/"],
+		["number", "2"],
+		["punctuation", ")"],
+		["punctuation", ">"]
+	]],
+	["operator", "-"],
+	["number", "4.5f"],
+	["generics", [
+		["punctuation", "<"],
+		"_",
+		["punctuation", ">"]
+	]],
+
+	["comment", "// not type arguments"],
+
+	["keyword", "if"],
+	" a ",
+	["operator", "<"],
+	" b ",
+	["operator", "&&"],
+	" c ",
+	["operator", ">"],
+	" d ",
+	["keyword", "then"],
+	" e\r\n",
+
+	["keyword", "if"],
+	" a",
+	["operator", "<"],
+	"b ",
+	["operator", "&&"],
+	" c",
+	["operator", ">"],
+	"d ",
+	["keyword", "then"],
+	" e\r\n",
+
+	["keyword", "if"],
+	" a",
+	["operator", "<"],
+	"b ",
+	["keyword", "then"],
+	" c ",
+	["keyword", "else"],
+	" d",
+	["operator", ">"],
+	["punctuation", "("],
+	"e",
+	["punctuation", ")"],
+
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	"d",
+	["punctuation", ")"],
+
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c ",
+	["operator", ">"],
+	" d",
+	["punctuation", ")"],
+
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["string", "\"d\""],
+	["punctuation", ")"],
+
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["char", "'d'"],
+	["punctuation", ")"],
+
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["operator", "-"],
+	["number", "1"],
+	["punctuation", ")"],
+
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	["number", "0"],
+	["punctuation", ","],
+	" b",
+	["operator", ">"],
+	["punctuation", "("],
+	"c",
+	["punctuation", ")"],
+	["punctuation", ")"],
+
+	"\r\na",
+	["operator", "<"],
+	"b ",
+	["comment", "// c>(d)"],
+
+	"\r\na",
+	["operator", "<"],
+	"b ",
+	["comment", "(* c *)"],
+	["punctuation", ","],
+	" d",
+	["operator", ">"],
+	["punctuation", "("],
+	"e",
+	["punctuation", ")"],
+
+	"\r\na",
+	["operator", "<>"],
+	"b\r\na",
+	["operator", "<="],
+	"b",
+	["operator", ">="],
+	"c\r\na",
+	["operator", "<<"],
+	"b",
+	["operator", ">>"],
+	"c\r\na",
+	["operator", "<<<"],
+	"b",
+	["operator", ">>>"],
+	"c\r\na",
+	["operator", "<|"],
+	"b",
+	["operator", "|>"],
+	"c\r\nf ",
+	["operator", "<"],
+	["operator", "!"],
+	["operator", ">"],
+	" a",
+	["operator", "<"],
+	["operator", "*"],
+	["operator", ">"],
+	["punctuation", "("],
+	"b",
+	["punctuation", ")"],
+	["operator", "<"],
+	["operator", "*"],
+	" c\r\n",
+
+	["operator", "<"],
+	"@ a",
+	["operator", "<"],
+	"b @",
+	["operator", ">"],
+	["punctuation", ","],
+	["operator", "<"],
+	"@@ c",
+	["operator", ">"],
+	["punctuation", "("],
+	"d",
+	["punctuation", ")"],
+	" @@",
+	["operator", ">"],
+
+	["string", "\"List<int>\""],
+	["punctuation", ","],
+	["string", "@\"List<int>\""],
+	["punctuation", ","],
+	["string", "\"\"\"List<int>\"\"\""],
+
+	["comment", "// List<int>"],
+
+	["comment", "(* List<int> *)"]
+]
+
+----------------------------------------------------
+
+Checks for generics and units of measure, and that comparisons and other operators aren't mistaken for them.
