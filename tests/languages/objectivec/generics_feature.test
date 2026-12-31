@@ -1,0 +1,75 @@
+NSArray<NSString *> *a;
+NSDictionary<NSString *, NSNumber *> *d;
+NSArray<NSArray<NSString *> *> *m;
+id<NSCopying> obj;
+if (a < b && c > d) {}
+
+----------------------------------------------------
+
+[
+	"NSArray",
+	["generics", [
+		["punctuation", "<"],
+		"NSString",
+		["operator", "*"],
+		["punctuation", ">"]
+	]],
+	["operator", "*"],
+	"a",
+	["punctuation", ";"],
+
+	"NSDictionary",
+	["generics", [
+		["punctuation", "<"],
+		"NSString",
+		["operator", "*"],
+		["punctuation", ","],
+		"NSNumber",
+		["operator", "*"],
+		["punctuation", ">"]
+	]],
+	["operator", "*"],
+	"d",
+	["punctuation", ";"],
+
+	"NSArray",
+	["generics", [
+		["punctuation", "<"],
+		"NSArray",
+		["punctuation", "<"],
+		"NSString",
+		["operator", "*"],
+		["punctuation", ">"],
+		["operator", "*"],
+		["punctuation", ">"]
+	]],
+	["operator", "*"],
+	"m",
+	["punctuation", ";"],
+
+	"id",
+	["generics", [
+		["punctuation", "<"],
+		"NSCopying",
+		["punctuation", ">"]
+	]],
+	"obj",
+	["punctuation", ";"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["operator", "&&"],
+	"c",
+	["operator", ">"],
+	"d",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+Checks for lightweight generics and protocol lists.
