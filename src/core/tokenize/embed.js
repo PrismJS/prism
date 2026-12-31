@@ -23,8 +23,8 @@ const TEXT = ':text';
  * span several strings of the same container stay whole, with the container's other tokens
  * inserted into them; tokens that span different containers are split.
  *
- * With several selectors, this happens once per selector; a container covered by more than one
- * takes the tokens of the last.
+ * With several selectors, this happens once per selector; when two selectors produce different
+ * tokens for the same container, that container is left untokenized.
  *
  * Top-level tokens whose type starts with `ignore` count as unmatched text and are dissolved.
  *
@@ -59,19 +59,98 @@ export function embed (text, grammar, prism) {
 		};
 	});
 
-	// Put the tokens back, last selector first and back to front, so that a container selected
-	// by several selectors takes the tokens of the last, and indices stay valid
-	const done = new Set();
+	// Keep a shared container only when every selector that includes it produces the same tokens;
+	// otherwise leave it untokenized rather than picking one selector's reading.
+	/** @type {Map<TokenStream | Token, { run: Run, segment: TokenStream }>} */
+	const chosen = new Map();
+	/** @type {Set<TokenStream | Token>} */
+	const conflicting = new Set();
+	for (const { runs, segments } of documents) {
+		for (let i = 0; i < runs.length; i++) {
+			const run = runs[i];
+			const segment = segments[i];
+			if (conflicting.has(run.container)) {
+				continue;
+			}
+			const previous = chosen.get(run.container);
+			if (!previous) {
+				chosen.set(run.container, { run, segment });
+			}
+			else if (!sameStream(previous.segment, segment)) {
+				chosen.delete(run.container);
+				conflicting.add(run.container);
+			}
+		}
+	}
+
+	// Put the tokens back back to front so indices stay valid
+	const selected = new Set([...chosen.values()].map(({ run }) => run));
 	for (const { runs, segments } of documents.reverse()) {
 		for (let i = runs.length - 1; i >= 0; i--) {
-			if (!done.has(runs[i].container)) {
-				done.add(runs[i].container);
+			if (selected.has(runs[i])) {
 				runs[i].replace(segments[i]);
 			}
 		}
 	}
 
 	return outer;
+}
+
+/**
+ * Whether two token streams contain the same tokens and text.
+ *
+ * @param {TokenStream} a
+ * @param {TokenStream} b
+ * @returns {boolean}
+ */
+function sameStream (a, b) {
+	if (a.length !== b.length) {
+		return false;
+	}
+	for (let i = 0; i < a.length; i++) {
+		const left = a[i];
+		const right = b[i];
+		if (typeof left === 'string' || typeof right === 'string') {
+			if (left !== right) {
+				return false;
+			}
+		}
+		else if (
+			left.type !== right.type ||
+			!sameAlias(left.alias, right.alias) ||
+			!sameContent(left.content, right.content)
+		) {
+			return false;
+		}
+	}
+	return true;
+}
+
+/**
+ * @param {Token['alias']} a
+ * @param {Token['alias']} b
+ * @returns {boolean}
+ */
+function sameAlias (a, b) {
+	if (a === b) {
+		return true;
+	}
+	if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) {
+		return false;
+	}
+	return a.every((alias, i) => alias === b[i]);
+}
+
+/**
+ * @param {Token['content']} a
+ * @param {Token['content']} b
+ * @returns {boolean}
+ */
+function sameContent (a, b) {
+	if (typeof a === 'string' || typeof b === 'string') {
+		return a === b;
+	}
+	return sameStream(a, b);
 }
 
 /**
