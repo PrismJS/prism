@@ -1,3 +1,4 @@
+import { assert } from 'chai';
 import { createTestSuite } from '../../helper/prism-dom-util.js';
 
 describe('Previewers', () => {
@@ -57,6 +58,72 @@ a
 			language: 'markup',
 			code: `<div data-angle="45deg"></div>`,
 		});
+	});
+
+	it('should not stack mouseover listeners when re-highlighting the same element', ({
+		Prism,
+		document,
+	}) => {
+		const previewers = Prism.pluginRegistry.peek('previewers').plugin;
+		const color = previewers.byType.get('color');
+		let calls = 0;
+		const original = color.tryShow;
+		color.tryShow = () => {
+			calls++;
+		};
+
+		try {
+			const code = document.createElement('code');
+			code.className = 'language-css';
+			code.textContent = 'a { color: red; }';
+			document.body.appendChild(code);
+
+			Prism.highlightElement(code);
+			Prism.highlightElement(code);
+			Prism.highlightElement(code);
+
+			const target = code.querySelector('.token') ?? code;
+			target.dispatchEvent(
+				new document.defaultView.MouseEvent('mouseover', { bubbles: true })
+			);
+			assert.strictEqual(calls, 1);
+
+			calls = 0;
+			code.className = 'language-markup';
+			code.textContent = '<div data-angle="45deg"></div>';
+			Prism.highlightElement(code);
+			code.dispatchEvent(new document.defaultView.MouseEvent('mouseover', { bubbles: true }));
+			assert.strictEqual(calls, 1);
+		}
+		finally {
+			color.tryShow = original;
+		}
+	});
+
+	it('should remove an existing mouseover listener when a language has no previewers', async ({
+		document,
+	}) => {
+		const { Previewer, PreviewerCollection } = await import(
+			'../../../src/plugins/previewers/previewers.js'
+		);
+		const collection = new PreviewerCollection();
+		let calls = 0;
+		const spy = new Previewer('spy', () => false, ['css']);
+		spy.tryShow = () => {
+			calls++;
+		};
+		collection.add(spy);
+
+		const code = document.createElement('code');
+		collection.initEvents(code, 'css');
+		collection.initEvents(code, 'css');
+		code.dispatchEvent(new document.defaultView.MouseEvent('mouseover', { bubbles: true }));
+		assert.strictEqual(calls, 1);
+
+		calls = 0;
+		collection.initEvents(code, 'javascript');
+		code.dispatchEvent(new document.defaultView.MouseEvent('mouseover', { bubbles: true }));
+		assert.strictEqual(calls, 0);
 	});
 });
 
