@@ -44,8 +44,9 @@ export default {
 				},
 				'interpolation-string': {
 					$before: 'string',
+					// A `/` after a value is a division: `a / 2 + b / 2`
 					pattern:
-						/"""(?:[^\\]|\\[\s\S])*?"""|(["/])(?:\\.|(?!\1)[^\\\r\n])*\1|\$\/(?:[^/$]|\$(?:[/$]|(?![/$]))|\/(?!\$))*\/\$/,
+						/"""(?:[^\\]|\\[\s\S])*?"""|"(?:\\.|[^\\"\r\n])*"|(?=\/)(?<=(?:^|[^\s\w$)\]}"']|\b(?:assert|case|in|return))[\t ]*)\/(?:\\.|[^\\/\r\n])+\/|\$\/(?:[^/$]|\$(?:[/$]|(?![/$]))|\/(?!\$))*\/\$/m,
 					greedy: true,
 					inside: {
 						'interpolation': interpolation,
