@@ -1,5 +1,5 @@
 r"" x""
-r"fo\"o"c x"00 FBCD"w r"baz"d
+r"foo"c x"00 FBCD"w r"baz"d
 
 q"[fo"o
 bar]"
@@ -25,6 +25,13 @@ bar|"
 bar"
 `foo`
 
+r"C:\dir\" ~ "foo"
+r"foo
+bar"w
+`\` ~ `fo"o`d
+`foo
+bar`
+
 q{foo}
 q{ q{bar} }
 
@@ -34,7 +41,7 @@ q{ q{bar} }
 	["string", "r\"\""],
 	["string", "x\"\""],
 
-	["string", "r\"fo\\\"o\"c"],
+	["string", "r\"foo\"c"],
 	["string", "x\"00 FBCD\"w"],
 	["string", "r\"baz\"d"],
 
@@ -52,6 +59,15 @@ q{ q{bar} }
 	["string", "\"foo\"c"], ["string", "\"bar\"w"], ["string", "\"baz\"d"],
 	["string", "\"fo\\\"o\r\nbar\""],
 	["string", "`foo`"],
+
+	["string", "r\"C:\\dir\\\""],
+	["operator", "~"],
+	["string", "\"foo\""],
+	["string", "r\"foo\r\nbar\"w"],
+	["string", "`\\`"],
+	["operator", "~"],
+	["string", "`fo\"o`d"],
+	["string", "`foo\r\nbar`"],
 
 	["string", "q{foo}"],
 	["string", "q{ q{bar} }"]

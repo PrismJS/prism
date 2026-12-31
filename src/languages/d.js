@@ -35,8 +35,10 @@ export default {
 				{
 					pattern: RegExp(
 						[
-							// r"", x""
-							/\b[rx]"(?:\\[\s\S]|[^\\"])*"[cwd]?/.source,
+							// r"", x"", ``
+							// These strings have no escape sequences
+							/\b[rx]"[^"]*"[cwd]?/.source,
+							/`[^`]*`[cwd]?/.source,
 
 							// q"[]", q"()", q"<>", q"{}"
 							/\bq"(?:\[[\s\S]*?\]|\([\s\S]*?\)|<[\s\S]*?>|\{[\s\S]*?\})"/.source,
@@ -50,8 +52,8 @@ export default {
 							// @ts-expect-error TS(2532): Ignore the non-existent capturing group error.
 							/\bq"(.)[\s\S]*?\2"/.source, // eslint-disable-line regexp/strict
 
-							// @ts-expect-error TS(2532): Ignore the non-existent capturing group error.
-							/(["`])(?:\\[\s\S]|(?!\3)[^\\])*\3[cwd]?/.source, // eslint-disable-line regexp/strict
+							// ""
+							/"(?:\\[\s\S]|[^\\"])*"[cwd]?/.source,
 						].join('|'),
 						'm'
 					),
