@@ -53,6 +53,10 @@ const ComplexType = union(ComplexTypeTag) {};
 var node = ListOfInts.Node {};
 var list2 = LinkedList(i32) {};
 
+fn chained() Errors!?*align(8) const [4]Bar.Baz { return null; }
+fn spaced() Foo !Bar {}
+var literal = foo().Bar {};
+
 ----------------------------------------------------
 
 [
@@ -534,6 +538,57 @@ var list2 = LinkedList(i32) {};
 	["punctuation", "("],
 	["builtin-type", "i32"],
 	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+	["punctuation", ";"],
+
+	["keyword", "fn"],
+	["function", "chained"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["class-name", [
+		"Errors",
+		["operator", "!"],
+		["operator", "?"],
+		["operator", "*"],
+		["keyword", "align"],
+		["punctuation", "("],
+		["number", "8"],
+		["punctuation", ")"],
+		["keyword", "const"],
+		["punctuation", "["],
+		["number", "4"],
+		["punctuation", "]"],
+		"Bar",
+		["punctuation", "."],
+		"Baz"
+	]],
+	["punctuation", "{"],
+	["keyword", "return"],
+	["keyword", "null"],
+	["punctuation", ";"],
+	["punctuation", "}"],
+
+	["keyword", "fn"],
+	["function", "spaced"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	" Foo ",
+	["class-name", [
+		["operator", "!"],
+		"Bar"
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "var"],
+	" literal ",
+	["operator", "="],
+	["function", "foo"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["punctuation", "."],
+	["class-name", ["Bar"]],
 	["punctuation", "{"],
 	["punctuation", "}"],
 	["punctuation", ";"]
