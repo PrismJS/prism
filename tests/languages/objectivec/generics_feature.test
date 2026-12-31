@@ -1,0 +1,520 @@
+NSArray<NSString *> *a;
+NSDictionary<NSString *, NSArray<NSNumber *> *> *d;
+NSArray<void (^)(id<Foo>, int)> *b;
+id<Foo> c = (id <Foo>)x;
+id<Foo> (^e)(void);
+id<Foo> ( ^f)(void);
+NSArray<void ( ^)(int)> *g;
+@interface Foo : NSObject <NSCopying, NSSecureCoding>
+@interface Foo : NSObject < NSCopying >
+@interface Foo<__covariant K : id<NSCopying>, V> : Bar<V> <Baz>
+@interface Foo<__contravariant T> (Bar) <Baz>
+@interface Foo () <Bar>
+@protocol Foo <NSObject>
+@optional
+@interface Foo : Bar<V> <Baz>
+@property id<Foo> h;
+@end
+
+// not generics
+#import <Foundation/Foundation.h>
+a < b
+x < y && y > z
+A<B && C>D
+x < 0 || y > 1
+f(a<b, c>(d))
+f(A < B, C > D)
+f(A<B, C>D)
+f(A<1, B> (c))
+f(A<b, C> 1)
+f(A<B, C>(D + 1));
+f(A<B, C> (D + 1));
+if (A<B ^ C>(D+1)) {}
+if (A<B ^ C> D) {}
+f(A<B, C>@"D");
+f(A<B, C> @"D".length);
+f(A<B, C> @(D));
+f(A<B, C> 'D');
+(A<B) || (C>D)
+A << B >> C
+A<<B>>C
+A<=B, C>=D
+A->b<C->d
+
+----------------------------------------------------
+
+[
+	"NSArray",
+	["generics", [
+		["punctuation", "<"],
+		"NSString ",
+		["operator", "*"],
+		["punctuation", ">"]
+	]],
+	["operator", "*"],
+	"a",
+	["punctuation", ";"],
+
+	"\r\nNSDictionary",
+	["generics", [
+		["punctuation", "<"],
+		"NSString ",
+		["operator", "*"],
+		["punctuation", ","],
+		" NSArray",
+		["punctuation", "<"],
+		"NSNumber ",
+		["operator", "*"],
+		["punctuation", ">"],
+		["operator", "*"],
+		["punctuation", ">"]
+	]],
+	["operator", "*"],
+	"d",
+	["punctuation", ";"],
+
+	"\r\nNSArray",
+	["generics", [
+		["punctuation", "<"],
+		["keyword", "void"],
+		["punctuation", "("],
+		["operator", "^"],
+		["punctuation", ")"],
+		["punctuation", "("],
+		"id",
+		["punctuation", "<"],
+		"Foo",
+		["punctuation", ">"],
+		["punctuation", ","],
+		["keyword", "int"],
+		["punctuation", ")"],
+		["punctuation", ">"]
+	]],
+	["operator", "*"],
+	"b",
+	["punctuation", ";"],
+
+	"\r\nid",
+	["generics", [
+		["punctuation", "<"],
+		"Foo",
+		["punctuation", ">"]
+	]],
+	" c ",
+	["operator", "="],
+	["punctuation", "("],
+	"id ",
+	["generics", [
+		["punctuation", "<"],
+		"Foo",
+		["punctuation", ">"]
+	]],
+	["punctuation", ")"],
+	"x",
+	["punctuation", ";"],
+
+	"\r\nid",
+	["generics", [
+		["punctuation", "<"],
+		"Foo",
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	["operator", "^"],
+	"e",
+	["punctuation", ")"],
+	["punctuation", "("],
+	["keyword", "void"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	"\r\nid",
+	["generics", [
+		["punctuation", "<"],
+		"Foo",
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	["operator", "^"],
+	"f",
+	["punctuation", ")"],
+	["punctuation", "("],
+	["keyword", "void"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	"\r\nNSArray",
+	["generics", [
+		["punctuation", "<"],
+		["keyword", "void"],
+		["punctuation", "("],
+		["operator", "^"],
+		["punctuation", ")"],
+		["punctuation", "("],
+		["keyword", "int"],
+		["punctuation", ")"],
+		["punctuation", ">"]
+	]],
+	["operator", "*"],
+	"g",
+	["punctuation", ";"],
+
+	["keyword", "@interface"],
+	" Foo ",
+	["punctuation", ":"],
+	" NSObject ",
+	["generics", [
+		["punctuation", "<"],
+		"NSCopying",
+		["punctuation", ","],
+		" NSSecureCoding",
+		["punctuation", ">"]
+	]],
+
+	["keyword", "@interface"],
+	" Foo ",
+	["punctuation", ":"],
+	" NSObject ",
+	["generics", [
+		["punctuation", "<"],
+		" NSCopying ",
+		["punctuation", ">"]
+	]],
+
+	["keyword", "@interface"],
+	" Foo",
+	["generics", [
+		["punctuation", "<"],
+		"__covariant K ",
+		["punctuation", ":"],
+		" id",
+		["punctuation", "<"],
+		"NSCopying",
+		["punctuation", ">"],
+		["punctuation", ","],
+		" V",
+		["punctuation", ">"]
+	]],
+	["punctuation", ":"],
+	" Bar",
+	["generics", [
+		["punctuation", "<"],
+		"V",
+		["punctuation", ">"]
+	]],
+	["generics", [
+		["punctuation", "<"],
+		"Baz",
+		["punctuation", ">"]
+	]],
+
+	["keyword", "@interface"],
+	" Foo",
+	["generics", [
+		["punctuation", "<"],
+		"__contravariant T",
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	"Bar",
+	["punctuation", ")"],
+	["generics", [
+		["punctuation", "<"],
+		"Baz",
+		["punctuation", ">"]
+	]],
+
+	["keyword", "@interface"],
+	["function", "Foo"],
+	["punctuation", "("],
+	["punctuation", ")"],
+	["generics", [
+		["punctuation", "<"],
+		"Bar",
+		["punctuation", ">"]
+	]],
+
+	["keyword", "@protocol"],
+	" Foo ",
+	["generics", [
+		["punctuation", "<"],
+		"NSObject",
+		["punctuation", ">"]
+	]],
+
+	["operator", "@"],
+	"optional\r\n",
+
+	["keyword", "@interface"],
+	" Foo ",
+	["punctuation", ":"],
+	" Bar",
+	["generics", [
+		["punctuation", "<"],
+		"V",
+		["punctuation", ">"]
+	]],
+	["generics", [
+		["punctuation", "<"],
+		"Baz",
+		["punctuation", ">"]
+	]],
+
+	["keyword", "@property"],
+	" id",
+	["generics", [
+		["punctuation", "<"],
+		"Foo",
+		["punctuation", ">"]
+	]],
+	" h",
+	["punctuation", ";"],
+
+	["keyword", "@end"],
+
+	["comment", "// not generics"],
+
+	["macro", [
+		["directive-hash", "#"],
+		["directive", "import"],
+		["expression", [
+			["operator", "<"],
+			"Foundation",
+			["operator", "/"],
+			"Foundation",
+			["punctuation", "."],
+			"h",
+			["operator", ">"]
+		]]
+	]],
+
+	"\r\na ",
+	["operator", "<"],
+	" b\r\nx ",
+	["operator", "<"],
+	" y ",
+	["operator", "&&"],
+	" y ",
+	["operator", ">"],
+	" z\r\nA",
+	["operator", "<"],
+	"B ",
+	["operator", "&&"],
+	" C",
+	["operator", ">"],
+	"D\r\nx ",
+	["operator", "<"],
+	["number", "0"],
+	["operator", "||"],
+	" y ",
+	["operator", ">"],
+	["number", "1"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["punctuation", "("],
+	"d",
+	["punctuation", ")"],
+	["punctuation", ")"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"A ",
+	["operator", "<"],
+	" B",
+	["punctuation", ","],
+	" C ",
+	["operator", ">"],
+	" D",
+	["punctuation", ")"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"A",
+	["operator", "<"],
+	"B",
+	["punctuation", ","],
+	" C",
+	["operator", ">"],
+	"D",
+	["punctuation", ")"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"A",
+	["operator", "<"],
+	["number", "1"],
+	["punctuation", ","],
+	" B",
+	["operator", ">"],
+	["punctuation", "("],
+	"c",
+	["punctuation", ")"],
+	["punctuation", ")"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"A",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" C",
+	["operator", ">"],
+	["number", "1"],
+	["punctuation", ")"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"A",
+	["operator", "<"],
+	"B",
+	["punctuation", ","],
+	" C",
+	["operator", ">"],
+	["punctuation", "("],
+	"D ",
+	["operator", "+"],
+	["number", "1"],
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"A",
+	["operator", "<"],
+	"B",
+	["punctuation", ","],
+	" C",
+	["operator", ">"],
+	["punctuation", "("],
+	"D ",
+	["operator", "+"],
+	["number", "1"],
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	"A",
+	["operator", "<"],
+	"B ",
+	["operator", "^"],
+	" C",
+	["operator", ">"],
+	["punctuation", "("],
+	"D",
+	["operator", "+"],
+	["number", "1"],
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "if"],
+	["punctuation", "("],
+	"A",
+	["operator", "<"],
+	"B ",
+	["operator", "^"],
+	" C",
+	["operator", ">"],
+	" D",
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"A",
+	["operator", "<"],
+	"B",
+	["punctuation", ","],
+	" C",
+	["operator", ">"],
+	["string", "@\"D\""],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"A",
+	["operator", "<"],
+	"B",
+	["punctuation", ","],
+	" C",
+	["operator", ">"],
+	["string", "@\"D\""],
+	["punctuation", "."],
+	"length",
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"A",
+	["operator", "<"],
+	"B",
+	["punctuation", ","],
+	" C",
+	["operator", ">"],
+	["operator", "@"],
+	["punctuation", "("],
+	"D",
+	["punctuation", ")"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["function", "f"],
+	["punctuation", "("],
+	"A",
+	["operator", "<"],
+	"B",
+	["punctuation", ","],
+	" C",
+	["operator", ">"],
+	["char", "'D'"],
+	["punctuation", ")"],
+	["punctuation", ";"],
+
+	["punctuation", "("],
+	"A",
+	["operator", "<"],
+	"B",
+	["punctuation", ")"],
+	["operator", "||"],
+	["punctuation", "("],
+	"C",
+	["operator", ">"],
+	"D",
+	["punctuation", ")"],
+
+	"\r\nA ",
+	["operator", "<<"],
+	" B ",
+	["operator", ">>"],
+	" C\r\nA",
+	["operator", "<<"],
+	"B",
+	["operator", ">>"],
+	"C\r\nA",
+	["operator", "<="],
+	"B",
+	["punctuation", ","],
+	" C",
+	["operator", ">="],
+	"D\r\nA",
+	["operator", "->"],
+	"b",
+	["operator", "<"],
+	"C",
+	["operator", "->"],
+	"d"
+]
