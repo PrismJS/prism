@@ -9,6 +9,9 @@
 0xdeadBEEF
 +0xdeadBEEF
 -0xdeadBEEF
+0XFF
++0X1a
+-0X80
 
 NaN
 Infinity
@@ -38,6 +41,9 @@ Infinity
 	["number", "0xdeadBEEF"],
 	["number", "+0xdeadBEEF"],
 	["number", "-0xdeadBEEF"],
+	["number", "0XFF"],
+	["number", "+0X1a"],
+	["number", "-0X80"],
 	["number", "NaN"],
 	["number", "Infinity"],
 	["number", "+Infinity"],
