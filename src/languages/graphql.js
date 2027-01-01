@@ -69,6 +69,39 @@ export default {
 		$tokenize (code, grammar, Prism) {
 			const tokens = Prism.tokenize(code, withoutTokenize(grammar));
 
+			// `type` is a definition keyword (`type Human`) and a legal field name.
+			// Definitions are top-level, so inside braces every keyword but `on` is a field,
+			// and so is a class-name right after it (`type __typename`).
+			const words = tokens.filter(isToken);
+
+			/**
+			 * The type the grammar gives a field name followed by `next`.
+			 *
+			 * @param {Token | undefined} next
+			 */
+			function fieldType (next) {
+				const after = next?.content;
+				return after === '(' ? 'property-query' : after === '{' ? 'object' : 'property';
+			}
+
+			let depth = 0;
+			for (let i = 0; i < words.length; i++) {
+				const word = words[i];
+				if (word.content === '{') {
+					depth++;
+				}
+				else if (word.content === '}') {
+					depth--;
+				}
+				else if (depth > 0 && word.type === 'keyword' && word.content !== 'on') {
+					const next = words[i + 1];
+					word.type = fieldType(next);
+					if (next?.type === 'class-name') {
+						next.type = fieldType(words[i + 2]);
+					}
+				}
+			}
+
 			/**
 			 * @param {Token | string} token
 			 * @returns {token is Token}

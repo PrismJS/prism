@@ -1,0 +1,207 @@
+query {
+	signature {
+		identity
+		type
+		value
+	}
+}
+
+type Human {
+	type: String
+}
+
+extend type Human {
+	friends: [Character]
+}
+
+type LocalPageInfoInput {
+	page: Int
+}
+
+type k8sWatcher {
+	watcher: JSON
+}
+
+query Type($typePath: NodePath!) {
+	type(path: $typePath) {
+		name
+	}
+}
+
+query allSchemaTypes {
+	__schema {
+		types {
+			fields {
+				type {
+					name
+				}
+			}
+		}
+	}
+}
+
+fragment WorkItemMetadataWidgets on WorkItemWidget {
+	type
+
+	... on WorkItemWidgetLinkedItems {
+		blockedByCount
+	}
+}
+
+fragment AudioMeta on AudioMeta {
+	studio
+	type
+	__typename
+}
+
+mutation addPipelineSubscription($input: ProjectSubscriptionCreateInput!) {
+	projectSubscriptionCreate(input: $input) {
+		subscription {
+			id
+		}
+	}
+}
+
+----------------------------------------------------
+
+[
+	["keyword", "query"], ["punctuation", "{"],
+	["object", "signature"], ["punctuation", "{"],
+	["property", "identity"],
+	["property", "type"],
+	["property", "value"],
+	["punctuation", "}"],
+	["punctuation", "}"],
+
+	["keyword", "type"], ["class-name", "Human"], ["punctuation", "{"],
+	["attr-name", "type"], ["punctuation", ":"], ["scalar", "String"],
+	["punctuation", "}"],
+
+	["keyword", "extend"],
+	["keyword", "type"],
+	["class-name", "Human"],
+	["punctuation", "{"],
+
+	["attr-name", "friends"],
+	["punctuation", ":"],
+	["punctuation", "["],
+	["class-name", "Character"],
+	["punctuation", "]"],
+
+	["punctuation", "}"],
+
+	["keyword", "type"],
+	["atom-input", "LocalPageInfoInput"],
+	["punctuation", "{"],
+
+	["attr-name", "page"],
+	["punctuation", ":"],
+	["scalar", "Int"],
+
+	["punctuation", "}"],
+
+	["keyword", "type"], ["object", "k8sWatcher"], ["punctuation", "{"],
+	["attr-name", "watcher"], ["punctuation", ":"], ["constant", "JSON"],
+	["punctuation", "}"],
+
+	["keyword", "query"],
+	["definition-query", "Type"],
+	["punctuation", "("],
+	["variable", "$typePath"],
+	["punctuation", ":"],
+	["class-name", "NodePath"],
+	["operator", "!"],
+	["punctuation", ")"],
+	["punctuation", "{"],
+
+	["property-query", "type"],
+	["punctuation", "("],
+	["attr-name", "path"],
+	["punctuation", ":"],
+	["variable", "$typePath"],
+	["punctuation", ")"],
+	["punctuation", "{"],
+
+	["property", "name"],
+
+	["punctuation", "}"],
+
+	["punctuation", "}"],
+
+	["keyword", "query"],
+	["definition-query", "allSchemaTypes"],
+	["punctuation", "{"],
+	["object", "__schema"],
+	["punctuation", "{"],
+	["object", "types"],
+	["punctuation", "{"],
+	["object", "fields"],
+	["punctuation", "{"],
+	["object", "type"],
+	["punctuation", "{"],
+	["property", "name"],
+	["punctuation", "}"],
+	["punctuation", "}"],
+	["punctuation", "}"],
+	["punctuation", "}"],
+	["punctuation", "}"],
+
+	["keyword", "fragment"],
+	["fragment", "WorkItemMetadataWidgets"],
+	["keyword", "on"],
+	["class-name", "WorkItemWidget"],
+	["punctuation", "{"],
+
+	["property", "type"],
+
+	["operator", "..."],
+	["keyword", "on"],
+	["class-name", "WorkItemWidgetLinkedItems"],
+	["punctuation", "{"],
+	["property", "blockedByCount"],
+	["punctuation", "}"],
+	["punctuation", "}"],
+
+	["keyword", "fragment"],
+	["fragment", "AudioMeta"],
+	["keyword", "on"],
+	["class-name", "AudioMeta"],
+	["punctuation", "{"],
+	["property", "studio"],
+	["property", "type"],
+	["property", "__typename"],
+	["punctuation", "}"],
+
+	["keyword", "mutation"],
+	["definition-mutation", "addPipelineSubscription"],
+	["punctuation", "("],
+	["variable", "$input"],
+	["punctuation", ":"],
+	["atom-input", "ProjectSubscriptionCreateInput"],
+	["operator", "!"],
+	["punctuation", ")"],
+	["punctuation", "{"],
+
+	["property-query", "projectSubscriptionCreate"],
+	["punctuation", "("],
+	["attr-name", "input"],
+	["punctuation", ":"],
+	["variable", "$input"],
+	["punctuation", ")"],
+	["punctuation", "{"],
+
+	["object", "subscription"],
+	["punctuation", "{"],
+
+	["property", "id"],
+
+	["punctuation", "}"],
+
+	["punctuation", "}"],
+
+	["punctuation", "}"]
+]
+
+----------------------------------------------------
+
+`type` is a keyword only in a type definition, not when used as a field name.
