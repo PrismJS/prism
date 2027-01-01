@@ -1,0 +1,44 @@
+/**//**/
+
+/**/ /**/
+
+/*a*//*b*//*c*/
+
+/**/// line comment after block comment
+
+\/**/
+http://example.com
+
+----------------------------------------------------
+
+[
+	["comment", "/**/"],
+	["comment", "/**/"],
+
+	["comment", "/**/"],
+	["comment", "/**/"],
+
+	["comment", "/*a*/"],
+	["comment", "/*b*/"],
+	["comment", "/*c*/"],
+
+	["comment", "/**/"],
+	["comment", "// line comment after block comment"],
+
+	"\r\n\r\n\\",
+	["operator", "/"],
+	["operator", "*"],
+	["operator", "*"],
+	["operator", "/"],
+	"\r\nhttp",
+	["punctuation", ":"],
+	["operator", "/"],
+	["operator", "/"],
+	"example",
+	["punctuation", "."],
+	"com"
+]
+
+----------------------------------------------------
+
+Checks for adjacent greedy comments and lookbehind assertions after earlier tokens. See #2907

@@ -4,13 +4,11 @@ export default {
 	grammar: {
 		'comment': [
 			{
-				pattern: /(^|[^\\])\/\*[\s\S]*?(?:\*\/|$)/,
-				lookbehind: true,
+				pattern: /(?<!\\)\/\*[\s\S]*?(?:\*\/|$)/,
 				greedy: true,
 			},
 			{
-				pattern: /(^|[^\\:])\/\/.*/,
-				lookbehind: true,
+				pattern: /(?<![\\:])\/\/.*/,
 				greedy: true,
 			},
 		],
