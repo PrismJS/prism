@@ -67,7 +67,7 @@ export default {
 			greedy: true,
 		},
 		'function': {
-			pattern: /((?:^|\s)def[ \t]+)[\p{XID_Start}_]\p{XID_Continue}*(?=\s*\()/gu,
+			pattern: /((?:^|\s)def[ \t]+)[\p{XID_Start}_]\p{XID_Continue}*(?=\s*[(\[])/gu,
 			lookbehind: true,
 		},
 		'class-name': {
