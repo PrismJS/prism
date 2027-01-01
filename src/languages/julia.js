@@ -29,8 +29,10 @@ export default {
 		'keyword':
 			/\b(?:abstract|baremodule|begin|bitstype|break|catch|ccall|const|continue|do|else|elseif|end|export|finally|for|function|global|if|immutable|import|importall|in|let|local|macro|module|print|println|quote|return|struct|try|type|typealias|using|while)\b/,
 		'boolean': /\b(?:false|true)\b/,
+		// Only hexadecimal numbers have letters as digits, so that the `e` of `1e-3` is read as an exponent
+		// https://docs.julialang.org/en/v1/manual/integers-and-floating-point-numbers/#Floating-Point-Numbers
 		'number':
-			/(?:\b(?=\d)|\B(?=\.))(?:0[box])?(?:[\da-f]+(?:_[\da-f]+)*(?:\.(?:\d+(?:_\d+)*)?)?|\.\d+(?:_\d+)*)(?:[efp][+-]?\d+(?:_\d+)*)?j?/i,
+			/(?:\b(?=\d)|\B(?=\.))(?:0x(?:[\da-f]+(?:_[\da-f]+)*(?:\.(?:[\da-f]+(?:_[\da-f]+)*)?)?|\.[\da-f]+(?:_[\da-f]+)*)(?:p[+-]?\d+)?|(?:0[bo])?(?:\d+(?:_\d+)*(?:\.(?:\d+(?:_\d+)*)?)?|\.\d+(?:_\d+)*)(?:[ef][+-]?\d+(?:_\d+)*)?j?)/i,
 		// https://docs.julialang.org/en/v1/manual/mathematical-operations/
 		// https://docs.julialang.org/en/v1/manual/mathematical-operations/#Operator-Precedence-and-Associativity-1
 		'operator':
