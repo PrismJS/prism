@@ -22,10 +22,19 @@ export function resolve (reference) {
 	if (typeof ret === 'object' && ret.$rest) {
 		const restGrammar = resolve.call(prism, ret.$rest) ?? {};
 		if (typeof restGrammar === 'object') {
-			ret = { ...ret, ...restGrammar };
+			const merged = { ...ret };
+			delete merged.$rest;
+			for (const key of Object.keys(restGrammar)) {
+				if (!Object.hasOwn(merged, key)) {
+					merged[key] = restGrammar[key];
+				}
+			}
+			ret = merged;
 		}
-
-		delete ret.$rest;
+		else {
+			ret = { ...ret };
+			delete ret.$rest;
+		}
 	}
 
 	return /** @type {Grammar | undefined} */ (ret);
