@@ -284,6 +284,66 @@ Założenia: foobar
 場景: foobar
 場景大綱: foobar
 背景: foobar
+All hat and no cattle: foobar
+Beispiel: foobar
+Beispill: foobar
+Cás: foobar
+Caso: foobar
+Casu: foobar
+Cцэнар: foobar
+Durum: foobar
+Eixemplo: foobar
+Ejemplo: foobar
+Eksempel: foobar
+Ekzemplo: foobar
+Enghraifft: foobar
+Esempio: foobar
+Example: foobar
+Exemplo: foobar
+Exemplu: foobar
+Juhtum: foobar
+Kazo: foobar
+Na primer: foobar
+Nümunə: foobar
+Örnek: foobar
+Pavyzdys: foobar
+Példa: foobar
+Piemērs: foobar
+Príklad: foobar
+Příklad: foobar
+Primjer: foobar
+Przykład: foobar
+Sampla: foobar
+Scenariju: foobar
+Situasi: foobar
+Ssenari: foobar
+Vaka: foobar
+Voorbeeld: foobar
+Παράδειγμα: foobar
+На пример: foobar
+Приклад: foobar
+Сценар: foobar
+Сцэнарый: foobar
+მაგ: foobar
+მაგალითად: foobar
+მაგალითი: foobar
+სცენარი: foobar
+Սցենար: foobar
+Օրինակ: foobar
+דוגמא: foobar
+مثال: foobar
+ሁናቴ: foobar
+ምሳሌ: foobar
+ਉਦਾਹਰਨ: foobar
+ઉદાહરણ: foobar
+સ્થિતિ: foobar
+உதாரணமாக: foobar
+காட்சி: foobar
+ఉదాహరణ: foobar
+ಉದಾಹರಣೆ: foobar
+രംഗം: foobar
+📕: foobar
+🥒: foobar
 
 ----------------------------------------------------
 
@@ -573,7 +633,67 @@ Założenia: foobar
 	["scenario", [["keyword", "场景大纲:"], ["important", " foobar"]]],
 	["scenario", [["keyword", "場景:"], ["important", " foobar"]]],
 	["scenario", [["keyword", "場景大綱:"], ["important", " foobar"]]],
-	["scenario", [["keyword", "背景:"], ["important", " foobar"]]]
+	["scenario", [["keyword", "背景:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "All hat and no cattle:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Beispiel:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Beispill:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Cás:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Caso:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Casu:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Cцэнар:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Durum:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Eixemplo:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Ejemplo:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Eksempel:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Ekzemplo:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Enghraifft:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Esempio:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Example:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Exemplo:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Exemplu:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Juhtum:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Kazo:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Na primer:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Nümunə:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Örnek:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Pavyzdys:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Példa:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Piemērs:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Príklad:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Příklad:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Primjer:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Przykład:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Sampla:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Scenariju:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Situasi:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Ssenari:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Vaka:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Voorbeeld:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Παράδειγμα:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "На пример:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Приклад:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Сценар:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Сцэнарый:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "მაგ:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "მაგალითად:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "მაგალითი:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "სცენარი:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Սցենար:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "Օրինակ:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "דוגמא:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "مثال:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "ሁናቴ:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "ምሳሌ:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "ਉਦਾਹਰਨ:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "ઉદાહરણ:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "સ્થિતિ:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "உதாரணமாக:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "காட்சி:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "ఉదాహరణ:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "ಉದಾಹರಣೆ:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "രംഗം:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "📕:"], ["important", " foobar"]]],
+	["scenario", [["keyword", "🥒:"], ["important", " foobar"]]]
 ]
 
 ----------------------------------------------------

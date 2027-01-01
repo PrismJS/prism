@@ -1,0 +1,46 @@
+Feature: Account withdrawals
+
+  Rule: Withdrawals cannot exceed the balance
+
+    Scenario: Balance is too low
+      Given a balance of 10
+      When I withdraw 20
+      Then the withdrawal is declined
+
+    Example: Balance is sufficient
+      Given a balance of 20
+      When I withdraw 10
+      Then the withdrawal is accepted
+
+----------------------------------------------------
+
+[
+	["feature", [
+		["keyword", "Feature:"],
+		["important", " Account withdrawals"]
+	]],
+	["rule", [
+		["keyword", "Rule:"],
+		["important", " Withdrawals cannot exceed the balance"]
+	]],
+
+	["scenario", [
+		["keyword", "Scenario:"],
+		["important", " Balance is too low"]
+	]],
+	["atrule", "Given"], ["atrule", "a"], " balance of 10\r\n      ",
+	["atrule", "When"], ["atrule", "I"], " withdraw 20\r\n      ",
+	["atrule", "Then"], " the withdrawal is declined\r\n\r\n    ",
+
+	["scenario", [
+		["keyword", "Example:"],
+		["important", " Balance is sufficient"]
+	]],
+	["atrule", "Given"], ["atrule", "a"], " balance of 20\r\n      ",
+	["atrule", "When"], ["atrule", "I"], " withdraw 10\r\n      ",
+	["atrule", "Then"], " the withdrawal is accepted"
+]
+
+----------------------------------------------------
+
+Rule and Example are highlighted like Feature and Scenario. See #4380.
