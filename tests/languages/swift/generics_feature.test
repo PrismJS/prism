@@ -1,0 +1,395 @@
+let a: Array<String> = f<String>()
+let b: Dictionary<String, Array<Int?>> = [:]
+let c: Result<Array<Dictionary<String, [Int?]>>, Error>
+let d: Swift.Array<Swift.String>.self
+
+struct Box<T: Equatable & Hashable> {}
+func swapValues<T>(_ a: inout T, _ b: inout T) {}
+init<T>(_ value: T) {}
+subscript<T: Hashable>(key: T) -> Int { 0 }
+typealias StringMap<V> = Dictionary<String, V>
+
+let fn: Array<(Int, String) -> Bool> = []
+let variadic: Box<(Int...) -> Void>
+let asyncFn: Box<@Sendable (Int) async throws -> String>
+let nonCopy: Box<~Copyable>
+let unwrapped: Box<String!>
+let urls: Array<URL>
+let placeholder: Dictionary<String, _> = [:]
+let fixed: InlineArray<3, Int>
+
+// not generics
+a < b && c > d
+a<b && c>d
+a<b || c>d
+f(a<b, c>d)
+a<b>>c
+a<b>=c
+a<<b >> c
+0..<10
+1<a && b>2
+a<b-1, c>0
+a<=b
+a<->b
+a<>
+
+----------------------------------------------------
+
+[
+	["keyword", "let"],
+	" a",
+	["punctuation", ":"],
+	["class-name", "Array"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "String"],
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	" f",
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "String"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	["punctuation", ")"],
+
+	["keyword", "let"],
+	" b",
+	["punctuation", ":"],
+	["class-name", "Dictionary"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "String"],
+		["punctuation", ","],
+		["class-name", "Array"],
+		["punctuation", "<"],
+		["class-name", "Int"],
+		["operator", "?"],
+		["punctuation", ">"],
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	["punctuation", "["],
+	["punctuation", ":"],
+	["punctuation", "]"],
+
+	["keyword", "let"],
+	" c",
+	["punctuation", ":"],
+	["class-name", "Result"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "Array"],
+		["punctuation", "<"],
+		["class-name", "Dictionary"],
+		["punctuation", "<"],
+		["class-name", "String"],
+		["punctuation", ","],
+		["punctuation", "["],
+		["class-name", "Int"],
+		["operator", "?"],
+		["punctuation", "]"],
+		["punctuation", ">"],
+		["punctuation", ">"],
+		["punctuation", ","],
+		["class-name", "Error"],
+		["punctuation", ">"]
+	]],
+
+	["keyword", "let"],
+	" d",
+	["punctuation", ":"],
+	["class-name", "Swift"],
+	["punctuation", "."],
+	["class-name", "Array"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "Swift"],
+		["punctuation", "."],
+		["class-name", "String"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "."],
+	["keyword", "self"],
+
+	["keyword", "struct"],
+	["class-name", "Box"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ":"],
+		["class-name", "Equatable"],
+		["operator", "&"],
+		["class-name", "Hashable"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "func"],
+	["function-definition", "swapValues"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	["omit", "_"],
+	" a",
+	["punctuation", ":"],
+	["keyword", "inout"],
+	["class-name", "T"],
+	["punctuation", ","],
+	["omit", "_"],
+	" b",
+	["punctuation", ":"],
+	["keyword", "inout"],
+	["class-name", "T"],
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "init"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	["omit", "_"],
+	" value",
+	["punctuation", ":"],
+	["class-name", "T"],
+	["punctuation", ")"],
+	["punctuation", "{"],
+	["punctuation", "}"],
+
+	["keyword", "subscript"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "T"],
+		["punctuation", ":"],
+		["class-name", "Hashable"],
+		["punctuation", ">"]
+	]],
+	["punctuation", "("],
+	"key",
+	["punctuation", ":"],
+	["class-name", "T"],
+	["punctuation", ")"],
+	["operator", "->"],
+	["class-name", "Int"],
+	["punctuation", "{"],
+	["number", "0"],
+	["punctuation", "}"],
+
+	["keyword", "typealias"],
+	["class-name", "StringMap"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "V"],
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	["class-name", "Dictionary"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "String"],
+		["punctuation", ","],
+		["class-name", "V"],
+		["punctuation", ">"]
+	]],
+
+	["keyword", "let"],
+	" fn",
+	["punctuation", ":"],
+	["class-name", "Array"],
+	["generics", [
+		["punctuation", "<"],
+		["punctuation", "("],
+		["class-name", "Int"],
+		["punctuation", ","],
+		["class-name", "String"],
+		["punctuation", ")"],
+		["operator", "->"],
+		["class-name", "Bool"],
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	["punctuation", "["],
+	["punctuation", "]"],
+
+	["keyword", "let"],
+	" variadic",
+	["punctuation", ":"],
+	["class-name", "Box"],
+	["generics", [
+		["punctuation", "<"],
+		["punctuation", "("],
+		["class-name", "Int"],
+		["operator", "..."],
+		["punctuation", ")"],
+		["operator", "->"],
+		["class-name", "Void"],
+		["punctuation", ">"]
+	]],
+
+	["keyword", "let"],
+	" asyncFn",
+	["punctuation", ":"],
+	["class-name", "Box"],
+	["generics", [
+		["punctuation", "<"],
+		["attribute", "@Sendable"],
+		["punctuation", "("],
+		["class-name", "Int"],
+		["punctuation", ")"],
+		["keyword", "async"],
+		["keyword", "throws"],
+		["operator", "->"],
+		["class-name", "String"],
+		["punctuation", ">"]
+	]],
+
+	["keyword", "let"],
+	" nonCopy",
+	["punctuation", ":"],
+	["class-name", "Box"],
+	["generics", [
+		["punctuation", "<"],
+		["operator", "~"],
+		["class-name", "Copyable"],
+		["punctuation", ">"]
+	]],
+
+	["keyword", "let"],
+	" unwrapped",
+	["punctuation", ":"],
+	["class-name", "Box"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "String"],
+		["operator", "!"],
+		["punctuation", ">"]
+	]],
+
+	["keyword", "let"],
+	" urls",
+	["punctuation", ":"],
+	["class-name", "Array"],
+	["generics", [
+		["punctuation", "<"],
+		["constant", "URL"],
+		["punctuation", ">"]
+	]],
+
+	["keyword", "let"],
+	" placeholder",
+	["punctuation", ":"],
+	["class-name", "Dictionary"],
+	["generics", [
+		["punctuation", "<"],
+		["class-name", "String"],
+		["punctuation", ","],
+		["omit", "_"],
+		["punctuation", ">"]
+	]],
+	["operator", "="],
+	["punctuation", "["],
+	["punctuation", ":"],
+	["punctuation", "]"],
+
+	["keyword", "let"],
+	" fixed",
+	["punctuation", ":"],
+	["class-name", "InlineArray"],
+	["generics", [
+		["punctuation", "<"],
+		["number", "3"],
+		["punctuation", ","],
+		["class-name", "Int"],
+		["punctuation", ">"]
+	]],
+
+	["comment", "// not generics"],
+
+	"\r\na ",
+	["operator", "<"],
+	" b ",
+	["operator", "&&"],
+	" c ",
+	["operator", ">"],
+	" d\r\na",
+	["operator", "<"],
+	"b ",
+	["operator", "&&"],
+	" c",
+	["operator", ">"],
+	"d\r\na",
+	["operator", "<"],
+	"b ",
+	["operator", "||"],
+	" c",
+	["operator", ">"],
+	"d\r\n",
+
+	["function", "f"],
+	["punctuation", "("],
+	"a",
+	["operator", "<"],
+	"b",
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	"d",
+	["punctuation", ")"],
+
+	"\r\na",
+	["operator", "<"],
+	"b",
+	["operator", ">>"],
+	"c\r\na",
+	["operator", "<"],
+	"b",
+	["operator", ">="],
+	"c\r\na",
+	["operator", "<<"],
+	"b ",
+	["operator", ">>"],
+	" c\r\n",
+
+	["number", "0"],
+	["operator", "..<"],
+	["number", "10"],
+
+	["number", "1"],
+	["operator", "<"],
+	"a ",
+	["operator", "&&"],
+	" b",
+	["operator", ">"],
+	["number", "2"],
+
+	"\r\na",
+	["operator", "<"],
+	"b",
+	["operator", "-"],
+	["number", "1"],
+	["punctuation", ","],
+	" c",
+	["operator", ">"],
+	["number", "0"],
+
+	"\r\na",
+	["operator", "<="],
+	"b\r\na",
+	["operator", "<->"],
+	"b\r\na",
+	["operator", "<>"]
+]
+
+----------------------------------------------------
+
+Checks for generics.
