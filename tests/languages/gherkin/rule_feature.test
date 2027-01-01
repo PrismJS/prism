@@ -1,0 +1,189 @@
+Aturan: foobar
+Hüküm: foobar
+İş Kuralı: foobar
+Kaide: foobar
+Kural: foobar
+Madde: foobar
+Pravidlo: foobar
+Pravilo: foobar
+Quy tắc: foobar
+Reegel: foobar
+Reel: foobar
+Reël: foobar
+Regel: foobar
+Regla: foobar
+Regla de negocio: foobar
+Règle: foobar
+Regola: foobar
+Regra: foobar
+Reguła: foobar
+Regulo: foobar
+Riail: foobar
+Rule: foobar
+Szabály: foobar
+Zasada: foobar
+Правило: foobar
+Правілы: foobar
+წესი: foobar
+כלל: foobar
+قانون: foobar
+ህግ: foobar
+नियम: foobar
+નિયમ: foobar
+നിയമം: foobar
+규칙: foobar
+ルール: foobar
+规则: foobar
+
+----------------------------------------------------
+
+[
+	["rule", [
+		["keyword", "Aturan:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Hüküm:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "İş Kuralı:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Kaide:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Kural:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Madde:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Pravidlo:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Pravilo:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Quy tắc:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Reegel:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Reel:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Reël:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Regel:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Regla:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Regla de negocio:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Règle:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Regola:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Regra:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Reguła:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Regulo:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Riail:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Rule:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Szabály:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Zasada:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Правило:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "Правілы:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "წესი:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "כלל:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "قانون:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "ህግ:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "नियम:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "નિયમ:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "നിയമം:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "규칙:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "ルール:"],
+		["important", " foobar"]
+	]],
+	["rule", [
+		["keyword", "规则:"],
+		["important", " foobar"]
+	]]
+]
+
+----------------------------------------------------
+
+Checks for rules in all languages.
