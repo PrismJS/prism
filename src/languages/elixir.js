@@ -4,7 +4,7 @@ export default {
 	grammar () {
 		const stringInside = {
 			'interpolation': {
-				pattern: /#\{[^}]+\}/,
+				pattern: /#\{(?:[^{}]|\{[^{}]*\})+\}/,
 				inside: {
 					'delimiter': {
 						pattern: /^#\{|\}$/,
@@ -55,7 +55,9 @@ export default {
 				},
 				{
 					// Multi-line strings are allowed
-					pattern: /("|')(?:\\(?:\r\n|[\s\S])|(?!\1)[^\\\r\n])*\1/,
+					// An interpolation may contain the quote, e.g. `"#{f("x")}"`
+					pattern:
+						/("|')(?:#\{(?:[^{}]|\{[^{}]*\})+\}|#(?!\{(?:[^{}]|\{[^{}]*\})+\})|\\(?:\r\n|[\s\S])|(?!\1)[^#\\\r\n])*\1/,
 					greedy: true,
 					inside: stringInside,
 				},

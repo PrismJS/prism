@@ -1,0 +1,88 @@
+"Hi #{get("name")}!" <> "b"
+'a #{f('b')}'
+"#{Enum.map(l, fn {k, v} -> "#{k}=#{v}" end)}"
+"\#{" <> "}"
+"#{%{a: %{b: 1}}.a}" <> "c"
+
+----------------------------------------------------
+
+[
+	["string", [
+		"\"Hi ",
+		["interpolation", [
+			["delimiter", "#{"],
+			["function", "get"],
+			["punctuation", "("],
+			["string", ["\"name\""]],
+			["punctuation", ")"],
+			["delimiter", "}"]
+		]],
+		"!\""
+	]],
+	["operator", "<>"],
+	["string", ["\"b\""]],
+
+	["string", [
+		"'a ",
+		["interpolation", [
+			["delimiter", "#{"],
+			["function", "f"],
+			["punctuation", "("],
+			["string", ["'b'"]],
+			["punctuation", ")"],
+			["delimiter", "}"]
+		]],
+		"'"
+	]],
+
+	["string", [
+		"\"",
+		["interpolation", [
+			["delimiter", "#{"],
+			["module", "Enum"],
+			["punctuation", "."],
+			["function", "map"],
+			["punctuation", "("],
+			"l",
+			["punctuation", ","],
+			["keyword", "fn"],
+			["punctuation", "{"],
+			"k",
+			["punctuation", ","],
+			" v",
+			["punctuation", "}"],
+			["operator", "->"],
+			["string", [
+				"\"",
+				["interpolation", [
+					["delimiter", "#{"],
+					"k",
+					["delimiter", "}"]
+				]],
+				"=",
+				["interpolation", [
+					["delimiter", "#{"],
+					"v",
+					["delimiter", "}"]
+				]],
+				"\""
+			]],
+			["keyword", "end"],
+			["punctuation", ")"],
+			["delimiter", "}"]
+		]],
+		"\""
+	]],
+
+	["string", ["\"\\#{\""]],
+	["operator", "<>"],
+	["string", ["\"}\""]],
+
+	["string", ["\"#{%{a: %{b: 1}}.a}\""]],
+	["operator", "<>"],
+	["string", ["\"c\""]]
+]
+
+----------------------------------------------------
+
+Checks for string interpolation with quotes and nested braces.
