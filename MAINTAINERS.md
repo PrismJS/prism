@@ -8,4 +8,4 @@
 ## Former Maintainers
 
 - [@zeitgeist87](https://github.com/zeitgeist87) Andreas Rohner
-- [@mAAdhaTTah](https://github.com/mAAdhaTTah) James DiGioia <jamesorodig@gmail.com>
+- [@mAAdhaTTah](https://github.com/mAAdhaTTah) James DiGioia
